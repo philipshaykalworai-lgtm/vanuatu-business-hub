@@ -738,12 +738,7 @@ async function render() {
     return;
   }
 
-  try {
-    const client = window.supabase.createClient(
-      window.VBH_SUPABASE_URL,
-      window.VBH_SUPABASE_ANON_KEY
-    );
-
+   try {
     const q = document.getElementById('search').value.trim();
     const province = document.getElementById('province').value;
     const category = document.getElementById('category').value;
@@ -900,8 +895,21 @@ grid.innerHTML = data.map(x => {
 
 }).join('');
 
+// Remove broken cover images automatically
+grid.querySelectorAll('.business-cover').forEach(img => {
+  img.addEventListener('error', () => {
+    img.closest('.business-cover-wrap')?.remove();
+  }, { once: true });
+});
 
-    empty.style.display = data.length ? 'none' : 'block';
+// Remove broken business logos automatically
+grid.querySelectorAll('.business-small-logo').forEach(img => {
+  img.addEventListener('error', () => {
+    img.remove();
+  }, { once: true });
+});
+
+empty.style.display = data.length ? 'none' : 'block';
 
     if (!data.length) {
       empty.querySelector('h2').textContent = q || province || category
