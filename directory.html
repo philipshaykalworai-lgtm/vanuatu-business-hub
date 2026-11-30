@@ -1004,17 +1004,36 @@ grid.innerHTML = data.map(x => {
 }).join('');
 
 // Remove broken cover images automatically
+
 grid.querySelectorAll('.business-cover').forEach(img => {
   img.addEventListener('error', () => {
     img.closest('.business-cover-wrap')?.remove();
   }, { once: true });
 });
 
-// Remove broken business logos automatically
 grid.querySelectorAll('.business-small-logo').forEach(img => {
   img.addEventListener('error', () => {
-    img.remove();
+
+    const businessName =
+      img.alt.replace(/\s+logo$/i, '').trim();
+
+    const initials = businessName
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(word => word.charAt(0).toUpperCase())
+      .join('');
+
+    const placeholder = document.createElement('div');
+
+    placeholder.className = 'business-logo-placeholder';
+    placeholder.setAttribute('aria-hidden', 'true');
+    placeholder.textContent = initials || 'B';
+
+    img.replaceWith(placeholder);
+
   }, { once: true });
+});
+
 });
 
 empty.style.display = data.length ? 'none' : 'block';
