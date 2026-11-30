@@ -474,53 +474,245 @@ nav a.active {
   © <span id="year"></span> Vanuatu Business Hub. All rights reserved.
 </footer>
 <script>
-const form=document.getElementById('registrationForm'),msg=document.getElementById('formMessage');
-form.addEventListener('submit',async e=>{
- e.preventDefault();
- if(!window.vbhSupabaseReady()){msg.textContent='Database setup is not finished yet. Add your Supabase project URL and anon key to supabase-config.js.';return;}
- const client=window.supabase.createClient(window.VBH_SUPABASE_URL,window.VBH_SUPABASE_ANON_KEY);
- const get=id=>document.getElementById(id).value.trim();
 
-const trackingCode = crypto.randomUUID();
+const form = document.getElementById('registrationForm');
+const msg = document.getElementById('formMessage');
 
-const record = {
-  business_name: get('businessName'),
-  category: get('category'),
-  province: get('province'),
-  location: get('location'),
-  contact_name: get('contactName'),
-  phone: get('phone'),
-  email: get('email') || null,  
-website: get('website') || null,
-image_url: get('image_url') || null,
-  
-cover_image_url: get('cover_image_url') || null,
+const logoFileInput = document.getElementById('businessLogoFile');
+const coverFileInput = document.getElementById('coverPhotoFile');
 
-description: get('description'),
+const allowedImageTypes = [
+  'image/png',
+  'image/jpeg',
+  'image/webp'
+];
 
-  status: 'Pending',
-  tracking_code: trackingCode
-};
+const maxImageSize = 2 * 1024 * 1024; // 2 MB
 
- const button=form.querySelector('button[type="submit"]');button.disabled=true;msg.textContent='Submitting...';
- const {error}=await client.from('businesses').insert(record);
- button.disabled=false;
- if(error){msg.textContent='Submission could not be completed: '+error.message;return;}
+function previewImage(input, preview, box) {
+  input.addEventListener('change', function() {
+    const file = input.files[0];
 
-msg.className = 'success';
+    if (!file) {
+      box.style.display = 'none';
+      preview.removeAttribute('src');
+      return;
+    }
 
-msg.innerHTML =
-  '<strong>Thank you for registering your business!</strong>' +
-  '<p>Your listing has been received and is now waiting for administrator approval.</p>' +
-  '<p><strong>Your application tracking code:</strong></p>' +
-  '<p style="font-size:17px;font-weight:800;word-break:break-all;color:#12304A">' +
-  trackingCode +
-  '</p>' +
-  '<p>Please save this code. You can use it to check your application status.</p>' +
-  '<a class="btn" href="status.html">Check application status</a>';
+    if (
+      !allowedImageTypes.includes(file.type) ||
+      file.size > maxImageSize
+    ) {
+      alert('Please choose a PNG, JPG or WebP image under 2 MB.');
 
-form.reset();
- });
+      input.value = '';
+      box.style.display = 'none';
+      preview.removeAttribute('src');
+      return;
+    }
+
+    const localUrl = URL.createObjectURL(file);
+
+    preview.onload = function() {
+      URL.revokeObjectURL(localUrl);
+    };
+
+    preview.src = localUrl;
+    box.style.display = 'block';
+  });
+}
+
+// Logo preview
+previewImage(
+  logoFileInput,
+  document.getElementById('logoPreview'),
+  document.getElementById('logoPreviewBox')
+);
+
+// Cover photo preview
+previewImage(
+  coverFileInput,
+  document.getElementById('coverPreview'),
+  document.getElementById('coverPreviewBox')
+);
+
+
+// Upload an image to Supabase Storage
+async function uploadBusinessImage(client, file, folder) {
+
+  if (!file) return null;
+
+  if (
+    !allowedImageTypes.includes(file.type) ||
+    file.size > maxImageSize
+  ) {
+    throw new Error(
+      'Please use PNG, JPG or WebP images under 2 MB.'
+    );
+  }
+
+  const extension = {
+    'image/png': 'png',
+    'image/jpeg': 'jpg',
+    'image/webp': 'webp'
+  }[file.type];
+
+  const filePath =
+    folder + '/' + crypto.randomUUID() + '.' + extension;
+
+  const { error } = await client
+    .storage
+    .from('business-images')
+    .upload(filePath, file, {
+      contentType: file.type,
+      cacheControl: '3600',
+      upsert: false
+    });
+
+  if (error) {
+    throw error;
+  }
+
+  const { data } = client
+    .storage
+    .from('business-images')
+    .getPublicUrl(filePath);
+
+  return data.publicUrl;
+}
+
+
+// Submit business registration
+form.addEventListener('submit', async function(e) {
+
+  e.preventDefault();
+
+  if (!window.vbhSupabaseReady()) {
+    msg.textContent =
+      'Database setup is not finished yet. Please check supabase-config.js.';
+    return;
+  }
+
+  const logoFile = logoFileInput.files[0] || null;
+  const coverFile = coverFileInput.files[0] || null;
+
+  const files = [logoFile, coverFile].filter(Boolean);
+
+  for (const file of files) {
+    if (
+      !allowedImageTypes.includes(file.type) ||
+      file.size > maxImageSize
+    ) {
+      msg.textContent =
+        'Please select PNG, JPG or WebP images under 2 MB each.';
+      return;
+    }
+  }
+
+  const button = form.querySelector('button[type="submit"]');
+
+  button.disabled = true;
+  button.textContent = 'Uploading and submitting...';
+
+  msg.className = '';
+  msg.textContent = 'Uploading your business images...';
+
+  try {
+
+    const client = window.supabase.createClient(
+      window.VBH_SUPABASE_URL,
+      window.VBH_SUPABASE_ANON_KEY
+    );
+
+    const get = id =>
+      document.getElementById(id).value.trim();
+
+    // Upload the company logo
+    const logoUrl = await uploadBusinessImage(
+      client,
+      logoFile,
+      'logos'
+    );
+
+    // Upload the optional cover photo
+    const coverUrl = await uploadBusinessImage(
+      client,
+      coverFile,
+      'covers'
+    );
+
+    msg.textContent = 'Saving your business registration...';
+
+    const trackingCode = crypto.randomUUID();
+
+    const record = {
+      business_name: get('businessName'),
+      category: get('category'),
+      province: get('province'),
+      location: get('location'),
+      contact_name: get('contactName'),
+      phone: get('phone'),
+      email: get('email') || null,
+      website: get('website') || null,
+
+      // Save the logo URL in both fields
+      // for compatibility with the directory
+      image_url: logoUrl,
+      business_logo_url: logoUrl,
+
+      // Save the cover photo URL
+      cover_image_url: coverUrl,
+
+      description: get('description'),
+
+      status: 'Pending',
+      tracking_code: trackingCode
+    };
+
+    const { error } = await client
+      .from('businesses')
+      .insert(record);
+
+    if (error) {
+      throw error;
+    }
+
+    msg.className = 'success';
+
+    msg.innerHTML =
+      '<strong>Thank you for registering your business!</strong>' +
+      '<p>Your listing has been received and is now waiting for administrator approval.</p>' +
+      '<p><strong>Your application tracking code:</strong></p>' +
+      '<p style="font-size:17px;font-weight:800;word-break:break-all;color:#12304A">' +
+      trackingCode +
+      '</p>' +
+      '<p>Please save this code. You can use it to check your application status.</p>' +
+      '<a class="btn" href="status.html">Check application status</a>';
+
+    form.reset();
+
+    document.getElementById('logoPreviewBox').style.display = 'none';
+    document.getElementById('coverPreviewBox').style.display = 'none';
+
+    document.getElementById('logoPreview').removeAttribute('src');
+    document.getElementById('coverPreview').removeAttribute('src');
+
+  } catch (error) {
+
+    console.error('Registration error:', error);
+
+    msg.textContent =
+      'Submission could not be completed: ' +
+      (error.message || 'Please try again.');
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = 'Submit free listing';
+
+  }
+
+});
 
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
