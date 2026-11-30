@@ -370,7 +370,60 @@ nav a.active {
 <div><label for="website">Website or Facebook page (optional)</label><input id="website" type="url" maxlength="200" placeholder="https://..."></div>
 
 <div>
-  <label for="image_url">Company logo or image URL (optional)</label>
+  
+<div class="grid" style="grid-template-columns:1fr 1fr">
+
+  <div>
+    <label for="businessLogoFile">
+      Company logo (optional)
+    </label>
+
+    <input
+      id="businessLogoFile"
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+    >
+
+    <p class="muted" style="font-size:12px">
+      PNG, JPG or WebP. Maximum 2 MB.
+    </p>
+
+    <div id="logoPreviewBox" style="display:none;margin-top:10px">
+      <img
+        id="logoPreview"
+        alt="Company logo preview"
+        style="width:120px;height:120px;object-fit:contain;border:1px solid #dfe7ed;border-radius:10px;background:#fff;padding:6px"
+      >
+    </div>
+  </div>
+
+  <div>
+    <label for="coverPhotoFile">
+      Business cover photo (optional)
+    </label>
+
+    <input
+      id="coverPhotoFile"
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+    >
+
+    <p class="muted" style="font-size:12px">
+      Add a photo of your shop, office, products or services.
+      Maximum 2 MB.
+    </p>
+
+    <div id="coverPreviewBox" style="display:none;margin-top:10px">
+      <img
+        id="coverPreview"
+        alt="Business cover photo preview"
+        style="width:100%;max-width:220px;height:120px;object-fit:cover;border:1px solid #dfe7ed;border-radius:10px;background:#fff"
+      >
+    </div>
+  </div>
+
+</div>
+
   <input
     id="image_url"
     type="url"
