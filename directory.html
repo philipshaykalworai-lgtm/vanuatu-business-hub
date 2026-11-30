@@ -531,7 +531,25 @@ nav a.active {
     height: 165px;
   }
 }
+.business-logo-placeholder {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  border: 1px solid var(--line);
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script></head><body>
 
 <header>
@@ -809,17 +827,31 @@ const smallLogo =
     <article class="business-card">
 
       ${coverImage ? `
-        <div class="business-cover-wrap">
-          <img
-            class="business-cover"
-            src="${esc(coverImage)}"
-            alt="${esc(x.business_name)} company image"
-            loading="lazy"
-          >
-        </div>
-      ` : ''}
+       <div class="business-title-row">
 
-      <div class="business-title-row">
+  ${smallLogo ? `
+    <img
+      class="business-small-logo"
+      src="${esc(smallLogo)}"
+      alt="${esc(x.business_name)} logo"
+      loading="lazy"
+    >
+  ` : `
+    <div class="business-logo-placeholder" aria-hidden="true">
+      ${esc(
+        String(x.business_name || 'B')
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .map(word => word.charAt(0).toUpperCase())
+          .join('')
+      )}
+    </div>
+  `}
+
+  <h2>${esc(x.business_name)}</h2>
+
+</div>
 
         ${smallLogo ? `
           <img
