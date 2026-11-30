@@ -656,7 +656,8 @@ form.addEventListener('submit', async function(e) {
       status: 'Pending',
       tracking_code: trackingCode
     };
-
+console.log('Registration status:', record.status);
+console.log('Registration record:', record);
     const { error } = await client
       .from('businesses')
       .insert(record);
