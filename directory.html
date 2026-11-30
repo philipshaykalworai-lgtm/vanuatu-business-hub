@@ -808,43 +808,122 @@ async function render() {
       `${data.length} approved business${data.length === 1 ? '' : 'es'} found`;
 
     
+
 grid.innerHTML = data.map(x => {
 
   const phone = String(x.phone || '')
     .replace(/[^\d+]/g, '');
 
-// Large cover photo: use only the dedicated cover image.
-const coverImage = safeUrl(x.cover_image_url);
+  // Cover photo
+  const coverImage = safeUrl(x.cover_image_url);
 
-// Company logo: prefer business_logo_url,
-// then fall back to image_url for older registrations.
-const smallLogo =
-  safeUrl(x.business_logo_url) ||
-  safeUrl(x.image_url);
+  // Company logo: support both current and older image fields
+  const smallLogo =
+    safeUrl(x.business_logo_url) ||
+    safeUrl(x.image_url);
+
   const website = safeUrl(x.website);
+
+  // Generate initials if no logo is available
+  const initials = String(x.business_name || 'B')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(word => word.charAt(0).toUpperCase())
+    .join('');
 
   return `
     <article class="business-card">
 
       ${coverImage ? `
-       <div class="business-title-row">
+        <div class="business-cover-wrap">
+          <img
+            class="business-cover"
+            src="${esc(coverImage)}"
+            alt="${esc(x.business_name)} cover image"
+            loading="lazy"
+          >
+        </div>
+      ` : ''}
 
-  ${smallLogo ? `
-    <img
-      class="business-small-logo"
-      src="${esc(smallLogo)}"
-      alt="${esc(x.business_name)} logo"
-      loading="lazy"
-    >
-  ` : `
-    <div class="business-logo-placeholder" aria-hidden="true">
-      ${esc(
-        String(x.business_name || 'B')
-          .trim()
-          .split(/\s+/)
-          .slice(0, 2)
-          .map(word => word.charAt(0).toUpperCase())
-          .join('')
+      <div class="business-title-row">
+
+        ${smallLogo ? `
+          <img
+            class="business-small-logo"
+            src="${esc(smallLogo)}"
+            alt="${esc(x.business_name)} logo"
+            loading="lazy"
+          >
+        ` : `
+          <div class="business-logo-placeholder"
+               aria-hidden="true">
+            ${esc(initials || 'B')}
+          </div>
+        `}
+
+        <h2>${esc(x.business_name)}</h2>
+
+      </div>
+
+      <span class="category-tag">
+        ${esc(x.category || 'General Business')}
+      </span>
+
+      <div class="business-info">
+
+        <p>
+          📍 <strong>Location:</strong>
+          ${esc(x.location || 'Not provided')},
+          ${esc(x.province || '')}
+        </p>
+
+        <p>
+          ${esc(x.description || 'No business description provided.')}
+        </p>
+
+        ${x.contact_name ? `
+          <p>
+            <strong>Contact person:</strong>
+            ${esc(x.contact_name)}
+          </p>
+        ` : ''}
+
+        ${phone ? `
+          <p>
+            📞 <a href="tel:${esc(phone)}">
+              ${esc(x.phone)}
+            </a>
+          </p>
+        ` : ''}
+
+        ${x.email ? `
+          <p>
+            ✉️ <a href="mailto:${esc(x.email)}">
+              ${esc(x.email)}
+            </a>
+          </p>
+        ` : ''}
+
+        ${website ? `
+          <p>
+            🌐 <a
+              href="${esc(website)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit Website / Facebook
+            </a>
+          </p>
+        ` : ''}
+
+      </div>
+
+    </article>
+  `;
+
+}).join('');
+
       )}
     </div>
   `}
