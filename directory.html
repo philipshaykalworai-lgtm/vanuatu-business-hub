@@ -795,17 +795,14 @@ grid.innerHTML = data.map(x => {
   const phone = String(x.phone || '')
     .replace(/[^\d+]/g, '');
 
-  // Large company image:
-  // Prefer the cover image, then the existing image_url.
-  // Never use a default banner.
-  const coverImage =
-    safeUrl(x.cover_image_url) ||
-    safeUrl(x.image_url);
+// Large cover photo: use only the dedicated cover image.
+const coverImage = safeUrl(x.cover_image_url);
 
-  // Small logo beside the business name.
-  // No fallback logo is used.
-  const smallLogo = safeUrl(x.business_logo_url);
-
+// Company logo: prefer business_logo_url,
+// then fall back to image_url for older registrations.
+const smallLogo =
+  safeUrl(x.business_logo_url) ||
+  safeUrl(x.image_url);
   const website = safeUrl(x.website);
 
   return `
