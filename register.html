@@ -752,43 +752,6 @@ if (menuToggle && mainNav) {
 }
 
 
-const imageUrlInput = document.getElementById("image_url");
-const imagePreview = document.getElementById("imagePreview");
-const imagePreviewBox = document.getElementById("imagePreviewBox");
-
-if (imageUrlInput && imagePreview && imagePreviewBox) {
-
-  imageUrlInput.addEventListener("input", function() {
-    const url = imageUrlInput.value.trim();
-
-    if (!url) {
-      imagePreviewBox.style.display = "none";
-      imagePreview.removeAttribute("src");
-      return;
-    }
-
-    try {
-      const parsedUrl = new URL(url);
-
-      if (parsedUrl.protocol !== "https:" &&
-          parsedUrl.protocol !== "http:") {
-        throw new Error("Invalid image URL");
-      }
-
-      imagePreviewBox.style.display = "block";
-      imagePreview.src = parsedUrl.href;
-
-    } catch {
-      imagePreviewBox.style.display = "none";
-      imagePreview.removeAttribute("src");
-    }
-  });
-
-  imagePreview.addEventListener("error", function() {
-    imagePreviewBox.style.display = "none";
-  });
-}
-
 const yearElement = document.getElementById("year");
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
