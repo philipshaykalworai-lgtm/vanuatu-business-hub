@@ -809,6 +809,7 @@ async function render() {
 
     
 
+
 grid.innerHTML = data.map(x => {
 
   const phone = String(x.phone || '')
@@ -817,14 +818,14 @@ grid.innerHTML = data.map(x => {
   // Cover photo
   const coverImage = safeUrl(x.cover_image_url);
 
-  // Company logo: support both current and older image fields
+  // Company logo: current field or older image field
   const smallLogo =
     safeUrl(x.business_logo_url) ||
     safeUrl(x.image_url);
 
   const website = safeUrl(x.website);
 
-  // Generate initials if no logo is available
+  // Create initials for businesses without a logo
   const initials = String(x.business_name || 'B')
     .trim()
     .split(/\s+/)
@@ -924,93 +925,14 @@ grid.innerHTML = data.map(x => {
 
 }).join('');
 
-      )}
-    </div>
-  `}
-
-  <h2>${esc(x.business_name)}</h2>
-
-</div>
-
-        ${smallLogo ? `
-          <img
-            class="business-small-logo"
-            src="${esc(smallLogo)}"
-            alt="${esc(x.business_name)} logo"
-            loading="lazy"
-          >
-        ` : ''}
-
-        <h2>${esc(x.business_name)}</h2>
-
-      </div>
-
-      <span class="category-tag">
-        ${esc(x.category || 'General Business')}
-      </span>
-
-      <div class="business-info">
-
-        <p>
-          📍 <strong>Location:</strong>
-          ${esc(x.location || 'Not provided')},
-          ${esc(x.province || '')}
-        </p>
-
-        <p>
-          ${esc(x.description || 'No business description provided.')}
-        </p>
-
-        ${x.contact_name ? `
-          <p>
-            <strong>Contact person:</strong>
-            ${esc(x.contact_name)}
-          </p>
-        ` : ''}
-
-        ${phone ? `
-          <p>
-            📞 <a href="tel:${esc(phone)}">
-              ${esc(x.phone)}
-            </a>
-          </p>
-        ` : ''}
-
-        ${x.email ? `
-          <p>
-            ✉️ <a href="mailto:${esc(x.email)}">
-              ${esc(x.email)}
-            </a>
-          </p>
-        ` : ''}
-
-        ${website ? `
-          <p>
-            🌐 <a
-              href="${esc(website)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit Website / Facebook
-            </a>
-          </p>
-        ` : ''}
-
-      </div>
-
-    </article>
-  `;
-
-}).join('');
-
-// Remove broken cover images automatically
-
+// Remove broken cover images
 grid.querySelectorAll('.business-cover').forEach(img => {
   img.addEventListener('error', () => {
     img.closest('.business-cover-wrap')?.remove();
   }, { once: true });
 });
 
+// Replace broken logos with initials
 grid.querySelectorAll('.business-small-logo').forEach(img => {
   img.addEventListener('error', () => {
 
@@ -1033,6 +955,7 @@ grid.querySelectorAll('.business-small-logo').forEach(img => {
 
   }, { once: true });
 });
+
 
 });
 
