@@ -1,24 +1,31 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Discover the services available through Vanuatu Business Hub. Connect with local businesses across all six provinces of Vanuatu.">
+
+<meta name="description" content="Explore Vanuatu Business Hub services. Discover local businesses, promote your business and connect with customers across all six provinces of Vanuatu.">
+
 <title>Our Services | Vanuatu Business Hub</title>
+
 <link rel="icon" type="image/webp" href="assets/Logo.webp">
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<style>:root {
+<style>
+:root {
   --navy: #12304A;
+  --navy-dark: #0B2033;
   --orange: #F5A623;
+  --orange-light: #FFF3DA;
   --teal: #43D5C5;
   --light: #F4F7FA;
   --white: #FFFFFF;
   --text: #344054;
   --muted: #667085;
+  --border: #E5EAF0;
+  --shadow: 0 12px 35px rgba(18,48,74,.08);
 }
 
 * {
@@ -27,11 +34,19 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Open Sans', sans-serif;
   color: var(--text);
   background: var(--white);
   line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
 }
 
 .container {
@@ -49,12 +64,13 @@ header {
   top: 0;
   z-index: 1000;
   border-bottom: 4px solid var(--orange);
+  box-shadow: 0 4px 18px rgba(0,0,0,.08);
 }
 
 .navbar {
   width: 92%;
   max-width: 1237px;
-  min-height: 77px;
+  min-height: 78px;
   margin: auto;
   display: flex;
   align-items: center;
@@ -65,13 +81,13 @@ header {
 .logo {
   display: flex;
   align-items: center;
-  gap: 13px;
-  text-decoration: none;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .logo img {
-  width: 58px;
-  height: 58px;
+  width: 55px;
+  height: 55px;
   object-fit: contain;
   border-radius: 50%;
   border: 2px solid white;
@@ -86,7 +102,7 @@ header {
 
 .brand-name {
   font-family: 'Montserrat', sans-serif;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -102,22 +118,21 @@ header {
 .tagline {
   color: var(--orange);
   font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 1.3px;
+  letter-spacing: 1.4px;
   margin-top: 5px;
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 22px;
 }
 
 nav a {
   color: white;
-  text-decoration: none;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   transition: color .2s;
 }
@@ -130,31 +145,71 @@ nav a.active {
 .menu-toggle {
   display: none;
   background: transparent;
-  border: 1px solid white;
+  border: 1px solid rgba(255,255,255,.7);
   color: white;
   padding: 7px 12px;
-  border-radius: 5px;
-  font-size: 20px;
+  border-radius: 7px;
+  font-size: 21px;
   cursor: pointer;
 }
 
 /* HERO */
 
 .hero {
-  background: linear-gradient(
-    120deg,
-    rgba(18,48,74,.97),
-    rgba(18,48,74,.83)
-  );
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(67,213,197,.14), transparent 28%),
+    linear-gradient(135deg, #12304A 0%, #0B2033 100%);
   color: white;
-  padding: 95px 0;
+  padding: 100px 0 90px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(245,166,35,.18);
+  border-radius: 50%;
+  right: -130px;
+  bottom: -210px;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 850px;
+  margin: auto;
   text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--orange);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 5px;
 }
 
 .hero h1 {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(32px, 5vw, 48px);
-  margin-bottom: 15px;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 22px;
 }
 
 .hero h1 span {
@@ -162,34 +217,142 @@ nav a.active {
 }
 
 .hero p {
-  max-width: 720px;
-  margin: auto;
-  color: #E5EAF0;
+  max-width: 700px;
+  margin: 0 auto;
+  color: #DCE5ED;
   font-size: 17px;
 }
 
-/* GENERAL SECTIONS */
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 24px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--navy);
+  border: 2px solid var(--orange);
+}
+
+.btn-primary:hover {
+  background: #FFD078;
+  border-color: #FFD078;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  color: white;
+  border: 2px solid rgba(255,255,255,.55);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: translateY(-2px);
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.intro-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 27px 0;
+}
+
+.intro-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 18px;
+  border-right: 1px solid var(--border);
+}
+
+.intro-item:last-child {
+  border-right: none;
+}
+
+.intro-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--orange-light);
+  border-radius: 12px;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.intro-item strong {
+  display: block;
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+}
+
+.intro-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SECTIONS */
 
 .section {
-  padding: 75px 0;
+  padding: 85px 0;
 }
 
 .section-heading {
+  max-width: 720px;
   text-align: center;
-  margin-bottom: 45px;
+  margin: 0 auto 48px;
+}
+
+.section-label {
+  color: #B87508;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
 .section-heading h2 {
   color: var(--navy);
   font-family: 'Montserrat', sans-serif;
-  font-size: 30px;
-  margin-bottom: 12px;
+  font-size: clamp(26px, 3.5vw, 36px);
+  line-height: 1.3;
+  margin-bottom: 15px;
 }
 
 .section-heading p {
   color: var(--muted);
-  max-width: 700px;
-  margin: auto;
+  font-size: 15px;
 }
 
 /* SERVICE CARDS */
@@ -197,46 +360,63 @@ nav a.active {
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  gap: 24px;
 }
 
 .service-card {
-  padding: 30px 25px;
+  position: relative;
   background: white;
-  border: 1px solid #E5EAF0;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(18,48,74,.06);
-  transition: .25s;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: 0 5px 18px rgba(18,48,74,.035);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
 }
 
 .service-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(18,48,74,.12);
+  transform: translateY(-6px);
+  border-color: rgba(245,166,35,.65);
+  box-shadow: var(--shadow);
 }
 
 .service-icon {
-  width: 60px;
-  height: 60px;
-  background: #FFF3DA;
-  color: var(--navy);
+  width: 58px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  border-radius: 12px;
-  margin-bottom: 20px;
+  background: var(--orange-light);
+  border-radius: 14px;
+  font-size: 27px;
+  margin-bottom: 23px;
 }
 
 .service-card h3 {
-  font-family: 'Montserrat', sans-serif;
   color: var(--navy);
-  font-size: 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
   margin-bottom: 12px;
 }
 
 .service-card p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #B87508;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.service-link:hover {
+  color: var(--navy);
 }
 
 /* HOW IT WORKS */
@@ -249,104 +429,162 @@ nav a.active {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
-  text-align: center;
 }
 
 .step {
   background: white;
-  padding: 30px 20px;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(18,48,74,.05);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 25px;
+  text-align: center;
 }
 
 .step-number {
-  width: 45px;
-  height: 45px;
-  background: var(--orange);
-  color: var(--navy);
-  border-radius: 50%;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--navy);
+  color: var(--orange);
+  border-radius: 14px;
+  font-family: 'Montserrat', sans-serif;
   font-weight: 800;
-  margin: 0 auto 18px;
+  font-size: 18px;
+  margin: 0 auto 20px;
 }
 
 .step h3 {
   color: var(--navy);
-  margin-bottom: 10px;
   font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  margin-bottom: 10px;
 }
 
-/* CALL TO ACTION */
+.step p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* PROVINCES */
+
+.provinces-section {
+  padding: 75px 0;
+  background: white;
+}
+
+.provinces-panel {
+  background: var(--navy);
+  border-radius: 18px;
+  padding: 45px;
+  color: white;
+  text-align: center;
+}
+
+.provinces-panel h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.provinces-panel p {
+  color: #DCE5ED;
+  max-width: 650px;
+  margin: 0 auto 28px;
+  font-size: 14px;
+}
+
+.province-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.province-list span {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06);
+  border-radius: 30px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* CTA */
 
 .cta {
-  background: var(--navy);
+  background:
+    radial-gradient(circle at 10% 90%, rgba(67,213,197,.12), transparent 28%),
+    var(--navy-dark);
   color: white;
-  padding: 65px 20px;
+  padding: 75px 20px;
   text-align: center;
+}
+
+.cta-content {
+  max-width: 750px;
+  margin: auto;
 }
 
 .cta h2 {
   font-family: 'Montserrat', sans-serif;
-  font-size: 30px;
-  margin-bottom: 12px;
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.3;
+  margin-bottom: 15px;
 }
 
 .cta p {
-  margin-bottom: 25px;
-  color: #E5EAF0;
+  color: #DCE5ED;
+  font-size: 15px;
+  margin-bottom: 28px;
 }
 
-.btn {
-  display: inline-block;
-  background: var(--orange);
-  color: var(--navy);
-  padding: 13px 25px;
-  margin: 5px;
-  text-decoration: none;
-  font-weight: 700;
-  border-radius: 6px;
-  transition: .2s;
-}
-
-.btn:hover {
-  background: #FFD078;
-  transform: translateY(-2px);
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* FOOTER */
 
 footer {
-  background: #0B2033;
-  color: #D5DEE7;
-  padding: 30px 0;
+  background: #071827;
+  color: #BFCBD6;
+  padding: 32px 0;
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 footer p {
-  margin: 5px 0;
+  margin: 6px 0;
 }
 
 footer a {
   color: var(--orange);
-  text-decoration: none;
+  transition: color .2s;
 }
 
 footer a:hover {
   color: white;
 }
 
+.footer-tagline {
+  color: #8FA3B5;
+  margin-top: 12px;
+}
+
 /* TABLET */
 
-@media (max-width: 850px) {
+@media (max-width: 1000px) {
   nav {
     gap: 13px;
   }
 
   nav a {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .services-grid {
@@ -356,10 +594,10 @@ footer a:hover {
 
 /* MOBILE */
 
-@media (max-width: 650px) {
+@media (max-width: 760px) {
   .navbar {
     flex-wrap: wrap;
-    padding: 9px 0;
+    padding: 10px 0;
   }
 
   .brand-name {
@@ -367,8 +605,8 @@ footer a:hover {
   }
 
   .logo img {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
   }
 
   .menu-toggle {
@@ -380,7 +618,8 @@ footer a:hover {
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
-    padding: 10px 0;
+    gap: 0;
+    padding: 12px 0 8px;
   }
 
   nav.open {
@@ -388,43 +627,89 @@ footer a:hover {
   }
 
   nav a {
+    width: 100%;
     font-size: 14px;
-    padding: 5px 0;
-  }
-
-  .services-grid,
-  .steps {
-    grid-template-columns: 1fr;
+    padding: 10px 3px;
+    border-top: 1px solid rgba(255,255,255,.1);
   }
 
   .hero {
     padding: 70px 0;
   }
 
+  .hero p {
+    font-size: 15px;
+  }
+
+  .intro-inner {
+    grid-template-columns: 1fr;
+    padding: 12px 0;
+  }
+
+  .intro-item {
+    justify-content: flex-start;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 15px 5px;
+  }
+
+  .intro-item:last-child {
+    border-bottom: none;
+  }
+
   .section {
-    padding: 55px 0;
+    padding: 60px 0;
   }
 
-  .section-heading h2 {
-    font-size: 25px;
+  .services-grid,
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
-  .cta h2 {
-    font-size: 25px;
+  .service-card {
+    padding: 27px 24px;
   }
-}</style>
 
+  .provinces-panel {
+    padding: 32px 20px;
+  }
 
+  .provinces-panel h2 {
+    font-size: 24px;
+  }
+
+  .cta {
+    padding: 60px 20px;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+</style>
 </head>
 
 <body>
-
 
 <header>
   <div class="navbar">
 
     <a href="index.html" class="logo">
-      <img src="assets/Logo.webp" alt="Vanuatu Business Hub">
+      <img src="assets/Logo.webp" alt="Vanuatu Business Hub logo">
 
       <div class="brand-text">
         <div class="brand-name">
@@ -432,160 +717,342 @@ footer a:hover {
           <span class="hub">Business Hub</span>
         </div>
 
-        <div class="tagline">
-          CONNECT · TRADE · GROW
-        </div>
+        <div class="tagline">CONNECT · TRADE · GROW</div>
       </div>
     </a>
 
-    <button class="menu-toggle"
+    <button
+      class="menu-toggle"
       id="menuToggle"
       aria-label="Toggle navigation"
-      aria-expanded="false">
+      aria-expanded="false"
+      aria-controls="mainNav">
       ☰
     </button>
 
- <nav id="mainNav" aria-label="Main navigation">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="services.html" class="active">Services</a>
-  <a href="directory.html">Directory</a>
-  <a href="register.html">Register</a>
-  <a href="status.html">Application Status</a>
-  <a href="admin-login.html">Admin</a>
-</nav>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html" class="active" aria-current="page">Services</a>
+      <a href="directory.html">Directory</a>
+      <a href="register.html">Register</a>
+      <a href="status.html">Application Status</a>
+      <a href="admin-login.html">Admin</a>
+    </nav>
+
   </div>
 </header>
 
+<!-- HERO -->
 
 <section class="hero">
   <div class="container">
-    <h1>Our <span>Services</span></h1>
-    <p>
-      Connecting communities, customers and businesses across
-      all six provinces of Vanuatu through one online business platform.
-    </p>
+    <div class="hero-content">
+
+      <div class="eyebrow">Vanuatu Business Hub</div>
+
+      <h1>
+        Helping Local Businesses<br>
+        <span>Connect & Grow</span>
+      </h1>
+
+      <p>
+        Discover businesses, find services and build valuable connections
+        through one online platform serving communities across Vanuatu.
+      </p>
+
+      <div class="hero-actions">
+        <a href="directory.html" class="btn btn-primary">
+          Explore Directory →
+        </a>
+
+        <a href="register.html" class="btn btn-outline">
+          List Your Business
+        </a>
+      </div>
+
+    </div>
   </div>
 </section>
+
+<!-- INTRO STRIP -->
+
+<section class="intro-strip">
+  <div class="container">
+    <div class="intro-inner">
+
+      <div class="intro-item">
+        <div class="intro-icon">🔎</div>
+        <div>
+          <strong>Discover Businesses</strong>
+          <span>Find local services and providers</span>
+        </div>
+      </div>
+
+      <div class="intro-item">
+        <div class="intro-icon">📍</div>
+        <div>
+          <strong>Across Vanuatu</strong>
+          <span>Explore businesses by province</span>
+        </div>
+      </div>
+
+      <div class="intro-item">
+        <div class="intro-icon">🤝</div>
+        <div>
+          <strong>Build Connections</strong>
+          <span>Contact businesses directly</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
 
 <section class="section">
   <div class="container">
 
     <div class="section-heading">
-      <h2>What We Offer</h2>
+      <div class="section-label">Our Platform</div>
+
+      <h2>Services That Bring Businesses Together</h2>
+
       <p>
-        Vanuatu Business Hub provides an online platform
-        that makes it easier to discover, promote and connect
-        with local businesses.
+        Vanuatu Business Hub helps people find local businesses
+        and gives business owners a place to share their information
+        with potential customers.
       </p>
     </div>
 
     <div class="services-grid">
 
-      <div class="service-card">
+      <article class="service-card">
         <div class="service-icon">🏪</div>
         <h3>Business Directory</h3>
-        <p>Discover local shops, companies, service providers and entrepreneurs throughout Vanuatu.</p>
-      </div>
+        <p>
+          Browse local shops, companies, contractors and service
+          providers using business search and directory filters.
+        </p>
+        <a href="directory.html" class="service-link">
+          Browse directory →
+        </a>
+      </article>
 
-      <div class="service-card">
+      <article class="service-card">
         <div class="service-icon">📝</div>
-        <h3>Free Business Registration</h3>
-        <p>Give local businesses the opportunity to register and create an online business listing.</p>
-      </div>
+        <h3>Free Business Listing</h3>
+        <p>
+          Register your business and create a listing with your
+          business details, location and contact information.
+        </p>
+        <a href="register.html" class="service-link">
+          Register a business →
+        </a>
+      </article>
 
-      <div class="service-card">
+      <article class="service-card">
         <div class="service-icon">📢</div>
-        <h3>Business Promotion</h3>
-        <p>Help businesses showcase their products, services and contact information to potential customers.</p>
-      </div>
+        <h3>Business Visibility</h3>
+        <p>
+          Help customers discover your business by presenting
+          your services and contact details in one online profile.
+        </p>
+        <a href="register.html" class="service-link">
+          Get listed →
+        </a>
+      </article>
 
-      <div class="service-card">
+      <article class="service-card">
         <div class="service-icon">🤝</div>
         <h3>Business Connections</h3>
-        <p>Connect customers, suppliers, contractors and businesses looking for new opportunities.</p>
-      </div>
+        <p>
+          Make it easier for customers, suppliers, contractors
+          and businesses to find and contact local providers.
+        </p>
+        <a href="directory.html" class="service-link">
+          Find businesses →
+        </a>
+      </article>
 
-      <div class="service-card">
+      <article class="service-card">
         <div class="service-icon">🛍️</div>
-        <h3>Products and Services</h3>
-        <p>Make it easier for customers to find local products and services offered by registered businesses.</p>
-      </div>
+        <h3>Products & Services</h3>
+        <p>
+          Explore the products and services offered by listed
+          businesses and contact providers for more information.
+        </p>
+        <a href="directory.html" class="service-link">
+          Explore listings →
+        </a>
+      </article>
 
-      <div class="service-card">
+      <article class="service-card">
         <div class="service-icon">🌴</div>
-        <h3>Nationwide Coverage</h3>
-        <p>Support business visibility across Torba, Sanma, Penama, Malampa, Shefa and Tafea.</p>
-      </div>
+        <h3>Nationwide Business Network</h3>
+        <p>
+          Discover businesses from urban centres, provincial
+          communities and islands throughout Vanuatu.
+        </p>
+        <a href="directory.html" class="service-link">
+          Discover local businesses →
+        </a>
+      </article>
 
     </div>
   </div>
 </section>
+
+<!-- HOW IT WORKS -->
 
 <section class="section how-it-works">
   <div class="container">
 
     <div class="section-heading">
-      <h2>How It Works</h2>
-      <p>Getting connected with local businesses is simple.</p>
+      <div class="section-label">Simple & Convenient</div>
+
+      <h2>How Vanuatu Business Hub Works</h2>
+
+      <p>
+        Find a business or help your own business become easier to discover.
+      </p>
     </div>
 
     <div class="steps">
 
-      <div class="step">
-        <div class="step-number">1</div>
+      <article class="step">
+        <div class="step-number">01</div>
         <h3>Discover</h3>
-        <p>Browse the directory and search for businesses in your area.</p>
-      </div>
+        <p>
+          Search the directory and browse businesses by name,
+          category or province.
+        </p>
+      </article>
 
-      <div class="step">
-        <div class="step-number">2</div>
+      <article class="step">
+        <div class="step-number">02</div>
         <h3>Connect</h3>
-        <p>View business information and contact the service provider directly.</p>
-      </div>
+        <p>
+          View business profiles and use the available contact
+          information to reach service providers.
+        </p>
+      </article>
 
-      <div class="step">
-        <div class="step-number">3</div>
+      <article class="step">
+        <div class="step-number">03</div>
         <h3>Grow</h3>
-        <p>Register your business and increase your visibility across Vanuatu.</p>
+        <p>
+          Register your business and help more people discover
+          what your business offers.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROVINCES -->
+
+<section class="provinces-section">
+  <div class="container">
+
+    <div class="provinces-panel">
+      <div class="section-label">One Vanuatu</div>
+
+      <h2>Connecting Businesses Across All Six Provinces</h2>
+
+      <p>
+        Vanuatu Business Hub is designed to help people discover
+        businesses and services throughout the country.
+      </p>
+
+      <div class="province-list">
+        <span>Torba</span>
+        <span>Sanma</span>
+        <span>Penama</span>
+        <span>Malampa</span>
+        <span>Shefa</span>
+        <span>Tafea</span>
       </div>
 
     </div>
   </div>
 </section>
 
+<!-- CALL TO ACTION -->
+
 <section class="cta">
   <div class="container">
-    <h2>Grow Your Business With Us</h2>
-    <p>Join Vanuatu Business Hub and connect your business with more customers.</p>
-    <a href="register.html" class="btn">Register Your Business</a>
-    <a href="directory.html" class="btn">Explore Directory</a>
+    <div class="cta-content">
+
+      <h2>Make Your Business Easier to Discover</h2>
+
+      <p>
+        Join Vanuatu Business Hub and share your business
+        information with customers looking for local services.
+      </p>
+
+      <div class="cta-actions">
+        <a href="register.html" class="btn btn-primary">
+          Register Your Business →
+        </a>
+
+        <a href="directory.html" class="btn btn-outline">
+          Explore Directory
+        </a>
+      </div>
+
+    </div>
   </div>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
   <div class="container">
-    <p>© <span id="year"></span> Vanuatu Business Hub. All Rights Reserved.</p>
+
+    <p>
+      © <span id="year"></span> Vanuatu Business Hub.
+      All Rights Reserved.
+    </p>
+
     <p>Connecting Vanuatu. Supporting Local Businesses.</p>
-    <p><a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="services.html">Services</a> | <a href="directory.html">Directory</a></p>
+
+    <p class="footer-tagline">CONNECT · TRADE · GROW</p>
+
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="about.html">About</a> |
+      <a href="services.html">Services</a> |
+      <a href="directory.html">Directory</a>
+    </p>
+
   </div>
 </footer>
-
 
 <script>
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
-menuToggle.addEventListener("click", function() {
+menuToggle.addEventListener("click", function () {
   const isOpen = mainNav.classList.toggle("open");
+
   menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+mainNav.querySelectorAll("a").forEach(function (link) {
+  link.addEventListener("click", function () {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
 });
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
 </script>
 
-
 </body>
 </html>
-
