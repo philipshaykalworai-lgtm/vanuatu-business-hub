@@ -663,8 +663,10 @@ console.log('Registration record:', record);
       .insert(record);
 
     if (error) {
-      throw error;
-    }
+  console.error('Business image upload failed:', error);
+  throw error;
+}
+    
 
     msg.className = 'success';
 
