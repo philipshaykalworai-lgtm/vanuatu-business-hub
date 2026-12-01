@@ -790,13 +790,47 @@ displayBusinessMap(business);
     }
 
     // Company logo
+        // Company logo
     const logoUrl =
       safeUrl(business.business_logo_url) ||
       safeUrl(business.image_url);
 
-    const logoWrap = document.getElementById('logoWrap');
+    const logoWrap =
+      document.getElementById('logoWrap');
 
-  EMAX AIR DUST/INFLATOR SET
+    logoWrap.innerHTML = '';
+
+    if (logoUrl) {
+      const logo = document.createElement('img');
+
+      logo.src = logoUrl;
+      logo.alt = business.business_name + ' logo';
+
+      logo.addEventListener('error', () => {
+        logoWrap.innerHTML = '';
+
+        const placeholder =
+          document.createElement('div');
+
+        placeholder.className = 'logo-placeholder';
+        placeholder.textContent =
+          getInitials(business.business_name);
+
+        logoWrap.appendChild(placeholder);
+      }, { once: true });
+
+      logoWrap.appendChild(logo);
+
+    } else {
+      const placeholder =
+        document.createElement('div');
+
+      placeholder.className = 'logo-placeholder';
+      placeholder.textContent =
+        getInitials(business.business_name);
+
+      logoWrap.appendChild(placeholder);
+    }
 
     // Contact buttons
     const phone = String(business.phone || '')
