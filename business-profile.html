@@ -705,6 +705,44 @@ async function loadBusinessProfile() {
         .join(', ')
     );
 
+function displayBusinessMap(business) {
+  const mapSection =
+    document.getElementById('businessMapSection');
+
+  const mapFrame =
+    document.getElementById('businessMap');
+
+  const openMapLink =
+    document.getElementById('openMapLink');
+
+  if (!mapSection || !mapFrame || !openMapLink) {
+    return;
+  }
+
+  const locationText = [
+    business.business_name,
+    business.location,
+    business.province,
+    'Vanuatu'
+  ].filter(Boolean).join(', ');
+
+  if (!business.location && !business.province) {
+    mapSection.hidden = true;
+    return;
+  }
+
+  const encodedLocation =
+    encodeURIComponent(locationText);
+
+  mapFrame.src =
+    `https://www.google.com/maps?q=${encodedLocation}&output=embed`;
+
+  openMapLink.href =
+    `https://www.google.com/maps/search/?api=1&query=${encodedLocation}`;
+
+  mapSection.hidden = false;
+}
+
     setText('businessContact', business.contact_name);
     setText('businessPhone', business.phone);
     setText('businessEmail', business.email);
