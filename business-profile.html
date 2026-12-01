@@ -1,0 +1,767 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="description" content="View business details, services and contact information on Vanuatu Business Hub.">
+
+<title>Business Profile | Vanuatu Business Hub</title>
+
+<link rel="icon" type="image/webp" href="assets/Logo.webp">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<style>
+:root {
+  --navy: #12304A;
+  --teal: #16A6A1;
+  --gold: #F2B544;
+  --cloud: #F5F8FA;
+  --ink: #203040;
+  --muted: #687887;
+  --line: #dfe7ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cloud);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 10px clamp(16px, 4vw, 56px);
+  border-bottom: 4px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  padding: 2px;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.brand-name .vanuatu {
+  color: var(--gold);
+}
+
+.brand-name .hub {
+  color: #4fd0c6;
+}
+
+.tagline {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+main {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.profile-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px #12304a0d;
+}
+
+.cover {
+  width: 100%;
+  height: 300px;
+  background: #eaf0f5;
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-content {
+  padding: 30px;
+}
+
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.logo-wrap {
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.logo-placeholder {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gold);
+  background: var(--navy);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  color: var(--navy);
+  margin: 0 0 10px;
+  font-size: clamp(25px, 4vw, 36px);
+  overflow-wrap: anywhere;
+}
+
+.category-tag {
+  display: inline-block;
+  background: #e7f7f5;
+  color: #087c77;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #465766;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 22px 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.detail {
+  background: var(--cloud);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.detail strong {
+  display: block;
+  color: var(--navy);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.detail p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.detail a {
+  color: #087f7a;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.action-button {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 9px;
+  background: var(--teal);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.action-button.secondary {
+  background: var(--navy);
+}
+
+.message {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  background: white;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 26px 16px;
+  line-height: 1.7;
+}
+
+@media(max-width:650px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    max-width: calc(100% - 60px);
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .logo img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 13px 10px;
+    border-top: 1px solid #ffffff20;
+  }
+
+  main {
+    margin: 20px auto;
+    padding: 0 14px;
+  }
+
+  .cover {
+    height: 190px;
+  }
+
+  .profile-content {
+    padding: 20px;
+  }
+
+  .profile-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .logo-wrap {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-actions {
+    flex-direction: column;
+  }
+
+  .action-button {
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+
+    <a href="index.html" class="logo">
+      <img src="assets/Logo.webp" alt="Vanuatu Business Hub">
+
+      <div>
+        <div class="brand-name">
+          <span class="vanuatu">Vanuatu</span>
+          <span class="hub">Business Hub</span>
+        </div>
+
+        <div class="tagline">CONNECT · TRADE · GROW</div>
+      </div>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+    >☰</button>
+
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="directory.html">Directory</a>
+      <a href="register.html">Register</a>
+      <a href="status.html">Application Status</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <a href="directory.html" class="back-link">
+    ← Back to Business Directory
+  </a>
+
+  <div id="profileMessage" class="message">
+    Loading business profile...
+  </div>
+
+  <article id="profileCard" class="profile-card" hidden>
+
+    <div id="coverWrap" class="cover" hidden>
+      <img id="coverImage" alt="Business cover photo">
+    </div>
+
+    <div class="profile-content">
+
+      <div class="profile-heading">
+
+        <div class="logo-wrap" id="logoWrap">
+          <div class="logo-placeholder">VBH</div>
+        </div>
+
+        <div>
+          <h1 id="businessName"></h1>
+          <span id="businessCategory" class="category-tag"></span>
+        </div>
+
+      </div>
+
+      <p id="businessDescription" class="description"></p>
+
+      <div class="details-grid">
+
+        <div class="detail">
+          <strong>📍 Location</strong>
+          <p id="businessLocation"></p>
+        </div>
+
+        <div class="detail">
+          <strong>👤 Contact Person</strong>
+          <p id="businessContact"></p>
+        </div>
+
+        <div class="detail">
+          <strong>📞 Phone</strong>
+          <p id="businessPhone"></p>
+        </div>
+
+        <div class="detail">
+          <strong>✉️ Email</strong>
+          <p id="businessEmail"></p>
+        </div>
+
+        <div class="detail">
+          <strong>🌐 Website / Facebook</strong>
+          <p id="businessWebsite"></p>
+        </div>
+
+      </div>
+
+      <div class="contact-actions" id="contactActions"></div>
+
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  <strong>Vanuatu Business Hub</strong><br>
+  Connect · Trade · Grow<br>
+  Connecting businesses across all six provinces of Vanuatu.
+</footer>
+
+<script>
+const message = document.getElementById('profileMessage');
+const profileCard = document.getElementById('profileCard');
+
+const client = window.vbhSupabaseReady()
+  ? window.supabase.createClient(
+      window.VBH_SUPABASE_URL,
+      window.VBH_SUPABASE_ANON_KEY
+    )
+  : null;
+
+function safeUrl(value) {
+  try {
+    let url = String(value || '').trim();
+
+    if (!url) return '';
+
+    if (!/^https?:\/\//i.test(url)) {
+      url = 'https://' + url;
+    }
+
+    const parsed = new URL(url);
+
+    if (
+      parsed.protocol !== 'https:' &&
+      parsed.protocol !== 'http:'
+    ) {
+      return '';
+    }
+
+    return parsed.href;
+  } catch {
+    return '';
+  }
+}
+
+function setText(id, value, fallback = 'Not provided') {
+  document.getElementById(id).textContent =
+    String(value || '').trim() || fallback;
+}
+
+function getInitials(name) {
+  return String(name || 'Business')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(word => word.charAt(0).toUpperCase())
+    .join('');
+}
+
+function addAction(label, href, secondary = false) {
+  if (!href) return;
+
+  const link = document.createElement('a');
+  link.className = 'action-button' +
+    (secondary ? ' secondary' : '');
+
+  link.textContent = label;
+  link.href = href;
+
+  if (href.startsWith('http')) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+
+  document.getElementById('contactActions').appendChild(link);
+}
+
+async function loadBusinessProfile() {
+  if (!client) {
+    message.textContent =
+      'Supabase connection is not configured.';
+    return;
+  }
+
+  const id = new URLSearchParams(
+    window.location.search
+  ).get('id');
+
+  if (!id) {
+    message.textContent =
+      'No business profile was selected. Please return to the Directory.';
+    return;
+  }
+
+  try {
+    const { data, error } = await client
+      .from('businesses')
+      .select(`
+        id,
+        business_name,
+        category,
+        province,
+        location,
+        contact_name,
+        phone,
+        email,
+        website,
+        image_url,
+        cover_image_url,
+        business_logo_url,
+        description
+      `)
+      .eq('id', id)
+      .eq('status', 'Approved')
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      message.textContent =
+        'This business profile is unavailable or has not been approved.';
+      return;
+    }
+
+    const business = data;
+
+    document.title =
+      business.business_name +
+      ' | Vanuatu Business Hub';
+
+    setText('businessName', business.business_name);
+    setText('businessCategory', business.category, 'General Business');
+
+    setText(
+      'businessDescription',
+      business.description,
+      'This business has not provided a description yet.'
+    );
+
+    setText(
+      'businessLocation',
+      [business.location, business.province]
+        .filter(Boolean)
+        .join(', ')
+    );
+
+    setText('businessContact', business.contact_name);
+    setText('businessPhone', business.phone);
+    setText('businessEmail', business.email);
+
+    const website = safeUrl(business.website);
+
+    const websiteElement = document.getElementById(
+      'businessWebsite'
+    );
+
+    websiteElement.textContent = '';
+
+    if (website) {
+      const link = document.createElement('a');
+      link.href = website;
+      link.textContent = business.website;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      websiteElement.appendChild(link);
+    } else {
+      websiteElement.textContent = 'Not provided';
+    }
+
+    // Cover photo
+    const coverUrl = safeUrl(business.cover_image_url);
+
+    if (coverUrl) {
+      const coverImage = document.getElementById('coverImage');
+      coverImage.src = coverUrl;
+
+      document.getElementById('coverWrap').hidden = false;
+
+      coverImage.addEventListener('error', () => {
+        document.getElementById('coverWrap').hidden = true;
+      }, { once: true });
+    }
+
+    // Company logo
+    const logoUrl =
+      safeUrl(business.business_logo_url) ||
+      safeUrl(business.image_url);
+
+    const logoWrap = document.getElementById('logoWrap');
+
+    if (logoUrl) {
+      const logo = document.createElement('img');
+      logo.src = logoUrl;
+      logo.alt = business.business_name + ' logo';
+
+      logo.addEventListener('error', () => {
+        logoWrap.innerHTML = '';
+
+        const placeholder = document.createElement('div');
+        placeholder.className = 'logo-placeholder';
+        placeholder.textContent =
+          getInitials(business.business_name);
+
+        logoWrap.appendChild(placeholder);
+      }, { once: true });
+
+      logoWrap.innerHTML = '';
+      logoWrap.appendChild(logo);
+
+    } else {
+      logoWrap.innerHTML = '';
+
+      const placeholder = document.createElement('div');
+      placeholder.className = 'logo-placeholder';
+      placeholder.textContent =
+        getInitials(business.business_name);
+
+      logoWrap.appendChild(placeholder);
+    }
+
+    // Contact buttons
+    const phone = String(business.phone || '')
+      .replace(/[^\d+]/g, '');
+
+    if (phone) {
+      addAction('Call Business', 'tel:' + phone);
+    }
+
+    if (business.email) {
+      addAction(
+        'Email Business',
+        'mailto:' + business.email,
+        true
+      );
+    }
+
+    if (website) {
+      addAction('Visit Website', website);
+    }
+
+    message.hidden = true;
+    profileCard.hidden = false;
+
+  } catch (error) {
+    console.error('Business profile error:', error);
+
+    message.textContent =
+      'Unable to load this business profile. Please try again later.';
+  }
+}
+
+// Mobile navigation
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+menuToggle.addEventListener('click', () => {
+  const open = mainNav.classList.toggle('open');
+
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.textContent = open ? '✕' : '☰';
+});
+
+mainNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  });
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  }
+});
+
+loadBusinessProfile();
+</script>
+
+</body>
+</html>
