@@ -44,7 +44,6 @@ body {
   margin: auto;
 }
 
-/* HEADER */
 
 /* HEADER */
 
@@ -506,7 +505,7 @@ footer a:hover {
 }
 
 /* MOBILE */
-
+@media (max-width: 650px) {
   .navbar {
     position: relative;
     width: 100%;
@@ -1148,9 +1147,12 @@ footer {
 <script>
 
 <script>
+
+<script>
 (() => {
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
+  const year = document.getElementById("year");
 
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
@@ -1167,9 +1169,51 @@ footer {
         menuToggle.textContent = "☰";
       });
     });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      }
+    });
   }
 
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+})();
+
+<script>
+(() => {
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
   const year = document.getElementById("year");
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      }
+    });
+  }
 
   if (year) {
     year.textContent = new Date().getFullYear();
@@ -1177,7 +1221,6 @@ footer {
 })();
 </script>
 
-</script>
 
 </body>
 </html>
