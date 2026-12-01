@@ -918,9 +918,17 @@ grid.innerHTML = data.map(x => {
           </p>
         ` : ''}
 
-      </div>
+           </div>
+
+      <a
+        class="profile-button"
+        href="business-profile.html?id=${encodeURIComponent(x.id)}"
+      >
+        View Business Profile →
+      </a>
 
     </article>
+  `;
   `;
 
 }).join('');
