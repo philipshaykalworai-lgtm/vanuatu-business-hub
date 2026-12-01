@@ -848,12 +848,10 @@ displayBusinessMap(business);
     }
 
 function createWhatsAppLink(phone) {
-  if (!phone) return null;
+  if (!phone) return '';
 
-  // Remove spaces, brackets, hyphens and other symbols
-  let number = phone.replace(/\D/g, '');
+  let number = String(phone).replace(/\D/g, '');
 
-  // Convert Vanuatu local numbers to international format
   if (number.startsWith('678')) {
     // Already has Vanuatu country code
   } else if (number.startsWith('0')) {
@@ -865,20 +863,24 @@ function createWhatsAppLink(phone) {
   return `https://wa.me/${number}`;
 }
 
-// Add WhatsApp Contact button
 if (business.phone) {
-  const whatsappLink = createWhatsAppLink(business.phone);
+  const whatsappLink =
+    createWhatsAppLink(business.phone);
 
   if (whatsappLink) {
-    const whatsappButton = document.createElement('a');
+    addAction('WhatsApp Contact', whatsappLink);
 
-    whatsappButton.className = 'action-button whatsapp-button';
-    whatsappButton.href = whatsappLink;
-    whatsappButton.target = '_blank';
-    whatsappButton.rel = 'noopener noreferrer';
-    whatsappButton.textContent = 'WhatsApp Contact';
+    const buttons =
+      document.getElementById('contactActions');
 
-    contactActions.appendChild(whatsappButton);
+    const whatsappButton =
+      buttons.lastElementChild;
+
+    if (whatsappButton) {
+      whatsappButton.classList.add(
+        'whatsapp-button'
+      );
+    }
   }
 }
 
