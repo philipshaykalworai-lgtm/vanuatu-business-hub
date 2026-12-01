@@ -191,19 +191,25 @@ nav a.active {
   }
 }
 
-
-
-/* HERO */
+/* HERO WITH BACKGROUND IMAGE */
 
 .hero {
-  background: linear-gradient(
-    120deg,
-    rgba(18,48,74,.97),
-    rgba(18,48,74,.83)
-  );
+  background-image:
+    linear-gradient(
+      120deg,
+      rgba(18,48,74,.88),
+      rgba(18,48,74,.65)
+    ),
+    url("assets/iririki-island-resort-and-spa-vanuatu-overwater-bungalows-68e462e4be5af.webp");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   color: white;
-  padding: 95px 20px;
+  padding: 110px 20px;
   text-align: center;
+  position: relative;
 }
 
 .hero h1 {
