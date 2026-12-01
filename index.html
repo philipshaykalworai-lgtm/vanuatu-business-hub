@@ -1,49 +1,84 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Vanuatu Business Hub connects customers with local businesses across all six provinces.">
-<title>Vanuatu Business Hub | Connect · Trade · Grow</title><link rel="icon" type="image/webp" href="assets/Logo.webp"><style>
-:root{--navy:#12304A;--teal:#16A6A1;--gold:#F2B544;--cloud:#F5F8FA;--ink:#203040;--muted:#687887;--line:#dfe7ed}
-*{box-sizing:border-box}body{margin:0;background:var(--cloud);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-size:20px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--gold)}
-nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700}nav a:hover{color:var(--gold)}
-main{max-width:1120px;margin:32px auto;padding:0 20px}h1,h2{color:var(--navy)}.muted{color:var(--muted);line-height:1.6}
-.panel,.card,.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 14px #12304a0a}
-.btn,button{display:inline-block;border:0;border-radius:8px;padding:12px 16px;background:var(--teal);color:white;text-decoration:none;font-weight:700;cursor:pointer}
-.btn.secondary{background:#eaf0f5;color:var(--navy)}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd7df;border-radius:8px;font:inherit;background:white}
-label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
-.notice{background:#fff8e8;border-left:4px solid var(--gold);padding:13px;border-radius:8px;color:#6d531c;font-size:13px;line-height:1.5;margin:16px 0}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}header{align-items:flex-start}}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-.site-header{background:var(--navy);color:#fff;padding:10px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:4px solid var(--gold)}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:21px;font-weight:800;letter-spacing:.1px;line-height:1.12}
-.brand img{width:58px;height:58px;object-fit:contain;border-radius:50%;background:#fff;padding:2px}
-.brand b{color:#4fd0c6}.brand small{display:block;margin-top:5px;color:#f6c65d;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
-nav{display:flex;align-items:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:9px 0}nav a:hover,nav a:focus{color:var(--gold)}
-.hero-logo{display:block;width:min(100%,820px);height:auto;margin:0 auto 18px;border-radius:12px;box-shadow:0 12px 35px #071d2b25}
-footer{border-top:1px solid var(--line);background:#fff;text-align:center;color:var(--muted);font-size:12px;padding:26px 16px;line-height:1.7}
-@media(max-width:620px){.site-header{justify-content:center}.brand{width:100%;justify-content:center;font-size:18px}.brand img{width:50px;height:50px}nav{justify-content:center;width:100%;gap:14px}nav a{font-size:13px}}
+<meta name="description" content="Discover local businesses, products and services across all six provinces of Vanuatu with Vanuatu Business Hub.">
 
-/* COMMON NAVIGATION HEADER */
+<title>Vanuatu Business Hub | Connect · Trade · Grow</title>
+
+<link rel="icon" type="image/webp" href="assets/Logo.webp">
+
+<style>
+:root {
+  --navy: #12304A;
+  --navy-light: #18516A;
+  --teal: #16A6A1;
+  --teal-light: #43D5C5;
+  --gold: #F2B544;
+  --cloud: #F5F8FA;
+  --white: #ffffff;
+  --ink: #203040;
+  --muted: #687887;
+  --line: #dfe7ed;
+  --shadow: 0 12px 32px rgba(18,48,74,.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cloud);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+p {
+  margin-top: 0;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+}
+
+/* HEADER */
 
 header {
   background: var(--navy);
-  color: white;
+  color: var(--white);
   position: sticky;
   top: 0;
   z-index: 1000;
   border-bottom: 4px solid var(--gold);
-  padding: 10px clamp(16px, 4vw, 56px);
-  width: 100%;
+  padding: 10px 4%;
 }
 
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  gap: 18px;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
   position: relative;
 }
 
@@ -53,6 +88,7 @@ header {
   gap: 12px;
   color: white;
   text-decoration: none;
+  min-width: 0;
 }
 
 .logo img {
@@ -62,6 +98,7 @@ header {
   border-radius: 50%;
   background: white;
   padding: 2px;
+  flex-shrink: 0;
 }
 
 .brand-text {
@@ -81,7 +118,7 @@ header {
 }
 
 .brand-name .hub {
-  color: #4fd0c6;
+  color: var(--teal-light);
 }
 
 .tagline {
@@ -95,16 +132,17 @@ header {
 nav {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 2vw, 22px);
-  flex-wrap: wrap;
+  gap: clamp(10px, 1.7vw, 22px);
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   padding: 9px 0;
+  white-space: nowrap;
+  transition: color .2s ease;
 }
 
 nav a:hover,
@@ -116,100 +154,357 @@ nav a.active {
 .menu-toggle {
   display: none;
   background: transparent;
-  border: 1px solid white;
+  border: 1px solid rgba(255,255,255,.65);
   color: white;
-  padding: 7px 12px;
-  border-radius: 5px;
-  font-size: 20px;
+  border-radius: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 22px;
   cursor: pointer;
+}
+
+/* HERO */
+
+.home-hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(67,213,197,.15), transparent 30%),
+    linear-gradient(125deg, var(--navy), var(--navy-light));
+  color: white;
+  padding: 58px 20px 70px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.hero-logo {
+  display: block;
+  width: min(100%, 820px);
+  max-height: 390px;
+  object-fit: contain;
+  margin: 0 auto 30px;
+  border-radius: 14px;
+  box-shadow: 0 18px 45px rgba(0,0,0,.18);
+}
+
+.hero-label {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.home-hero h1 {
+  color: white;
+  font-size: clamp(32px, 5vw, 52px);
+  max-width: 900px;
+  margin: 0 auto 18px;
+  letter-spacing: -.7px;
+}
+
+.home-hero p {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  color: #e3edf3;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 22px;
+  border-radius: 8px;
+  background: var(--teal);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  border: 2px solid var(--teal);
+  transition: transform .2s ease, background .2s ease;
+}
+
+.btn:hover {
+  background: #118b87;
+  border-color: #118b87;
+  transform: translateY(-2px);
+}
+
+.btn.primary-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.btn.primary-gold:hover {
+  background: #e5a52c;
+  border-color: #e5a52c;
+}
+
+.btn.secondary {
+  background: transparent;
+  border-color: rgba(255,255,255,.65);
+  color: white;
+}
+
+.btn.secondary:hover {
+  background: rgba(255,255,255,.1);
+}
+
+/* INTRODUCTION */
+
+.intro-section {
+  padding: 76px 0 42px;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 38px;
+}
+
+.section-heading .eyebrow {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 3.5vw, 38px);
+  margin: 0 0 15px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* FEATURE CARDS */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(18,48,74,.12);
+}
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9f7f6;
+  color: var(--teal);
+  border-radius: 12px;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.card-link {
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  color: var(--navy);
+}
+
+/* PROVINCES */
+
+.provinces-section {
+  padding: 55px 0 78px;
+}
+
+.provinces-panel {
+  background: var(--navy);
+  color: white;
+  border-radius: 18px;
+  padding: 48px 35px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.provinces-panel h2 {
+  color: white;
+  font-size: clamp(26px, 3.5vw, 36px);
+  margin: 0 0 14px;
+}
+
+.provinces-panel p {
+  max-width: 700px;
+  margin: 0 auto 28px;
+  color: #dce8ef;
+  line-height: 1.8;
+}
+
+.province-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.province-list span {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.07);
+  color: white;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* LISTING NOTICE */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #fff8e8;
+  border: 1px solid #f3dfad;
+  border-left: 5px solid var(--gold);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin: 0 0 65px;
+  color: #6d531c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.notice strong {
+  color: #59420f;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--line);
+  background: white;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 30px 16px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.footer-tagline {
+  color: var(--teal);
+  font-weight: 800;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  nav {
+    gap: 13px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .logo img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .feature-grid {
+    gap: 16px;
+  }
+
+  .feature-card {
+    padding: 23px;
+  }
 }
 
 /* MOBILE NAVIGATION */
 
-@media (max-width: 650px) {
+@media (max-width: 760px) {
   header {
     padding: 10px 16px;
   }
 
   .navbar {
     flex-wrap: wrap;
-  }
-
-  .brand-name {
-    font-size: 18px;
-  }
-
-  .logo img {
-    width: 50px;
-    height: 50px;
-  }
-
-  .menu-toggle {
-    display: block;
-    margin-left: auto;
-    order: 2;
-  }
-
-  nav {
-    display: none;
-    order: 3;
-    width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px 0;
-  }
-
-  nav.open {
-    display: flex;
-  }
-
-  nav a {
-    font-size: 14px;
-    padding: 7px 0;
-  }
-}
-  
-/* HOME PAGE MOBILE LAYOUT */
-
-.home-hero {
-  overflow: hidden;
-}
-
-.home-hero .hero-logo {
-  width: min(100%, 820px);
-  max-height: 420px;
-  object-fit: contain;
-}
-
-.home-hero .btn {
-  margin: 5px;
-  min-height: 46px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 650px) {
-
-  /* Header and navigation */
-  .navbar {
     gap: 10px;
   }
 
   .logo {
     max-width: calc(100% - 60px);
-    gap: 8px;
+    gap: 9px;
+  }
+
+  .logo img {
+    width: 48px;
+    height: 48px;
   }
 
   .brand-name {
     font-size: 17px;
     white-space: normal;
-    line-height: 1.25;
-  }
-
-  .logo img {
-    width: 46px;
-    height: 46px;
   }
 
   .tagline {
@@ -218,133 +513,125 @@ nav a.active {
   }
 
   .menu-toggle {
-    min-width: 44px;
-    min-height: 44px;
+    display: block;
+    margin-left: auto;
   }
 
   nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
     align-items: stretch;
     gap: 0;
+    padding: 8px 0;
+  }
+
+  nav.open {
+    display: flex;
   }
 
   nav a {
-    display: block;
     width: 100%;
     padding: 13px 10px;
-    border-top: 1px solid #ffffff20;
+    border-top: 1px solid rgba(255,255,255,.12);
+    font-size: 14px;
   }
 
-  /* Hero section */
   .home-hero {
-    padding: 28px 16px 38px !important;
+    padding: 35px 16px 45px;
   }
 
-  .home-hero .hero-logo {
-    width: 100%;
+  .hero-logo {
     max-height: 260px;
-    margin-bottom: 22px;
+    margin-bottom: 25px;
     border-radius: 10px;
   }
 
   .home-hero h1 {
-    font-size: 29px !important;
+    font-size: 31px;
     line-height: 1.3;
-    margin-bottom: 15px !important;
   }
 
   .home-hero p {
     font-size: 15px;
     line-height: 1.7;
-    margin-bottom: 22px !important;
   }
 
-  /* Hero buttons */
-  .home-hero .btn {
-    display: flex;
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
     width: 100%;
     max-width: 360px;
-    margin: 10px auto;
-    padding: 14px 16px;
-    min-height: 48px;
   }
 
-  /* Main content */
-  main {
-    margin: 24px auto;
-    padding: 0 15px;
+  .intro-section {
+    padding: 52px 0 25px;
   }
 
-  main h2 {
-    font-size: 24px;
-    line-height: 1.35;
+  .section-heading {
+    margin-bottom: 28px;
   }
 
-  main > p {
+  .section-heading p {
     font-size: 15px;
   }
 
-  /* Feature cards */
-  .grid {
+  .feature-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 15px;
   }
 
-  .card {
-    padding: 18px;
+  .feature-card {
+    padding: 22px;
   }
 
-  .card h3 {
-    font-size: 19px;
-    margin-top: 0;
+  .provinces-section {
+    padding: 35px 0 50px;
   }
 
-  .card p {
-    font-size: 14px;
-    line-height: 1.7;
+  .provinces-panel {
+    padding: 35px 20px;
   }
 
-  .card a {
-    display: inline-block;
-    padding: 8px 0;
-  }
-
-  /* Notice and footer */
   .notice {
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  footer {
-    padding: 24px 16px;
-    font-size: 12px;
+    margin-bottom: 45px;
+    padding: 17px;
   }
 }
 
-/* Extra-small phones */
+/* SMALL PHONES */
+
 @media (max-width: 380px) {
   .brand-name {
     font-size: 15px;
   }
 
   .home-hero h1 {
-    font-size: 25px !important;
+    font-size: 27px;
   }
 
-  .home-hero .hero-logo {
+  .hero-logo {
     max-height: 210px;
   }
+
+  .feature-card {
+    padding: 19px;
+  }
 }
+</style>
+</head>
 
+<body>
 
-</style></head><body>
-
-
+<!-- HEADER -->
 
 <header>
   <div class="navbar">
 
     <a href="index.html" class="logo">
-      <img src="assets/Logo.webp" alt="Vanuatu Business Hub">
+      <img src="assets/Logo.webp" alt="Vanuatu Business Hub logo">
 
       <div class="brand-text">
         <div class="brand-name">
@@ -352,24 +639,24 @@ nav a.active {
           <span class="hub">Business Hub</span>
         </div>
 
-        <div class="tagline">
-          CONNECT · TRADE · GROW
-        </div>
+        <div class="tagline">CONNECT · TRADE · GROW</div>
       </div>
     </a>
 
-    <button class="menu-toggle"
+    <button
+      class="menu-toggle"
       id="menuToggle"
       aria-label="Toggle navigation"
-      aria-expanded="false">
+      aria-expanded="false"
+      aria-controls="mainNav">
       ☰
     </button>
 
     <nav id="mainNav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
+      <a href="index.html" class="active">Home</a>
       <a href="about.html">About</a>
       <a href="services.html">Services</a>
-      <a href="directory.html" class="active">Directory</a>
+      <a href="directory.html">Directory</a>
       <a href="register.html">Register</a>
       <a href="status.html">Application Status</a>
       <a href="admin-login.html">Admin</a>
@@ -378,23 +665,163 @@ nav a.active {
   </div>
 </header>
 
+<!-- HERO SECTION -->
 
-<section class="home-hero" style="background:linear-gradient(120deg,#12304A,#18516a);color:white;padding:42px 20px 64px;text-align:center">
-<img class="hero-logo" src="assets/vanuatu-business-hub-banner.jpg" alt="vanuatu-business-hub-banner">
-<h1 style="color:white;font-size:clamp(32px,5vw,48px);margin:0 0 12px">Discover Local Businesses Across Vanuatu</h1>
-<p style="max-width:680px;margin:0 auto 25px;line-height:1.7;color:#e4edf2">Find products, services and local businesses from Torba, Sanma, Penama, Malampa, Shefa and Tafea.</p>
-<a class="btn" href="directory.html">Explore the Directory</a> <a class="btn secondary" href="register.html">Register for Free</a>
+<section class="home-hero">
+  <div class="hero-content">
+
+    <img
+      class="hero-logo"
+      src="assets/vanuatu-business-hub-banner.jpg"
+      alt="Vanuatu Business Hub banner">
+
+    <div class="hero-label">Vanuatu's Business Marketplace</div>
+
+    <h1>Discover Local Businesses Across Vanuatu</h1>
+
+    <p>
+      Find products, services and local businesses from Torba, Sanma,
+      Penama, Malampa, Shefa and Tafea. Connect with local businesses
+      and help communities grow.
+    </p>
+
+    <div class="hero-buttons">
+      <a class="btn primary-gold" href="directory.html">
+        Explore the Directory
+      </a>
+
+      <a class="btn secondary" href="register.html">
+        Register for Free
+      </a>
+    </div>
+
+  </div>
 </section>
-<main><h2>One marketplace. Six provinces.</h2><p class="muted">Vanuatu Business Hub helps people discover local businesses and gives business owners a simple place to introduce what they offer.</p>
-<div class="grid" style="margin-top:22px">
-<div class="card"><h3>Find businesses</h3><p class="muted">Search by business name, service, category or province.</p><a href="directory.html">Browse directory →</a></div>
-<div class="card"><h3>Free business listing</h3><p class="muted">Submit your business details for administrator review.</p><a href="register.html">Register your business →</a></div>
-<div class="card"><h3>All six provinces</h3><p class="muted">Torba · Sanma · Penama · Malampa · Shefa · Tafea</p></div></div>
-<div class="notice"><strong>How listings work:</strong> Business owners can submit a free listing. Listings are reviewed by the Hub administrator before they appear in the public directory.</div></main>
-<footer><strong>Vanuatu Business Hub</strong><br>Connect · Trade · Grow<br>Connecting businesses across Torba, Sanma, Penama, Malampa, Shefa and Tafea.</footer>
+
+<!-- MAIN INTRODUCTION -->
+
+<main class="container">
+
+  <section class="intro-section">
+
+    <div class="section-heading">
+      <div class="eyebrow">Connect · Trade · Grow</div>
+
+      <h2>One Marketplace. Six Provinces.</h2>
+
+      <p>
+        Vanuatu Business Hub helps people discover local businesses
+        and gives business owners a simple place to introduce what
+        they offer to customers across Vanuatu.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">⌕</div>
+
+        <h3>Find Local Businesses</h3>
+
+        <p>
+          Search for businesses by name, service, category or province.
+          Discover local products and services in one convenient place.
+        </p>
+
+        <a class="card-link" href="directory.html">
+          Browse the Directory →
+        </a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">＋</div>
+
+        <h3>Free Business Listing</h3>
+
+        <p>
+          Introduce your business to more people. Submit your details
+          for review and create your place in the Vanuatu business
+          community.
+        </p>
+
+        <a class="card-link" href="register.html">
+          Register Your Business →
+        </a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">⌂</div>
+
+        <h3>Support Local Growth</h3>
+
+        <p>
+          Connect customers with businesses from local communities
+          and help make it easier to discover services throughout
+          the islands.
+        </p>
+
+        <a class="card-link" href="about.html">
+          Learn About the Hub →
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SIX PROVINCES -->
+
+  <section class="provinces-section">
+    <div class="provinces-panel">
+
+      <h2>Connecting Businesses Across Vanuatu</h2>
+
+      <p>
+        Our marketplace is designed to support businesses throughout
+        all six provinces, making it easier for customers to discover
+        local services wherever they are.
+      </p>
+
+      <div class="province-list">
+        <span>Torba</span>
+        <span>Sanma</span>
+        <span>Penama</span>
+        <span>Malampa</span>
+        <span>Shefa</span>
+        <span>Tafea</span>
+      </div>
+
+      <a class="btn primary-gold" href="directory.html">
+        Explore Businesses
+      </a>
+
+    </div>
+  </section>
+
+  <!-- LISTING NOTICE -->
+
+  <div class="notice">
+    <div>
+      <strong>How business listings work:</strong>
+      Business owners can submit a free listing. Each submission
+      is reviewed by the Vanuatu Business Hub administrator before
+      it appears in the public directory.
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <strong>Vanuatu Business Hub</strong><br>
+  <span class="footer-tagline">Connect · Trade · Grow</span><br>
+  Connecting businesses across Torba, Sanma, Penama, Malampa,
+  Shefa and Tafea.
+</footer>
+
+<!-- MOBILE NAVIGATION SCRIPT -->
 
 <script>
-
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
@@ -407,32 +834,30 @@ function closeMenu() {
 }
 
 if (menuToggle && mainNav) {
-
-  menuToggle.addEventListener("click", function() {
+  menuToggle.addEventListener("click", function () {
     const isOpen = mainNav.classList.toggle("open");
 
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.textContent = isOpen ? "✕" : "☰";
   });
 
-  mainNav.querySelectorAll("a").forEach(link => {
+  mainNav.querySelectorAll("a").forEach(function (link) {
     link.addEventListener("click", closeMenu);
   });
 
-  document.addEventListener("keydown", function(event) {
+  document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       closeMenu();
     }
   });
 
-  window.addEventListener("resize", function() {
-    if (window.innerWidth > 650) {
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 760) {
       closeMenu();
     }
   });
 }
-
 </script>
+
 </body>
 </html>
-
