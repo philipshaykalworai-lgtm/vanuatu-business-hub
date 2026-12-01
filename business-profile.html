@@ -729,6 +729,41 @@ async function loadBusinessProfile() {
       addAction('Visit Website', website);
     }
 
+function createWhatsAppLink(phone) {
+  if (!phone) return null;
+
+  // Remove spaces, brackets, hyphens and other symbols
+  let number = phone.replace(/\D/g, '');
+
+  // Convert Vanuatu local numbers to international format
+  if (number.startsWith('678')) {
+    // Already has Vanuatu country code
+  } else if (number.startsWith('0')) {
+    number = '678' + number.substring(1);
+  } else {
+    number = '678' + number;
+  }
+
+  return `https://wa.me/${number}`;
+}
+
+// Add WhatsApp Contact button
+if (business.phone) {
+  const whatsappLink = createWhatsAppLink(business.phone);
+
+  if (whatsappLink) {
+    const whatsappButton = document.createElement('a');
+
+    whatsappButton.className = 'action-button';
+    whatsappButton.href = whatsappLink;
+    whatsappButton.target = '_blank';
+    whatsappButton.rel = 'noopener noreferrer';
+    whatsappButton.textContent = 'WhatsApp Contact';
+
+    contactActions.appendChild(whatsappButton);
+  }
+}
+
     message.hidden = true;
     profileCard.hidden = false;
 
