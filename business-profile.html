@@ -760,7 +760,8 @@ function displayBusinessMap(business) {
 
   mapSection.hidden = false;
 }
-
+displayBusinessMap(business);
+    
     setText('businessContact', business.contact_name);
     setText('businessPhone', business.phone);
     setText('businessEmail', business.email);
