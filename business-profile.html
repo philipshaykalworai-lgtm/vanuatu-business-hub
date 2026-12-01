@@ -768,6 +768,40 @@ document.addEventListener('keydown', event => {
 });
 
 loadBusinessProfile();
+  const shareProfileBtn = document.getElementById('shareProfileBtn');
+
+shareProfileBtn?.addEventListener('click', async () => {
+  const profileUrl = window.location.href;
+
+  const businessName =
+    document.getElementById('businessName')?.textContent?.trim()
+    || 'Vanuatu Business Hub business';
+
+  const shareData = {
+    title: businessName,
+    text: `View ${businessName} on Vanuatu Business Hub`,
+    url: profileUrl
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(profileUrl);
+
+      shareProfileBtn.textContent = 'Link Copied!';
+      setTimeout(() => {
+        shareProfileBtn.textContent = 'Share Profile';
+      }, 2000);
+    } else {
+      prompt('Copy this business profile link:', profileUrl);
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') {
+      console.error('Could not share profile:', error);
+    }
+  }
+});
 </script>
 
 </body>
