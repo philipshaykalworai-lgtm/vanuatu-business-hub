@@ -253,43 +253,147 @@ nav a.active {
   color: var(--muted);
 }
 
-/* WHO WE ARE */
+
+/* WHO WE ARE - PREMIUM DESIGN */
+
+.intro-section {
+  background: #FFFFFF;
+}
 
 .intro-grid {
   display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 35px;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
   align-items: center;
+}
+
+.intro-image {
+  position: relative;
+  min-height: 420px;
+}
+
+.intro-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 12px 35px rgba(18,48,74,.12);
+}
+
+.intro-image::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  right: -12px;
+  width: 45%;
+  height: 45%;
+  border-right: 5px solid var(--orange);
+  border-bottom: 5px solid var(--orange);
+  border-radius: 0 0 16px 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-label {
+  display: inline-block;
+  color: #D88908;
+  background: #FFF3DA;
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
 }
 
 .intro-content h2 {
   font-family: 'Montserrat', sans-serif;
   color: var(--navy);
-  font-size: 30px;
+  font-size: clamp(27px, 3vw, 36px);
+  line-height: 1.3;
   margin-bottom: 20px;
 }
 
 .intro-content p {
   color: var(--muted);
-  margin-bottom: 15px;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 17px;
+}
+
+.intro-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 13px 25px;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: .25s;
+}
+
+.intro-button:hover {
+  background: var(--orange);
+  color: var(--navy);
+  transform: translateY(-2px);
 }
 
 .intro-highlight {
   background: var(--navy);
   color: white;
-  padding: 35px;
-  border-radius: 14px;
+  padding: 30px;
+  border-radius: 12px;
   border-left: 5px solid var(--orange);
+  margin-top: 25px;
 }
 
 .intro-highlight h3 {
   color: var(--orange);
   font-family: 'Montserrat', sans-serif;
-  margin-bottom: 15px;
+  margin-bottom: 10px;
 }
 
 .intro-highlight p {
   color: #E5EAF0;
+  margin-bottom: 0;
+}
+
+/* WHO WE ARE RESPONSIVE */
+
+@media(max-width: 850px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .intro-image {
+    min-height: 320px;
+  }
+
+  .intro-image img {
+    height: 320px;
+  }
+}
+
+@media(max-width: 480px) {
+  .intro-image {
+    min-height: 250px;
+  }
+
+  .intro-image img {
+    height: 250px;
+  }
+
+  .intro-highlight {
+    padding: 23px;
+  }
 }
 
 /* MISSION AND VISION */
@@ -908,16 +1012,35 @@ footer {
   </div>
 </section>
 
+
 <!-- WHO WE ARE -->
 
-<section class="section">
+<section class="section intro-section">
   <div class="container">
 
     <div class="intro-grid">
 
+      <!-- IMAGE -->
+
+      <div class="intro-image">
+        <img
+          src="assets/about_business.jpg"
+          alt="Local business owners and entrepreneurs in Vanuatu"
+          loading="lazy"
+        >
+      </div>
+
+      <!-- CONTENT -->
+
       <div class="intro-content">
 
-        <h2>Who We Are</h2>
+        <span class="intro-label">
+          ABOUT OUR PLATFORM
+        </span>
+
+        <h2>
+          Bringing Vanuatu Businesses Closer Together
+        </h2>
 
         <p>
           Vanuatu Business Hub is an online business marketplace
@@ -932,22 +1055,26 @@ footer {
         </p>
 
         <p>
-          We aim to make it easier for people to discover local
-          businesses and support the growth of enterprise in
-          communities throughout Vanuatu.
+          We believe that making businesses easier to discover
+          creates stronger connections and new opportunities
+          for communities across the country.
         </p>
 
-      </div>
+        <a href="directory.html" class="intro-button">
+          Explore Business Directory →
+        </a>
 
-      <div class="intro-highlight">
+        <div class="intro-highlight">
 
-        <h3>Connecting Vanuatu</h3>
+          <h3>Connecting Vanuatu</h3>
 
-        <p>
-          One platform bringing together customers, entrepreneurs,
-          suppliers and service providers to create stronger
-          business connections and opportunities.
-        </p>
+          <p>
+            One platform bringing together customers,
+            entrepreneurs, suppliers and service providers
+            to create stronger business connections.
+          </p>
+
+        </div>
 
       </div>
 
@@ -955,6 +1082,7 @@ footer {
 
   </div>
 </section>
+
 
 <!-- MISSION AND VISION -->
 
