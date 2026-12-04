@@ -604,6 +604,9 @@ footer a:hover {
 
 /* MOBILE */
 
+
+/* MOBILE */
+
 @media (max-width: 760px) {
   .navbar {
     flex-wrap: wrap;
@@ -645,6 +648,16 @@ footer a:hover {
 
   .hero {
     padding: 70px 0;
+  }
+
+  .hero-content {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 7vw, 40px);
   }
 
   .hero p {
@@ -698,14 +711,10 @@ footer a:hover {
     max-width: 320px;
   }
 }
-.hero-content {
-  margin-left: 0;
-  margin-right: 0;
-  max-width: 100%;
-}
 
-.hero h1 {
-  font-size: clamp(30px, 7vw, 40px);
+
+
+
 }
 @media (prefers-reduced-motion: reduce) {
   html {
