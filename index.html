@@ -14,16 +14,29 @@
 <style>
 :root {
   --navy: #12304A;
+  --navy-dark: #0B2033;
   --navy-light: #18516A;
-  --teal: #16A6A1;
+
+  --orange: #F5A623;
+  --orange-light: #FFF3DA;
+
+  --teal: #43D5C5;
   --teal-light: #43D5C5;
-  --gold: #F2B544;
-  --cloud: #F5F8FA;
-  --white: #ffffff;
-  --ink: #203040;
-  --muted: #687887;
-  --line: #dfe7ed;
-  --shadow: 0 12px 32px rgba(18,48,74,.08);
+
+  --light: #F4F7FA;
+  --cloud: #F4F7FA;
+  --white: #FFFFFF;
+
+  --text: #344054;
+  --ink: #344054;
+  --muted: #667085;
+
+  --border: #E5EAF0;
+  --line: #E5EAF0;
+
+  --gold: #F5A623;
+
+  --shadow: 0 12px 35px rgba(18, 48, 74, 0.08);
 }
 
 * {
@@ -35,20 +48,21 @@ html {
 }
 
 body {
-  margin: 0;
-  background: var(--cloud);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
 }
 
 a {
   color: inherit;
 }
 
-h1, h2, h3 {
-  color: var(--navy);
-  line-height: 1.25;
+h1,
+h2,
+h3,
+h4,
+.brand-name {
+  font-family: 'Montserrat', sans-serif;
 }
 
 p {
@@ -165,15 +179,6 @@ nav a.active {
 
 /* HERO */
 
-.home-hero {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(67,213,197,.15), transparent 30%),
-    linear-gradient(125deg, var(--navy), var(--navy-light));
-  color: white;
-  padding: 58px 20px 70px;
-  text-align: center;
-  overflow: hidden;
-}
 
 .hero-content {
   max-width: 1000px;
@@ -208,7 +213,7 @@ nav a.active {
   letter-spacing: -.7px;
 }
 
-.home-hero p {
+ p {
   max-width: 720px;
   margin: 0 auto 28px;
   color: #e3edf3;
@@ -224,6 +229,9 @@ nav a.active {
   gap: 12px;
 }
 .home-hero {
+  position: relative;
+  overflow: hidden;
+
   background:
     linear-gradient(
       rgba(18, 48, 74, 0.78),
@@ -235,7 +243,7 @@ nav a.active {
   background-position: center;
   background-repeat: no-repeat;
 
-  color: white;
+  color: var(--white);
   padding: 100px 20px;
   text-align: center;
 }
@@ -678,6 +686,7 @@ footer strong {
     </nav>
 
   </div>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </header>
 
 <!-- HERO SECTION -->
