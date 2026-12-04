@@ -349,7 +349,9 @@ button:focus-visible {
   text-transform: uppercase;
   margin-bottom: 12px;
 }
-
+.provinces-panel .section-label {
+  color: var(--orange);
+}
 .section-heading h2 {
   color: var(--navy);
   font-family: 'Montserrat', sans-serif;
@@ -696,7 +698,15 @@ footer a:hover {
     max-width: 320px;
   }
 }
+.hero-content {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 100%;
+}
 
+.hero h1 {
+  font-size: clamp(30px, 7vw, 40px);
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1040,26 +1050,42 @@ footer a:hover {
 </footer>
 
 <script>
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
 
-menuToggle.addEventListener("click", function () {
-  const isOpen = mainNav.classList.toggle("open");
+(() => {
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+  const year = document.getElementById("year");
 
-  menuToggle.setAttribute("aria-expanded", isOpen);
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-});
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
 
-mainNav.querySelectorAll("a").forEach(function (link) {
-  link.addEventListener("click", function () {
-    mainNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-  });
-});
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      }
+    });
+  }
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+})();
+
 </script>
 
 </body>
