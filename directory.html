@@ -155,8 +155,13 @@ header {
 nav {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 2vw, 22px);
-  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(8px, 1.3vw, 18px);
+  flex-wrap: nowrap;
+}
+
+nav a {
+  white-space: nowrap;
 }
 
 nav a {
