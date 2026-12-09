@@ -9,7 +9,7 @@
 
 <title>Vanuatu Business Hub | Connect · Trade · Grow</title>
 
-      <link rel="icon" type="image/webp" href="assets/Logo.webp">
+<link rel="icon" type="image/webp" href="assets/Logo.webp">
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -18,26 +18,19 @@
   --navy: #12304A;
   --navy-dark: #0B2033;
   --navy-light: #18516A;
-
   --orange: #F5A623;
   --orange-light: #FFF3DA;
-
   --teal: #43D5C5;
   --teal-light: #43D5C5;
-
   --light: #F4F7FA;
   --cloud: #F4F7FA;
   --white: #FFFFFF;
-
   --text: #344054;
   --ink: #344054;
   --muted: #667085;
-
   --border: #E5EAF0;
   --line: #E5EAF0;
-
   --gold: #F5A623;
-
   --shadow: 0 12px 35px rgba(18, 48, 74, 0.08);
 }
 
@@ -61,11 +54,13 @@ a {
   color: inherit;
 }
 
-h1,
-h2,
-h3,
-h4,
-.brand-name {
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+h1, h2, h3, h4, .brand-name {
   font-family: 'Montserrat', sans-serif;
 }
 
@@ -183,20 +178,26 @@ nav a.active {
 
 /* HERO */
 
-
 .hero-content {
   max-width: 1000px;
   margin: 0 auto;
 }
 
-.hero-logo {
-  display: block;
-  width: min(100%, 820px);
-  max-height: 390px;
-  object-fit: contain;
-  margin: 0 auto 30px;
-  border-radius: 14px;
-  box-shadow: 0 18px 45px rgba(0,0,0,.18);
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      rgba(18, 48, 74, 0.78),
+      rgba(18, 48, 74, 0.88)
+    ),
+    url("assets/port_vila_market.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--white);
+  padding: 100px 20px;
+  text-align: center;
 }
 
 .hero-label {
@@ -217,7 +218,7 @@ nav a.active {
   letter-spacing: -.7px;
 }
 
- .home-hero p {
+.home-hero p {
   max-width: 720px;
   margin: 0 auto 28px;
   color: #e3edf3;
@@ -232,25 +233,7 @@ nav a.active {
   flex-wrap: wrap;
   gap: 12px;
 }
-.home-hero {
-  position: relative;
-  overflow: hidden;
 
-  background:
-    linear-gradient(
-      rgba(18, 48, 74, 0.78),
-      rgba(18, 48, 74, 0.88)
-    ),
-    url("assets/port_vila_market.jpg");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  color: var(--white);
-  padding: 100px 20px;
-  text-align: center;
-}
 /* BUTTONS */
 
 .btn {
@@ -507,6 +490,7 @@ footer strong {
 /* MOBILE NAVIGATION */
 
 @media (max-width: 760px) {
+
   header {
     padding: 10px 16px;
   }
@@ -541,13 +525,25 @@ footer strong {
     margin-left: auto;
   }
 
+  /* RIGHT-ALIGNED DROPDOWN */
+
   nav {
     display: none;
-    width: 100%;
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    left: auto;
+    width: min(280px, 90vw);
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 8px 0;
+    padding: 8px 12px;
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,.15);
+    border-top: 3px solid var(--gold);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    z-index: 1100;
   }
 
   nav.open {
@@ -557,18 +553,16 @@ footer strong {
   nav a {
     width: 100%;
     padding: 13px 10px;
-    border-top: 1px solid rgba(255,255,255,.12);
+    border-bottom: 1px solid rgba(255,255,255,.12);
     font-size: 14px;
   }
 
-  .home-hero {
-    padding: 35px 16px 45px;
+  nav a:last-child {
+    border-bottom: none;
   }
 
-  .hero-logo {
-    max-height: 260px;
-    margin-bottom: 25px;
-    border-radius: 10px;
+  .home-hero {
+    padding: 55px 16px 45px;
   }
 
   .home-hero h1 {
@@ -628,6 +622,7 @@ footer strong {
 /* SMALL PHONES */
 
 @media (max-width: 380px) {
+
   .brand-name {
     font-size: 15px;
   }
@@ -636,12 +631,20 @@ footer strong {
     font-size: 27px;
   }
 
-  .hero-logo {
-    max-height: 210px;
-  }
-
   .feature-card {
     padding: 19px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 </style>
@@ -670,6 +673,7 @@ footer strong {
     <button
       class="menu-toggle"
       id="menuToggle"
+      type="button"
       aria-label="Toggle navigation"
       aria-expanded="false"
       aria-controls="mainNav">
@@ -677,7 +681,7 @@ footer strong {
     </button>
 
     <nav id="mainNav" aria-label="Main navigation">
-      <a href="index.html" class="active">Home</a>
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="about.html">About</a>
       <a href="services.html">Services</a>
       <a href="directory.html">Directory</a>
@@ -705,6 +709,7 @@ footer strong {
     </p>
 
     <div class="hero-buttons">
+
       <a class="btn primary-gold" href="directory.html">
         Explore the Directory
       </a>
@@ -712,8 +717,8 @@ footer strong {
       <a class="btn secondary" href="register.html">
         Register for Free
       </a>
-    </div>
 
+    </div>
   </div>
 </section>
 
@@ -738,6 +743,7 @@ footer strong {
     <div class="feature-grid">
 
       <article class="feature-card">
+
         <div class="feature-icon" aria-hidden="true">⌕</div>
 
         <h3>Find Local Businesses</h3>
@@ -750,9 +756,11 @@ footer strong {
         <a class="card-link" href="directory.html">
           Browse the Directory →
         </a>
+
       </article>
 
       <article class="feature-card">
+
         <div class="feature-icon" aria-hidden="true">＋</div>
 
         <h3>Free Business Listing</h3>
@@ -766,9 +774,11 @@ footer strong {
         <a class="card-link" href="register.html">
           Register Your Business →
         </a>
+
       </article>
 
       <article class="feature-card">
+
         <div class="feature-icon" aria-hidden="true">⌂</div>
 
         <h3>Support Local Growth</h3>
@@ -782,6 +792,7 @@ footer strong {
         <a class="card-link" href="about.html">
           Learn About the Hub →
         </a>
+
       </article>
 
     </div>
@@ -790,6 +801,7 @@ footer strong {
   <!-- SIX PROVINCES -->
 
   <section class="provinces-section">
+
     <div class="provinces-panel">
 
       <h2>Connecting Businesses Across Vanuatu</h2>
@@ -819,12 +831,15 @@ footer strong {
   <!-- LISTING NOTICE -->
 
   <div class="notice">
+
     <div>
       <strong>How business listings work:</strong>
+
       Business owners can submit a free listing. Each submission
       is reviewed by the Vanuatu Business Hub administrator before
       it appears in the public directory.
     </div>
+
   </div>
 
 </main>
@@ -832,10 +847,14 @@ footer strong {
 <!-- FOOTER -->
 
 <footer>
+
   <strong>Vanuatu Business Hub</strong><br>
+
   <span class="footer-tagline">Connect · Trade · Grow</span><br>
+
   Connecting businesses across Torba, Sanma, Penama, Malampa,
   Shefa and Tafea.
+
 </footer>
 
 <!-- MOBILE NAVIGATION SCRIPT -->
@@ -853,28 +872,49 @@ function closeMenu() {
 }
 
 if (menuToggle && mainNav) {
+
   menuToggle.addEventListener("click", function () {
+
     const isOpen = mainNav.classList.toggle("open");
 
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.textContent = isOpen ? "✕" : "☰";
+
   });
 
   mainNav.querySelectorAll("a").forEach(function (link) {
+
     link.addEventListener("click", closeMenu);
+
   });
 
   document.addEventListener("keydown", function (event) {
+
     if (event.key === "Escape") {
       closeMenu();
     }
+
   });
 
   window.addEventListener("resize", function () {
+
     if (window.innerWidth > 760) {
       closeMenu();
     }
+
   });
+
+  document.addEventListener("click", function (event) {
+
+    const clickedInsideNav = mainNav.contains(event.target);
+    const clickedToggle = menuToggle.contains(event.target);
+
+    if (!clickedInsideNav && !clickedToggle) {
+      closeMenu();
+    }
+
+  });
+
 }
 </script>
 
