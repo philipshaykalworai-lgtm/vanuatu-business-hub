@@ -573,64 +573,88 @@ footer a:hover {
 }
 
 
-/* MOBILE */
-@media (max-width: 650px) {
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 760px) {
+
+  header {
+    padding: 10px 16px;
+  }
+
   .navbar {
-    position: relative;
-    width: 100%;
-    padding-right: 55px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo {
+    max-width: calc(100% - 60px);
+    gap: 9px;
+  }
+
+  .logo img {
+    width: 48px;
+    height: 48px;
   }
 
   .brand-name {
     font-size: 17px;
-  }
-
-  .logo img {
-    width: 50px;
-    height: 50px;
+    white-space: normal;
   }
 
   .tagline {
-    font-size: 8px;
+    font-size: 9px;
+    letter-spacing: 1px;
   }
 
   .menu-toggle {
     display: block;
     margin-left: auto;
-    position: absolute;
-    top: 10px;
-    right: 0;
-    z-index: 1001;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 7px 10px;
+    position: relative;
+    z-index: 1101;
   }
 
- nav {
-  display: none;
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  left: auto;
-  width: min(280px, 90vw);
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  padding: 8px 0;
-  background: var(--navy);
-  border: 1px solid #ffffff30;
-  border-radius: 10px;
-  box-shadow: 0 8px 20px #00000030;
-  z-index: 1001;
-}
+  /* RIGHT-ALIGNED MOBILE DROPDOWN */
+
+  nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    left: auto;
+    width: min(280px, 90vw);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 8px 12px;
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,.15);
+    border-top: 3px solid var(--orange);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    z-index: 1100;
+  }
+
   nav.open {
     display: flex;
   }
 
- nav a {
+  nav a {
     display: block;
     width: 100%;
+    padding: 13px 10px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
     font-size: 14px;
-    padding: 9px 16px;
     text-align: left;
-}
+  }
+
+  nav a:last-child {
+    border-bottom: none;
+  }
 
   .values-grid,
   .pillars-grid {
@@ -666,11 +690,25 @@ footer a:hover {
     font-size: 25px;
   }
 }
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--teal);
-  outline-offset: 4px;
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .intro-highlight {
+    padding: 20px;
+  }
+
 }
+
 </style>
 </head>
 
@@ -1006,7 +1044,22 @@ button:focus-visible {
   const mainNav = document.getElementById("mainNav");
   const year = document.getElementById("year");
 
+ 
+(() => {
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+  const year = document.getElementById("year");
+
+  function closeMenu() {
+    if (!menuToggle || !mainNav) return;
+
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  }
+
   if (menuToggle && mainNav) {
+
     menuToggle.addEventListener("click", () => {
       const isOpen = mainNav.classList.toggle("open");
 
@@ -1015,18 +1068,27 @@ button:focus-visible {
     });
 
     mainNav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
+      link.addEventListener("click", closeMenu);
     });
 
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        !mainNav.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) {
+        closeMenu();
       }
     });
   }
@@ -1035,6 +1097,7 @@ button:focus-visible {
     year.textContent = new Date().getFullYear();
   }
 })();
+
 </script>
 
 
