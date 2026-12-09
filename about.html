@@ -1038,13 +1038,8 @@ footer a:hover {
 </footer>
 
 
-<script>
-(() => {
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
-  const year = document.getElementById("year");
 
- 
+<script>
 (() => {
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
@@ -1060,7 +1055,9 @@ footer a:hover {
 
   if (menuToggle && mainNav) {
 
-    menuToggle.addEventListener("click", () => {
+    menuToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+
       const isOpen = mainNav.classList.toggle("open");
 
       menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -1097,8 +1094,8 @@ footer a:hover {
     year.textContent = new Date().getFullYear();
   }
 })();
-
 </script>
+
 
 
 </body>
