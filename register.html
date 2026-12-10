@@ -828,8 +828,8 @@ console.log('Registration record:', record);
       .from('businesses')
       .insert(record);
 
-    if (error) {
-  console.error('Business image upload failed:', error);
+   if (error) {
+  console.error('Business registration insert failed:', error);
   throw error;
 }
     
