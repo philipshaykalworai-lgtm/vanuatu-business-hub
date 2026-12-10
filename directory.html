@@ -646,8 +646,32 @@ footer a:hover {
 <p id="count" class="muted" aria-live="polite"></p><section id="businessGrid" class="grid"></section><div id="empty" class="panel" style="display:none;text-align:center"><h2>No approved listings yet</h2><p class="muted">Business listings will appear here after administrator approval.</p><a class="btn" href="register.html">Register a business</a></div>
 <div class="notice">Only listings approved by the Hub administrator appear in this public directory.</div></main>
 
-<footer>
 
+<footer>
+  <div class="container">
+
+    <p><strong>Vanuatu Business Hub</strong></p>
+
+    <p class="footer-tagline">CONNECT · TRADE · GROW</p>
+
+    <p>Connecting businesses across Vanuatu.</p>
+
+    <p>
+      © <span id="year"></span> Vanuatu Business Hub.
+      All Rights Reserved.
+    </p>
+
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="about.html">About</a> |
+      <a href="services.html">Services</a> |
+      <a href="directory.html">Directory</a>
+    </p>
+
+  </div>
+</footer>
+
+<script>
 const grid = document.getElementById('businessGrid');
 const empty = document.getElementById('empty');
 const count = document.getElementById('count');
@@ -720,7 +744,8 @@ async function loadCategories() {
     if (error) throw error;
 
     const selectedCategory = categorySelect.value;
-
+document.getElementById('year').textContent =
+  new Date().getFullYear();
     // Remove duplicates and ignore blank categories
     const categories = [...new Set(
       data
