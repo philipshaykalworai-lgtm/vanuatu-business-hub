@@ -1039,35 +1039,56 @@ nav a.active {
   </div>
 </footer>
 
-<script>
 
+<script>
 (() => {
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
   const year = document.getElementById("year");
 
+  function closeMenu() {
+    if (!menuToggle || !mainNav) return;
+
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.textContent = "☰";
+  }
+
   if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", () => {
+
+    menuToggle.addEventListener("click", event => {
+      event.stopPropagation();
+
       const isOpen = mainNav.classList.toggle("open");
 
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
       menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
     mainNav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-      });
+      link.addEventListener("click", closeMenu);
     });
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
+      if (event.key === "Escape") closeMenu();
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        !mainNav.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
       }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) closeMenu();
     });
   }
 
@@ -1075,7 +1096,6 @@ nav a.active {
     year.textContent = new Date().getFullYear();
   }
 })();
-
 </script>
 
 </body>
