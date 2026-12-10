@@ -624,7 +624,15 @@ footer a:hover {
 </div>
 </div>
 
-<label for="description">Describe your products or services *</label><textarea id="description" required rows="4" maxlength="600"></textarea>
+<label for="description">Describe your products or services *</label>
+  <textarea
+    id="description"
+    required
+    rows="4"
+    minlength="5"
+    maxlength="500"
+    placeholder="Describe your business and the services you offer..."
+></textarea>
 <p style="font-size:13px;color:#687887"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="consent" required style="width:auto;margin-top:2px"> I confirm that I am authorised to submit these business details and agree that approved listing information may be displayed publicly.</label></p>
 <button type="submit">Submit free listing</button> <a class="btn secondary" href="directory.html">Back to directory</a>
 <div id="formMessage" role="status" style="margin-top:14px"></div></form>
