@@ -55,7 +55,8 @@ a {
   margin: auto;
 }
 
-/* HEADER */
+
+/* STANDARD WEBSITE HEADER */
 
 header {
   background: var(--navy);
@@ -64,18 +65,19 @@ header {
   top: 0;
   z-index: 1000;
   border-bottom: 4px solid var(--orange);
-  box-shadow: 0 4px 18px rgba(0,0,0,.08);
+  padding: 10px clamp(16px, 4vw, 56px);
+  width: 100%;
 }
 
 .navbar {
-  width: 92%;
-  max-width: 1237px;
-  min-height: 78px;
-  margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
   gap: 20px;
+  position: relative;
 }
 
 .logo {
@@ -83,15 +85,16 @@ header {
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+  color: white;
 }
 
 .logo img {
-  width: 55px;
-  height: 55px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
   border-radius: 50%;
-  border: 2px solid white;
   background: white;
+  padding: 2px;
 }
 
 .brand-text {
@@ -102,7 +105,7 @@ header {
 
 .brand-name {
   font-family: 'Montserrat', sans-serif;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -117,27 +120,32 @@ header {
 
 .tagline {
   color: var(--orange);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.3px;
   margin-top: 5px;
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  justify-content: flex-end;
+  gap: clamp(8px, 1.3vw, 18px);
+  flex-wrap: nowrap;
 }
 
 nav a {
   color: white;
-  font-size: 12px;
+  text-decoration: none;
+  font-size: 14px;
   font-weight: 700;
-  transition: color .2s;
+  padding: 9px 0;
+  white-space: nowrap;
+  transition: color .2s ease;
 }
 
 nav a:hover,
+nav a:focus,
 nav a.active {
   color: var(--orange);
 }
@@ -145,11 +153,11 @@ nav a.active {
 .menu-toggle {
   display: none;
   background: transparent;
-  border: 1px solid rgba(255,255,255,.7);
+  border: 1px solid white;
   color: white;
   padding: 7px 12px;
-  border-radius: 7px;
-  font-size: 21px;
+  border-radius: 5px;
+  font-size: 20px;
   cursor: pointer;
 }
 
@@ -601,9 +609,6 @@ footer a:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-
-
-/* MOBILE */
 
   /* SMALL TABLET NAVIGATION */
 
