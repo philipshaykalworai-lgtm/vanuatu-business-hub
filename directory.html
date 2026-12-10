@@ -87,23 +87,15 @@ label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
 }
 /* COMMON NAVIGATION HEADER */
 
-header {
-  background: var(--navy);
-  color: white;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  border-bottom: 4px solid var(--gold);
-  padding: 10px clamp(16px, 4vw, 56px);
-  width: 100%;
-}
 
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  gap: 18px;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 20px;
   position: relative;
 }
 
@@ -191,10 +183,106 @@ nav a.active {
 
 
 
-@media (max-width: 650px) {
+
+/* TABLET NAVIGATION */
+
+@media (max-width: 850px) and (min-width: 761px) {
+  nav {
+    gap: 9px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .navbar {
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 760px) {
   header {
     padding: 10px 16px;
   }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo {
+    max-width: calc(100% - 60px);
+    gap: 9px;
+  }
+
+  .logo img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+    white-space: normal;
+  }
+
+  .tagline {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+    min-width: 44px;
+    min-height: 44px;
+    position: relative;
+    z-index: 1101;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    left: auto;
+    width: min(280px, 90vw);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 8px 12px;
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,.15);
+    border-top: 3px solid var(--gold);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    z-index: 1100;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    display: block;
+    width: 100%;
+    padding: 13px 10px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    font-size: 14px;
+    text-align: left;
+  }
+
+  nav a:last-child {
+    border-bottom: none;
+  }
+}
+
 
   .navbar {
     display: flex;
