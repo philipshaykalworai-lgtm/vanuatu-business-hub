@@ -815,20 +815,27 @@ form.addEventListener('submit', async function(e) {
     const get = id =>
       document.getElementById(id).value.trim();
 
-  // Upload the company logo
+ // Upload the company logo
+console.log('Starting logo upload...');
+
 const logoUrl = await uploadBusinessImage(
   client,
   logoFile,
   'incoming'
 );
 
+console.log('Logo upload completed:', logoUrl);
+
 // Upload the optional cover photo
+console.log('Starting cover photo upload...');
+
 const coverUrl = await uploadBusinessImage(
   client,
   coverFile,
   'incoming'
 );
-    msg.textContent = 'Saving your business registration...';
+
+console.log('Cover photo upload completed:', coverUrl);   msg.textContent = 'Saving your business registration...';
 
     const trackingCode = crypto.randomUUID();
 
