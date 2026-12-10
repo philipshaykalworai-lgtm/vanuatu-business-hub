@@ -608,6 +608,54 @@ footer .container {
     order: initial;
   }
 }
+  /* FIX DESKTOP AND MOBILE NAVIGATION */
+
+@media (min-width: 761px) {
+  header .navbar {
+    flex-wrap: nowrap;
+  }
+
+  header .navbar .menu-toggle {
+    display: none !important;
+  }
+
+  header .navbar nav {
+    display: flex !important;
+    position: static;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(8px, 1.3vw, 18px);
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  header .navbar nav a {
+    display: inline-block;
+    width: auto;
+    padding: 9px 0;
+    border: none;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  header .navbar .menu-toggle {
+    display: block !important;
+  }
+
+  header .navbar nav {
+    display: none;
+  }
+
+  header .navbar nav.open {
+    display: flex;
+  }
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script></head><body>
 
 <header>
