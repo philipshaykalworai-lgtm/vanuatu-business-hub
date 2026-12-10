@@ -428,26 +428,32 @@ nav a.active {
   color: #59420f;
 }
 
-/* FOOTER */
+
+/* FOOTER - STANDARD WEBSITE DESIGN */
 
 footer {
-  border-top: 1px solid var(--line);
-  background: white;
+  background: #0B2033;
+  color: #D5DEE7;
+  padding: 30px 0;
   text-align: center;
-  color: var(--muted);
   font-size: 13px;
-  padding: 30px 16px;
-  line-height: 1.8;
+}
+
+footer p {
+  margin: 5px 0;
 }
 
 footer strong {
-  color: var(--navy);
-  font-size: 16px;
+  color: white;
 }
 
-.footer-tagline {
-  color: var(--teal);
-  font-weight: 800;
+footer a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: white;
 }
 
 /* TABLET */
@@ -836,17 +842,31 @@ footer strong {
 
 </main>
 
+
 <!-- FOOTER -->
 
 <footer>
+  <div class="container">
 
-  <strong>Vanuatu Business Hub</strong><br>
+    <p><strong>Vanuatu Business Hub</strong></p>
 
-  <span class="footer-tagline">Connect · Trade · Grow</span><br>
+    <p>CONNECT · TRADE · GROW</p>
 
-  Connecting businesses across Torba, Sanma, Penama, Malampa,
-  Shefa and Tafea.
+    <p>Connecting businesses across Vanuatu.</p>
 
+    <p>
+      © <span id="year"></span> Vanuatu Business Hub.
+      All Rights Reserved.
+    </p>
+
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="about.html">About</a> |
+      <a href="services.html">Services</a> |
+      <a href="directory.html">Directory</a>
+    </p>
+
+  </div>
 </footer>
 
 <!-- MOBILE NAVIGATION SCRIPT -->
