@@ -429,6 +429,7 @@ footer a:hover {
   color: var(--gold);
   font-weight: 700;
 }
+
 /* FINAL DIRECTORY PAGE POLISH */
 
 body {
@@ -473,26 +474,19 @@ footer .container {
   padding: 0 20px;
 }
 
-@media (max-width: 760px) {
-  #businessGrid .business-card {
-    padding: 16px;
-  }
+/* HEADER POSITIONING */
 
-  #businessGrid .business-cover-wrap {
-    width: calc(100% + 32px);
-    margin: -16px -16px 16px;
-  }
-@media (max-width: 760px) {
-  header .navbar nav {
-    position: absolute;
-    top: calc(100% + 14px);
-    right: 0;
-    left: auto;
-    width: min(280px, 90vw);
-    order: initial;
-  }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
-  /* FIX DESKTOP AND MOBILE NAVIGATION */
+
+.navbar {
+  position: relative;
+}
+
+/* DESKTOP NAVIGATION */
 
 @media (min-width: 761px) {
   header .navbar {
@@ -527,19 +521,133 @@ footer .container {
   }
 }
 
+/* MOBILE NAVIGATION */
+
 @media (max-width: 760px) {
-  header .navbar .menu-toggle {
+
+  header {
+    padding: 10px 16px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .tagline {
+    font-size: 9px;
+  }
+
+  .menu-toggle {
     display: block !important;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   header .navbar nav {
     display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    left: auto;
+    width: min(280px, 90vw);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px;
+    background: var(--navy);
+    border: 1px solid #ffffff25;
+    border-top: 3px solid var(--gold);
+    border-radius: 10px;
+    box-shadow: 0 12px 25px #0003;
+    z-index: 1100;
   }
 
   header .navbar nav.open {
-    display: flex;
+    display: flex !important;
+  }
+
+  header .navbar nav a {
+    display: block;
+    width: 100%;
+    padding: 13px 12px;
+    border-bottom: 1px solid #ffffff18;
+    font-size: 14px;
+  }
+
+  header .navbar nav a:last-child {
+    border-bottom: none;
+  }
+
+  #businessGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #businessGrid .business-card {
+    padding: 16px;
+  }
+
+  #businessGrid .business-cover-wrap {
+    width: calc(100% + 32px);
+    margin: -16px -16px 16px;
+    height: 165px;
+  }
+
+  .filter-panel {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .filter-actions {
+    justify-content: stretch;
+  }
+
+  .filter-actions button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  main {
+    margin: 20px auto;
+    padding: 0 14px;
+  }
+
+  .directory-hero {
+    padding: 45px 16px;
+    min-height: 230px;
+  }
+
+  .directory-hero h1 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .directory-hero p {
+    font-size: 14px;
+  }
+
+  input,
+  select {
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .panel {
+    padding: 16px;
+    border-radius: 12px;
   }
 }
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script></head><body>
 
 <header>
