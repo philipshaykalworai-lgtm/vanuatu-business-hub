@@ -2,7 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Vanuatu Business Hub connects customers with local businesses across all six provinces.">
 <title>Free Business Registration | Vanuatu Business Hub</title><link rel="icon" type="image/webp" href="assets/Logo.webp"><style>
-:root{--navy:#12304A;--teal:#16A6A1;--gold:#F2B544;--cloud:#F5F8FA;--ink:#203040;--muted:#687887;--line:#dfe7ed}
+:root {
+  --navy: #12304A;
+  --teal: #43D5C5;
+  --gold: #F5A623;
+  --cloud: #F4F7FA;
+  --ink: #203040;
+  --muted: #667085;
+  --line: #E5EAF0;
+}
 *{box-sizing:border-box}body{margin:0;background:var(--cloud);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
 header{background:var(--navy);color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{font-size:20px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--gold)}
@@ -315,6 +323,165 @@ nav a.active {
   font-size: 18px;
   margin-bottom: 6px;
 }
+  
+/* STANDARD VBH HEADER AND NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: var(--navy);
+  border-bottom: 4px solid var(--gold);
+  padding: 10px clamp(16px, 4vw, 56px);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 20px;
+  position: relative;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 1.3vw, 18px);
+  flex-wrap: nowrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 0;
+  white-space: nowrap;
+}
+
+nav a:hover,
+nav a:focus,
+nav a.active {
+  color: var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* DESKTOP */
+
+@media (min-width: 761px) {
+  .navbar {
+    flex-wrap: nowrap;
+  }
+
+  .menu-toggle {
+    display: none !important;
+  }
+
+  nav {
+    display: flex !important;
+    position: static;
+    width: auto;
+    flex-direction: row;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  header {
+    padding: 10px 16px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .menu-toggle {
+    display: block !important;
+    margin-left: auto;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    left: auto;
+    width: min(280px, 90vw);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px;
+    background: var(--navy);
+    border: 1px solid #ffffff25;
+    border-top: 3px solid var(--gold);
+    border-radius: 10px;
+    box-shadow: 0 12px 25px #0003;
+    z-index: 1100;
+  }
+
+  nav.open {
+    display: flex !important;
+  }
+
+  nav a {
+    display: block;
+    width: 100%;
+    padding: 13px 12px;
+    border-bottom: 1px solid #ffffff18;
+  }
+
+  nav a:last-child {
+    border-bottom: none;
+  }
+}
+
+/* BUTTON CONSISTENCY */
+
+button[type="submit"] {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  min-height: 46px;
+}
+
+button[type="submit"]:hover {
+  background: var(--teal);
+}
+
+button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script></head><body>
 
 <header>
@@ -615,20 +782,19 @@ form.addEventListener('submit', async function(e) {
     const get = id =>
       document.getElementById(id).value.trim();
 
-    // Upload the company logo
-    const logoUrl = await uploadBusinessImage(
-      client,
-      logoFile,
-      'logos'
-    );
+  // Upload the company logo
+const logoUrl = await uploadBusinessImage(
+  client,
+  logoFile,
+  'incoming'
+);
 
-    // Upload the optional cover photo
-    const coverUrl = await uploadBusinessImage(
-      client,
-      coverFile,
-      'covers'
-    );
-
+// Upload the optional cover photo
+const coverUrl = await uploadBusinessImage(
+  client,
+  coverFile,
+  'incoming'
+);
     msg.textContent = 'Saving your business registration...';
 
     const trackingCode = crypto.randomUUID();
