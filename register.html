@@ -926,16 +926,17 @@ if (menuToggle && mainNav) {
     }
   });
 
-window.addEventListener("resize", function() {
-  if (window.innerWidth > 760) {
-    closeMenu();
-  }
-});
+  window.addEventListener("resize", function() {
+    if (window.innerWidth > 760) {
+      closeMenu();
+    }
+  });
 
+}
 
+// Update footer year independently
 const yearElement = document.getElementById("year");
+
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
-}
- 
-</script></body></html>
+}</body></html>
