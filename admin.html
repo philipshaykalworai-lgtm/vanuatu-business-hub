@@ -569,6 +569,1028 @@ table td small {
 
 /* FOOTER */
 
+footer {
+  background: #0B2033;
+  color: #D5DEE7;
+  padding: 30px 0;
+  text-align: center;
+  font-size: 13px;
+  border-top: 5px solid #F5A623;
+}
+
+footer .container {
+  width: 90%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+footer strong {
+  color: #FFFFFF;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+footer a {
+  color: #F5A623;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 4px;
+}
+
+footer a:hover {
+  color: #FFFFFF;
+}
+/* TABLET */
+
+@media(max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-header nav {
+    gap: 10px;
+  }
+
+  .site-header nav a {
+    font-size: 12px;
+  }
+}
+
+/* MOBILE NAVIGATION */
+
+@media(max-width: 760px) {
+  .site-header {
+    padding: 10px 16px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand {
+    max-width: calc(100% - 60px);
+    gap: 9px;
+  }
+
+  .brand img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+    white-space: normal;
+  }
+
+  .tagline {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 7px 10px;
+    position: relative;
+    z-index: 1101;
+  }
+
+  .site-header nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    left: auto;
+    width: min(280px, 90vw);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 8px 12px;
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,.15);
+    border-top: 3px solid var(--orange);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    z-index: 1100;
+  }
+
+  .site-header nav.open {
+
+    display: flex;
+  }
+
+  .site-header nav a {
+    display: block;
+    width: 100%;
+    padding: 13px 10px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .site-header nav a:last-child {
+    border-bottom: none;
+  }
+
+  main {
+    margin-top: 28px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
+
+@media(max-width: 520px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 19px;
+  }
+
+  .admin-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading h1 {
+    font-size: 27px;
+  }
+
+  .logout-area {
+    justify-content: flex-start;
+  }
+
+  .action-buttons {
+    min-width: 200px;
+  }
+}
+
+@media(max-width: 380px) {
+  .brand-name {
+    font-size: 15px;
+  }
+}
+
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="site-header">
+  <div class="navbar">
+
+    <a href="index.html" class="brand">
+      <img src="assets/Logo.webp" alt="Vanuatu Business Hub">
+
+      <span class="brand-text">
+        <span class="brand-name">
+          <span class="vanuatu">Vanuatu</span>
+          <span class="hub">Business Hub</span>
+        </span>
+
+        <span class="tagline">CONNECT · TRADE · GROW</span>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      id="menuToggle"
+      aria-label="Toggle navigation"
+      aria-controls="mainNav"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="directory.html">Directory</a>
+      <a href="register.html">Register</a>
+      <a href="status.html">Application Status</a>
+      <a href="admin-login.html">Admin</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- MAIN DASHBOARD -->
+
+<main>
+
+  <div class="page-heading">
+    <span class="eyebrow">ADMINISTRATION</span>
+    <h1>Administrator Dashboard</h1>
+    <p>Manage business registrations, review applications and maintain your public directory.</p>
+    <p id="adminNotice" class="muted"></p>
+  </div>
+
+  <div class="logout-area">
+    <button id="logoutBtn" class="logout-btn" type="button">
+      Sign Out ↗
+    </button>
+  </div>
+
+  <!-- STATISTICS -->
+
+  <section class="stats-grid">
+
+    <div class="stat-card total-card">
+      <div class="stat-info">
+        <small>Total Businesses</small>
+        <h2 id="total">0</h2>
+        <span>All registrations</span>
+      </div>
+      <div class="stat-icon">🏢</div>
+    </div>
+
+    <div class="stat-card pending-card">
+      <div class="stat-info">
+        <small>Pending</small>
+        <h2 id="pending">0</h2>
+        <span>Awaiting approval</span>
+      </div>
+      <div class="stat-icon">⏳</div>
+    </div>
+
+    <div class="stat-card approved-card">
+      <div class="stat-info">
+        <small>Approved</small>
+        <h2 id="approved">0</h2>
+        <span>Active listings</span>
+      </div>
+      <div class="stat-icon">✓</div>
+    </div>
+
+    <div class="stat-card rejected-card">
+      <div class="stat-info">
+        <small>Rejected</small>
+        <h2 id="rejected">0</h2>
+        <span>Rejected listings</span>
+      </div>
+      <div class="stat-icon">✕</div>
+    </div>
+
+  </section>
+
+  <!-- FILTERS -->
+
+  <section class="panel">
+
+    <div class="filter-heading">
+      <h2>Find Business Submissions</h2>
+      <p class="muted">Search and filter business registrations by name, province, category or status.</p>
+    </div>
+
+    <div class="admin-filters">
+
+      <div>
+        <label for="search">Search</label>
+        <input
+          id="search"
+          placeholder="Business or contact name"
+          autocomplete="off">
+      </div>
+
+      <div>
+        <label for="province">Province</label>
+        <select id="province">
+          <option value="">All provinces</option>
+          <option>Torba</option>
+          <option>Sanma</option>
+          <option>Penama</option>
+          <option>Malampa</option>
+          <option>Shefa</option>
+          <option>Tafea</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="status">Application Status</label>
+        <select id="status">
+          <option value="">All statuses</option>
+          <option>Pending</option>
+          <option>Approved</option>
+          <option>Rejected</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="filter-actions">
+      <button type="button" id="clearFilters" class="clear-btn">
+        Clear Filters
+      </button>
+    </div>
+
+  </section>
+
+  <!-- BUSINESS MANAGEMENT TABLE -->
+
+  <section class="panel">
+
+    <div class="table-heading">
+      <div>
+        <h2>Business Registrations</h2>
+        <p class="muted">Review and manage submitted business listings.</p>
+      </div>
+
+      <a href="directory.html" class="btn secondary">
+        View Public Directory ↗
+      </a>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Business</th>
+            <th>Category</th>
+            <th>Province</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <p id="empty" class="muted" style="display:none">
+      No matching submissions.
+    </p>
+
+  </section>
+
+  <!-- EDIT BUSINESS DETAILS -->
+
+  <section
+    class="panel"
+    id="editPanel"
+    style="display:none">
+
+    <h2>Edit Business Details</h2>
+
+    <p class="muted">
+      Update the business information below.
+    </p>
+
+    <form id="editForm">
+
+      <label for="editName">Business Name</label>
+      <input id="editName" required>
+
+      <label for="editCategory">Category</label>
+      <input id="editCategory" required>
+
+      <label for="editProvince">Province</label>
+      <select id="editProvince" required>
+        <option value="">Select province</option>
+        <option>Torba</option>
+        <option>Sanma</option>
+        <option>Penama</option>
+        <option>Malampa</option>
+        <option>Shefa</option>
+        <option>Tafea</option>
+      </select>
+
+      <label for="editLocation">Location</label>
+      <input id="editLocation">
+
+      <label for="editContact">Contact Name</label>
+      <input id="editContact">
+
+      <label for="editPhone">Phone</label>
+      <input id="editPhone">
+
+      <label for="editEmail">Email</label>
+      <input id="editEmail" type="email">
+
+      <label for="editWebsite">Website</label>
+      <input id="editWebsite">
+
+      <label for="editDescription">Description</label>
+      <textarea id="editDescription" rows="4"></textarea>
+
+      <button type="submit">Save Changes</button>
+      <button type="button" id="cancelEdit">Cancel</button>
+
+    </form>
+
+    <p id="editMessage" class="muted"></p>
+
+  </section>
+
+  <!-- SECURITY NOTICE -->
+
+  <div class="notice">
+    <strong>Administrator Security Notice</strong><br>
+    Administrator actions are controlled by Supabase authentication and database permissions. Keep your account credentials private.
+  </div>
+
+</main>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Administrator Dashboard for managing Vanuatu Business Hub business registrations.">
+
+<title>Administrator Dashboard | Vanuatu Business Hub</title>
+
+<link rel="icon" type="image/webp" href="assets/Logo.webp">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #12304A;
+  --navy-dark: #0B2033;
+  --orange: #F5A623;
+  --teal: #43D5C5;
+  --light: #F4F7FA;
+  --white: #FFFFFF;
+  --text: #344054;
+  --muted: #667085;
+  --line: #E5EAF0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text);
+  background: var(--light);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+/* HEADER */
+
+.site-header {
+  background: var(--navy);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 4px solid var(--orange);
+  padding: 10px clamp(16px, 4vw, 56px);
+  width: 100%;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+  gap: 20px;
+  position: relative;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  padding: 2px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brand-name .vanuatu {
+  color: var(--orange);
+}
+
+.brand-name .hub {
+  color: var(--teal);
+}
+
+.tagline {
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  margin-top: 5px;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 1.3vw, 18px);
+  flex-wrap: nowrap;
+}
+
+.site-header nav a {
+  color: white;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 0;
+  transition: color .2s;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+  color: var(--orange);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+  padding: 30px;
+  background: linear-gradient(120deg, #ffffff, #edf5f8);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--orange);
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(18,48,74,.04);
+}
+
+.page-heading .eyebrow {
+  display: inline-block;
+  color: #9A6508;
+  background: #FFF3DA;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.page-heading h1 {
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(27px, 4vw, 36px);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+/* PANELS */
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 5px 20px rgba(18,48,74,.05);
+  margin-bottom: 22px;
+}
+
+.panel h2 {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--navy);
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+/* LOGOUT */
+
+.logout-area {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.logout-btn {
+  background: #FDE5E5;
+  color: #B42318;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  border: 1px solid #F5CACA;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.logout-btn:hover {
+  background: #B42318;
+  color: white;
+}
+
+/* DASHBOARD STATISTICS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0 28px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 25px 22px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(18,48,74,.05);
+  border-top: 4px solid var(--navy);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(18,48,74,.10);
+}
+
+/* FILTERS */
+
+.filter-heading {
+  margin-bottom: 20px;
+}
+
+.filter-heading h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.admin-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 14px;
+  align-items: end;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #D0D9E2;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background: white;
+  color: var(--text);
+  outline: none;
+  transition: border .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(67,213,197,.15);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 15px 0 6px;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--orange);
+  color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.btn.secondary {
+  background: #EAF0F5;
+  color: var(--navy);
+}
+
+.btn.secondary:hover {
+  background: var(--navy);
+  color: white;
+}
+
+.clear-btn {
+  background: #687887;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: var(--navy);
+}
+
+/* BUSINESS TABLE */
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.table-heading h2 {
+  margin: 0;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  min-width: 800px;
+  border-collapse: collapse;
+  background: white;
+}
+
+table th,
+table td {
+  text-align: left;
+  padding: 13px 11px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+table th {
+  background: #F4F7FA;
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+
+table tbody tr:hover {
+  background: #FAFCFE;
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table td small {
+  color: var(--muted);
+}
+
+/* STATUS BADGES */
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: #FFF3CD;
+  color: #856404;
+}
+
+.status-approved {
+  background: #D4EDDA;
+  color: #155724;
+}
+
+.status-rejected {
+  background: #F8D7DA;
+  color: #721C24;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 230px;
+}
+
+.action-btn {
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+
+.action-btn:hover {
+  opacity: .85;
+  transform: translateY(-1px);
+}
+
+.edit-btn {
+  background: #E3EFFF;
+  color: #1755A5;
+}
+
+.delete-btn {
+  background: #FDE5E5;
+  color: #B42318;
+}
+
+.approve-btn {
+  background: #D9F5E5;
+  color: #167342;
+}
+
+.reject-btn {
+  background: #FFF0DF;
+  color: #B45309;
+}
+
+.pending-btn {
+  background: #E9EDF2;
+  color: #455468;
+}
+
+#empty {
+  text-align: center;
+  padding: 22px 10px;
+}
+
+/* EDIT BUSINESS FORM */
+
+#editPanel {
+  scroll-margin-top: 110px;
+}
+
+#editForm {
+  margin-top: 18px;
+}
+
+#editForm button {
+  margin-top: 18px;
+}
+
+#editForm button[type="submit"] {
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#editForm button[type="submit"]:hover {
+  background: var(--orange);
+  color: var(--navy);
+}
+
+#cancelEdit {
+  background: #687887;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#editMessage {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* SECURITY NOTICE */
+
+.notice {
+  background: #FFF8E8;
+  border-left: 4px solid var(--orange);
+  padding: 16px 18px;
+  border-radius: 8px;
+  color: #6D531C;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 22px 0;
+}
+
+.notice strong {
+  color: #805B10;
+}
+
+/* FOOTER */
+
 /* PREMIUM FOOTER */
 
 footer {
@@ -1049,6 +2071,474 @@ footer a:hover {
 
   </div>
 </footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[c]));
+
+let client;
+let editingId = null;
+
+/* COPYRIGHT YEAR */
+
+const yearElement = $('year');
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = $('menuToggle');
+const mainNav = $('mainNav');
+
+function closeMenu() {
+  if (!menuToggle || !mainNav) return;
+
+  mainNav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.textContent = '☰';
+}
+
+if (menuToggle && mainNav) {
+
+  menuToggle.addEventListener('click', event => {
+    event.stopPropagation();
+
+    const isOpen = mainNav.classList.toggle('open');
+
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+  });
+
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('click', event => {
+    if (
+      !mainNav.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760) {
+      closeMenu();
+    }
+  });
+}
+
+/* INITIALISE ADMIN DASHBOARD */
+
+async function init() {
+
+  if (!window.vbhSupabaseReady()) {
+    $('empty').textContent = 'Supabase setup is not complete.';
+    $('empty').style.display = 'block';
+    return;
+  }
+
+  client = window.supabase.createClient(
+    window.VBH_SUPABASE_URL,
+    window.VBH_SUPABASE_ANON_KEY
+  );
+
+  const { data: { user }, error: authError } =
+    await client.auth.getUser();
+
+  if (authError || !user) {
+    location.href = 'admin-login.html';
+    return;
+  }
+
+  const { data: profile, error: profileError } = await client
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
+
+  if (profileError || !profile || profile.role !== 'admin') {
+    await client.auth.signOut();
+    location.href = 'admin-login.html';
+    return;
+  }
+
+  $('adminNotice').textContent = 'Signed in as ' + user.email;
+
+  $('logoutBtn').addEventListener('click', async () => {
+    await client.auth.signOut();
+    location.href = 'admin-login.html';
+  });
+
+  $('search').addEventListener('input', render);
+
+  ['province', 'category', 'status'].forEach(id => {
+    $(id).addEventListener('change', render);
+  });
+
+  await render();
+}
+
+/* CLEAR FILTERS */
+
+$('clearFilters').addEventListener('click', () => {
+  $('search').value = '';
+  $('province').value = '';
+  $('category').value = '';
+  $('status').value = '';
+
+  render();
+});
+
+/* UPDATE STATISTICS */
+
+function updateStatistics(all) {
+
+  $('total').textContent = all.length;
+
+  $('pending').textContent =
+    all.filter(x => String(x.status).toLowerCase() === 'pending').length;
+
+  $('approved').textContent =
+    all.filter(x => String(x.status).toLowerCase() === 'approved').length;
+
+  $('rejected').textContent =
+    all.filter(x => String(x.status).toLowerCase() === 'rejected').length;
+}
+
+/* UPDATE CATEGORY FILTER */
+
+function updateCategoryFilter(all) {
+
+  const selected = $('category').value;
+
+  const categories = [...new Set(
+    all.map(x => (x.category || '').trim())
+       .filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b));
+
+  $('category').innerHTML =
+    '<option value="">All categories</option>' +
+    categories.map(c =>
+      `<option value="${esc(c)}">${esc(c)}</option>`
+    ).join('');
+
+  if (categories.includes(selected)) {
+    $('category').value = selected;
+  }
+}
+
+/* LOAD AND DISPLAY BUSINESSES */
+
+async function render() {
+
+  if (!client) return;
+
+  const { data: all, error } = await client
+    .from('businesses')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('empty').textContent =
+      'Unable to load submissions: ' + error.message;
+
+    $('empty').style.display = 'block';
+    return;
+  }
+
+  const businesses = all || [];
+
+  updateStatistics(businesses);
+  updateCategoryFilter(businesses);
+
+  const q = $('search').value.toLowerCase();
+  const p = $('province').value;
+  const c = $('category').value.toLowerCase();
+  const s = $('status').value.toLowerCase();
+
+  const shown = businesses.filter(x =>
+    (!p || x.province === p) &&
+    (!c || String(x.category || '').trim().toLowerCase() === c) &&
+    (!s || String(x.status).toLowerCase() === s) &&
+    (!q || [
+      x.business_name,
+      x.contact_name,
+      x.phone,
+      x.email,
+      x.location
+    ].join(' ').toLowerCase().includes(q))
+  );
+
+  $('rows').innerHTML = shown.map(x => {
+
+    const status = String(x.status || '').toLowerCase();
+
+    return `
+      <tr>
+
+        <td>
+          <strong>${esc(x.business_name)}</strong><br>
+          <small>${esc(x.location)}</small>
+        </td>
+
+        <td>${esc(x.category)}</td>
+
+        <td>${esc(x.province)}</td>
+
+        <td>
+          ${esc(x.contact_name)}<br>
+          ${esc(x.phone)}
+        </td>
+
+        <td>
+          <span class="status-badge status-${status}">
+            ${esc(x.status)}
+          </span>
+        </td>
+
+        <td>
+          <div class="action-buttons">
+
+            <button
+              type="button"
+              class="action-btn edit-btn"
+              data-edit="${esc(x.id)}">
+              Edit
+            </button>
+
+            <button
+              type="button"
+              class="action-btn delete-btn"
+              data-delete="${esc(x.id)}"
+              data-name="${esc(x.business_name)}">
+              Delete
+            </button>
+
+            ${
+              status === 'pending'
+              ? `
+                <button
+                  type="button"
+                  class="action-btn approve-btn"
+                  data-id="${esc(x.id)}"
+                  data-status="Approved">
+                  Approve
+                </button>
+
+                <button
+                  type="button"
+                  class="action-btn reject-btn"
+                  data-id="${esc(x.id)}"
+                  data-status="Rejected">
+                  Reject
+                </button>
+              `
+              : `
+                <button
+                  type="button"
+                  class="action-btn pending-btn"
+                  data-id="${esc(x.id)}"
+                  data-status="Pending">
+                  Set Pending
+                </button>
+              `
+            }
+
+          </div>
+        </td>
+
+      </tr>
+    `;
+  }).join('');
+
+  /* EDIT BUTTONS */
+
+  $('rows').querySelectorAll('[data-edit]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openEditor(
+        businesses.find(x => String(x.id) === btn.dataset.edit)
+      );
+    });
+  });
+
+  /* DELETE BUTTONS */
+
+  $('rows').querySelectorAll('[data-delete]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      deleteBusiness(btn.dataset.delete, btn.dataset.name);
+    });
+  });
+
+  /* STATUS BUTTONS */
+
+  $('rows').querySelectorAll('[data-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setStatus(btn.dataset.id, btn.dataset.status);
+    });
+  });
+
+  $('empty').style.display = shown.length ? 'none' : 'block';
+}
+
+/* OPEN EDIT FORM */
+
+function openEditor(business) {
+
+  if (!business) return;
+
+  editingId = business.id;
+
+  $('editName').value = business.business_name || '';
+  $('editCategory').value = business.category || '';
+  $('editProvince').value = business.province || '';
+  $('editLocation').value = business.location || '';
+  $('editContact').value = business.contact_name || '';
+  $('editPhone').value = business.phone || '';
+  $('editEmail').value = business.email || '';
+  $('editWebsite').value = business.website || '';
+  $('editDescription').value = business.description || '';
+
+  $('editMessage').textContent = '';
+  $('editPanel').style.display = 'block';
+
+  $('editPanel').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+
+/* SAVE BUSINESS EDITS */
+
+$('editForm').addEventListener('submit', async function(e) {
+
+  e.preventDefault();
+
+  if (!editingId) return;
+
+  $('editMessage').textContent = 'Saving changes...';
+
+  const changes = {
+    business_name: $('editName').value.trim(),
+    category: $('editCategory').value.trim(),
+    province: $('editProvince').value,
+    location: $('editLocation').value.trim(),
+    contact_name: $('editContact').value.trim(),
+    phone: $('editPhone').value.trim(),
+    email: $('editEmail').value.trim(),
+    website: $('editWebsite').value.trim(),
+    description: $('editDescription').value.trim()
+  };
+
+  const { data, error } = await client
+    .from('businesses')
+    .update(changes)
+    .eq('id', editingId)
+    .select();
+
+  if (error) {
+    $('editMessage').textContent =
+      'Update failed: ' + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    $('editMessage').textContent =
+      'No business was updated. Check database permissions.';
+    return;
+  }
+
+  $('editMessage').textContent =
+    'Business updated successfully!';
+
+  editingId = null;
+  $('editPanel').style.display = 'none';
+
+  await render();
+});
+
+/* CANCEL EDITING */
+
+$('cancelEdit').addEventListener('click', () => {
+
+  editingId = null;
+  $('editPanel').style.display = 'none';
+  $('editMessage').textContent = '';
+
+});
+
+/* CHANGE APPLICATION STATUS */
+
+async function setStatus(id, status) {
+
+  const { error } = await client
+    .from('businesses')
+    .update({ status: status })
+    .eq('id', id);
+
+  if (error) {
+    alert('Update failed: ' + error.message);
+    return;
+  }
+
+  await render();
+}
+
+/* DELETE BUSINESS */
+
+async function deleteBusiness(id, name) {
+
+  const confirmed = confirm(
+    'Are you sure you want to permanently delete "' +
+    name + '"? This action cannot be undone.'
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await client
+    .from('businesses')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    alert('Unable to delete business: ' + error.message);
+    return;
+  }
+
+  alert('Business successfully deleted.');
+
+  if (String(editingId) === String(id)) {
+    editingId = null;
+    $('editPanel').style.display = 'none';
+  }
+
+  await render();
+}
+
+/* START DASHBOARD */
+
+init();
+
+</script>
+
+</body>
+</html>
 
 <script>
 const $ = id => document.getElementById(id);
