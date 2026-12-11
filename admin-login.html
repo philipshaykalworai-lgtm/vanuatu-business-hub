@@ -477,14 +477,14 @@ input::placeholder {
   text-decoration: underline;
 }
 
-/* FOOTER - MATCHING ABOUT PAGE */
+/* CONSISTENT WEBSITE FOOTER */
 
 footer {
   background: var(--dark);
   color: #D5DEE7;
   border-top: 4px solid var(--gold);
   text-align: center;
-  padding: 35px 20px;
+  padding: 38px 20px 25px;
   font-size: 13px;
   line-height: 1.9;
 }
@@ -495,16 +495,16 @@ footer {
   margin: auto;
 }
 
-footer p {
-  margin: 6px 0;
-}
-
-footer strong {
+.footer-brand strong {
   display: inline-block;
   color: white;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: .3px;
+}
+
+footer p {
+  margin: 6px 0;
 }
 
 .footer-tagline {
@@ -516,20 +516,21 @@ footer strong {
 
 .footer-description {
   color: #B9C7D3;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .footer-links {
-  margin-top: 15px;
-  padding-top: 15px;
+  margin-top: 18px;
+  padding: 16px 0;
   border-top: 1px solid rgba(255,255,255,.13);
+  border-bottom: 1px solid rgba(255,255,255,.13);
 }
 
 footer a {
   color: var(--gold);
   text-decoration: none;
   font-weight: 700;
-  margin: 0 8px;
+  margin: 0 10px;
   transition: color .2s ease;
 }
 
@@ -540,9 +541,21 @@ footer a:hover {
 .copyright {
   color: #AAB8C5;
   font-size: 12px;
-  margin-top: 15px;
+  margin-top: 18px;
 }
 
+@media (max-width: 500px) {
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 15px;
+  }
+
+  footer a {
+    margin: 0;
+  }
+}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -725,19 +738,18 @@ footer a:hover {
 
 <!-- FOOTER -->
 
-<footer>
+<!-- FOOTER -->
 
+<footer>
   <div class="footer-container">
 
-    <p><strong>Vanuatu Business Hub</strong></p>
-
-    <p class="footer-tagline">
-      CONNECT · TRADE · GROW
-    </p>
-
-    <p class="footer-description">
-      Connecting businesses across Vanuatu.
-    </p>
+    <div class="footer-brand">
+      <strong>Vanuatu Business Hub</strong>
+      <p class="footer-tagline">CONNECT · TRADE · GROW</p>
+      <p class="footer-description">
+        Connecting businesses across Vanuatu.
+      </p>
+    </div>
 
     <div class="footer-links">
       <a href="index.html">Home</a>
@@ -747,14 +759,11 @@ footer a:hover {
     </div>
 
     <p class="copyright">
-      © <span id="year"></span> Vanuatu Business Hub.
-      All Rights Reserved.
+      © <span id="year"></span> Vanuatu Business Hub. All Rights Reserved.
     </p>
 
   </div>
-
 </footer>
-
 <!-- JAVASCRIPT -->
 
 <script>
