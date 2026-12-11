@@ -1,31 +1,129 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Vanuatu Business Hub connects customers with local businesses across all six provinces.">
-<title>Administrator Login | Vanuatu Business Hub</title><link rel="icon" type="image/webp" href="assets/Logo.webp"><style>
-:root{--navy:#12304A;--teal:#16A6A1;--gold:#F2B544;--cloud:#F5F8FA;--ink:#203040;--muted:#687887;--line:#dfe7ed}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(110deg,rgba(5,28,53,.26),rgba(5,28,53,.72)),url("assets/dancers-with-masks.jpg") center/cover fixed no-repeat;font-family:Arial,Helvetica,sans-serif;color:var(--ink);min-height:100vh}
-header{background:var(--navy);color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-size:20px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--gold)}
-nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700}nav a:hover{color:var(--gold)}
-main{max-width:1120px;margin:32px auto;padding:0 20px;min-height:calc(100vh - 230px);display:flex;align-items:center;justify-content:center}h1,h2{color:var(--navy)}.muted{color:var(--muted);line-height:1.6}
-.panel,.card,.stat{background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.72);border-radius:18px;padding:28px;box-shadow:0 18px 55px rgba(0,18,38,.28);backdrop-filter:blur(10px)}
-.btn,button{display:inline-block;border:0;border-radius:8px;padding:12px 16px;background:var(--teal);color:white;text-decoration:none;font-weight:700;cursor:pointer}
-.btn.secondary{background:#eaf0f5;color:var(--navy)}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd7df;border-radius:8px;font:inherit;background:white}
-label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
-.notice{background:#fff8e8;border-left:4px solid var(--gold);padding:13px;border-radius:8px;color:#6d531c;font-size:13px;line-height:1.5;margin:16px 0}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}header{align-items:flex-start}}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-.site-header{background:rgba(8,35,62,.88);backdrop-filter:blur(8px);color:#fff;padding:10px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:4px solid var(--gold)}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:21px;font-weight:800;letter-spacing:.1px;line-height:1.12}
-.brand img{width:58px;height:58px;object-fit:contain;border-radius:50%;background:#fff;padding:2px}
-.brand b{color:#4fd0c6}.brand small{display:block;margin-top:5px;color:#f6c65d;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
-nav{display:flex;align-items:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:9px 0}nav a:hover,nav a:focus{color:var(--gold)}
-.hero-logo{display:block;width:min(100%,820px);height:auto;margin:0 auto 18px;border-radius:12px;box-shadow:0 12px 35px #071d2b25}
-footer{border-top:1px solid rgba(255,255,255,.18);background:rgba(7,31,55,.78);color:#e8f1f8;text-align:center;font-size:12px;padding:20px 16px;line-height:1.7}
-@media(max-width:620px){.site-header{justify-content:center}.brand{width:100%;justify-content:center;font-size:18px}.brand img{width:50px;height:50px}nav{justify-content:center;width:100%;gap:14px}nav a{font-size:13px}}
+<meta name="description" content="Secure administrator login for Vanuatu Business Hub.">
 
-/* Mobile hamburger navigation */
+<title>Administrator Login | Vanuatu Business Hub</title>
+
+<link rel="icon" type="image/webp" href="assets/Logo.webp">
+
+<style>
+:root {
+  --navy: #12304A;
+  --dark: #0B2033;
+  --gold: #F5A623;
+  --teal: #43D5C5;
+  --cloud: #F4F7FA;
+  --ink: #203040;
+  --muted: #687887;
+  --line: #dfe7ed;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(5, 28, 53, .68),
+      rgba(5, 28, 53, .82)
+    ),
+    url("assets/dancers-with-masks.jpg")
+    center center / cover fixed no-repeat;
+}
+
+/* HEADER */
+
+.site-header {
+  background: rgba(8, 35, 62, .94);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 10px clamp(16px, 4vw, 56px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+
+  border-bottom: 4px solid var(--gold);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: white;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.brand img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  padding: 2px;
+}
+
+.brand b {
+  color: var(--teal);
+}
+
+.brand small {
+  display: block;
+  margin-top: 5px;
+  color: #f6c65d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 22px);
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 0;
+  transition: color .2s;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--gold);
+}
+
+/* MOBILE MENU */
 
 .menu-toggle {
   display: none;
@@ -50,7 +148,6 @@ footer{border-top:1px solid rgba(255,255,255,.18);background:rgba(7,31,55,.78);c
   .brand {
     width: auto;
     max-width: calc(100% - 60px);
-    justify-content: flex-start;
     font-size: 18px;
   }
 
@@ -82,75 +179,549 @@ footer{border-top:1px solid rgba(255,255,255,.18);background:rgba(7,31,55,.78);c
   .site-header nav a {
     display: block;
     padding: 13px 10px;
-    border-top: 1px solid #ffffff20;
+    border-top: 1px solid rgba(255,255,255,.12);
     font-size: 15px;
   }
-
 }
 
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script></head><body>
-<header class="site-header"><a class="brand" href="index.html" aria-label="Vanuatu Business Hub home"><img src="assets/Logo.webp" alt="Logo"><span>Vanuatu <b>Business Hub</b><small>Connect · Trade · Grow</small></span></a>
-<button class="menu-toggle"
-      id="menuToggle"
-      aria-label="Toggle navigation"
-      aria-expanded="false">
-      ☰
-    </button>
-  <nav id="mainNav" aria-label="Main navigation">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="services.html">Services</a>
-  <a href="directory.html">Directory</a>
-  <a href="register.html">Register</a>
-  <a href="status.html">Application Status</a>
-  <a href="admin-login.html">Admin</a>
-</nav></header>
+/* MAIN LOGIN AREA */
 
-<main style="max-width:520px"><section class="panel" style="width:100%"><h1>Administrator Login</h1><p class="muted">Sign in with the administrator account created in Supabase.</p>
-<form id="loginForm"><label for="email">Administrator email</label><input id="email" type="email" required autocomplete="username"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"><button type="submit" style="margin-top:18px">Sign in</button><p id="loginMessage" role="status"></p></form><p><a href="index.html">Back to website</a></p></section></main>
-<footer><strong>Vanuatu Business Hub</strong><br>Connect · Trade · Grow<br>Connecting businesses across Torba, Sanma, Penama, Malampa, Shefa and Tafea.</footer>
-<script></script><script>
-document.getElementById('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();const msg=document.getElementById('loginMessage');
- if(!window.vbhSupabaseReady()){msg.textContent='Supabase setup is not complete.';return;}
- const client=window.supabase.createClient(window.VBH_SUPABASE_URL,window.VBH_SUPABASE_ANON_KEY);
- const {data,error}=await client.auth.signInWithPassword({email:document.getElementById('email').value,password:document.getElementById('password').value});
- if(error){msg.textContent='Sign-in failed. Check your details.';return;}
- const {data:profile,error:profileError}=await client.from('profiles').select('role').eq('id',data.user.id).single();
- if(profileError||profile.role!=='admin'){await client.auth.signOut();msg.textContent='This account does not have administrator access.';return;}
- location.href='admin.html';
+main {
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+  padding: 55px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 460px;
+}
+
+.login-card {
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 20px;
+  padding: 38px;
+
+  box-shadow: 0 22px 65px rgba(0,18,38,.35);
+  backdrop-filter: blur(12px);
+}
+
+/* LOGIN HEADER */
+
+.login-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+  background: #e9f5f6;
+  color: var(--navy);
+  font-size: 32px;
+}
+
+.login-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-heading h1 {
+  color: var(--navy);
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.login-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* FORM */
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px 15px;
+
+  border: 1px solid #cbd7df;
+  border-radius: 9px;
+
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(67,213,197,.16);
+}
+
+input::placeholder {
+  color: #a0acb7;
+}
+
+/* SIGN IN BUTTON */
+
+.login-btn {
+  width: 100%;
+  display: block;
+
+  margin-top: 24px;
+  padding: 15px 18px;
+
+  background: var(--navy);
+  color: white;
+
+  border: none;
+  border-radius: 9px;
+
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+
+  transition: background .2s, transform .2s;
+}
+
+.login-btn:hover {
+  background: #1b496a;
+  transform: translateY(-1px);
+}
+
+.login-btn:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+
+/* LOGIN MESSAGES */
+
+#loginMessage {
+  display: none;
+  margin: 17px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#loginMessage.show {
+  display: block;
+}
+
+#loginMessage.error {
+  background: #fff0f0;
+  border-left: 4px solid #dc2626;
+  color: #991b1b;
+}
+
+#loginMessage.success {
+  background: #eaf8ef;
+  border-left: 4px solid #16a34a;
+  color: #166534;
+}
+
+/* SECURITY NOTICE */
+
+.security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  background: #fff8e8;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+
+  padding: 13px;
+  margin-top: 23px;
+
+  color: #6d531c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.security-note span {
+  font-size: 17px;
+}
+
+/* BACK LINK */
+
+.back-link {
+  text-align: center;
+  margin-top: 23px;
+}
+
+.back-link a {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link a:hover {
+  color: #b77908;
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid rgba(255,255,255,.18);
+  background: rgba(7,31,55,.88);
+  color: #e8f1f8;
+
+  text-align: center;
+  font-size: 12px;
+  padding: 22px 16px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: white;
+  font-size: 14px;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 480px) {
+
+  main {
+    padding: 35px 15px;
+  }
+
+  .login-card {
+    padding: 27px 21px;
+    border-radius: 16px;
+  }
+
+  .login-heading h1 {
+    font-size: 24px;
+  }
+
+  .login-icon {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+  <a class="brand" href="index.html" aria-label="Vanuatu Business Hub home">
+
+    <img src="assets/Logo.webp" alt="Vanuatu Business Hub logo">
+
+    <span>
+      Vanuatu <b>Business Hub</b>
+      <small>Connect · Trade · Grow</small>
+    </span>
+
+  </a>
+
+  <button
+    class="menu-toggle"
+    id="menuToggle"
+    aria-label="Toggle navigation"
+    aria-expanded="false"
+    aria-controls="mainNav"
+    type="button">
+    ☰
+  </button>
+
+  <nav id="mainNav" aria-label="Main navigation">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="directory.html">Directory</a>
+    <a href="register.html">Register</a>
+    <a href="status.html">Application Status</a>
+    <a href="admin-login.html">Admin</a>
+
+  </nav>
+
+</header>
+
+<!-- LOGIN CONTENT -->
+
+<main>
+
+  <div class="login-wrapper">
+
+    <section class="login-card">
+
+      <div class="login-icon">🔐</div>
+
+      <div class="login-heading">
+
+        <h1>Administrator Login</h1>
+
+        <p>
+          Welcome to the Vanuatu Business Hub administration area.
+          Sign in using your authorised administrator account.
+        </p>
+
+      </div>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+
+          <label for="email">Administrator Email</label>
+
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter administrator email"
+            required
+            autocomplete="username">
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="password">Password</label>
+
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password">
+
+        </div>
+
+        <button
+          type="submit"
+          id="loginBtn"
+          class="login-btn">
+
+          Sign In to Dashboard
+
+        </button>
+
+        <p id="loginMessage" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <div class="security-note">
+
+        <span>🔒</span>
+
+        <div>
+          <strong>Secure Administrator Access</strong><br>
+          Only authorised administrators can access the dashboard.
+          Keep your login credentials private.
+        </div>
+
+      </div>
+
+      <div class="back-link">
+
+        <a href="index.html">← Back to Vanuatu Business Hub</a>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <strong>Vanuatu Business Hub</strong><br>
+
+  Connect · Trade · Grow<br>
+
+  Connecting businesses across Torba, Sanma, Penama,
+  Malampa, Shefa and Tafea.
+
+  <br>
+  © <span id="year"></span> Vanuatu Business Hub
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// ADMINISTRATOR LOGIN
+
+document.getElementById('loginForm').addEventListener('submit', async e => {
+
+  e.preventDefault();
+
+  const msg = document.getElementById('loginMessage');
+  const loginBtn = document.getElementById('loginBtn');
+
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  function showMessage(message, type) {
+    msg.textContent = message;
+    msg.className = 'show ' + type;
+  }
+
+  if (!window.vbhSupabaseReady()) {
+    showMessage('Supabase setup is not complete. Please check your configuration.', 'error');
+    return;
+  }
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = 'Signing in...';
+
+  try {
+
+    const client = window.supabase.createClient(
+      window.VBH_SUPABASE_URL,
+      window.VBH_SUPABASE_ANON_KEY
+    );
+
+    const { data, error } = await client.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      showMessage('Sign-in failed. Please check your email and password.', 'error');
+      return;
+    }
+
+    const { data: profile, error: profileError } = await client
+      .from('profiles')
+      .select('role')
+      .eq('id', data.user.id)
+      .single();
+
+    if (profileError || !profile || profile.role !== 'admin') {
+
+      await client.auth.signOut();
+
+      showMessage(
+        'This account does not have administrator access.',
+        'error'
+      );
+
+      return;
+    }
+
+    showMessage('Login successful. Opening administrator dashboard...', 'success');
+
+    loginBtn.textContent = 'Access Granted';
+
+    window.location.href = 'admin.html';
+
+  } catch (error) {
+
+    showMessage(
+      'Unable to sign in at this time. Please try again.',
+      'error'
+    );
+
+  } finally {
+
+    if (loginBtn.textContent !== 'Access Granted') {
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Sign In to Dashboard';
+    }
+
+  }
+
 });
-      
+
+
+// MOBILE NAVIGATION
+
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 
 function closeMenu() {
+
   mainNav.classList.remove('open');
+
   menuToggle.setAttribute('aria-expanded', 'false');
+
   menuToggle.textContent = '☰';
+
 }
 
 menuToggle.addEventListener('click', function() {
+
   const isOpen = mainNav.classList.toggle('open');
 
   menuToggle.setAttribute('aria-expanded', String(isOpen));
+
   menuToggle.textContent = isOpen ? '✕' : '☰';
+
 });
 
 mainNav.querySelectorAll('a').forEach(link => {
+
   link.addEventListener('click', closeMenu);
+
 });
 
 document.addEventListener('keydown', function(event) {
+
   if (event.key === 'Escape') {
     closeMenu();
   }
+
 });
 
 window.addEventListener('resize', function() {
+
   if (window.innerWidth > 650) {
     closeMenu();
   }
+
 });
 
-</script></body></html>
+
+// AUTOMATIC FOOTER YEAR
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
