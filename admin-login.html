@@ -131,14 +131,22 @@ nav a.active {
 }
 
 @media (max-width: 850px) {
+
   .site-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
     justify-content: space-between;
+    flex-wrap: nowrap;
     padding: 10px 16px;
   }
 
   .brand {
-    font-size: 18px;
+    order: 1;
+    flex: 1;
+    min-width: 0;
     max-width: calc(100% - 60px);
+    font-size: 18px;
   }
 
   .brand img {
@@ -148,18 +156,28 @@ nav a.active {
 
   .menu-toggle {
     display: block;
+    order: 2;
     margin-left: auto;
+    flex-shrink: 0;
     min-width: 44px;
     min-height: 44px;
   }
 
   .site-header nav {
+    order: 3;
     display: none;
-    width: 100%;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    width: min(280px, 90vw);
+    background: var(--dark);
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 8px 0;
+    padding: 8px 14px;
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 12px 25px rgba(0,0,0,.2);
   }
 
   .site-header nav.open {
@@ -172,8 +190,8 @@ nav a.active {
     border-top: 1px solid rgba(255,255,255,.12);
     font-size: 14px;
   }
-}
 
+}
 /* MAIN BACKGROUND */
 
 main {
