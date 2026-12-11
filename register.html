@@ -1,526 +1,935 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Vanuatu Business Hub connects customers with local businesses across all six provinces.">
-<title>Free Business Registration | Vanuatu Business Hub</title><link rel="icon" type="image/webp" href="assets/Logo.webp"><style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="description" content="Register your business for free with Vanuatu Business Hub and connect with customers across all six provinces.">
+
+<title>Free Business Registration | Vanuatu Business Hub</title>
+
+<link rel="icon" type="image/webp" href="assets/Logo.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
 :root {
-  --navy: #12304A;
-  --teal: #43D5C5;
-  --gold: #F5A623;
-  --cloud: #F4F7FA;
-  --ink: #203040;
-  --muted: #667085;
-  --line: #E5EAF0;
+  --navy:#12304A;
+  --navy-dark:#0B2033;
+  --teal:#43D5C5;
+  --gold:#F5A623;
+  --cloud:#F4F7FA;
+  --white:#FFFFFF;
+  --ink:#203040;
+  --muted:#667085;
+  --line:#E3EAF0;
+  --success:#16845D;
+  --shadow:0 12px 35px rgba(18,48,74,.08);
 }
-*{box-sizing:border-box}body{margin:0;background:var(--cloud);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-size:20px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--gold)}
-nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700}nav a:hover{color:var(--gold)}
-main{max-width:1320px;margin:32px auto;padding:0 20px}h1,h2{color:var(--navy)}.muted{color:var(--muted);line-height:1.6}
-.panel,.card,.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 14px #12304a0a}
-.btn,button{display:inline-block;border:0;border-radius:8px;padding:12px 16px;background:var(--teal);color:white;text-decoration:none;font-weight:700;cursor:pointer}
-.btn.secondary{background:#eaf0f5;color:var(--navy)}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd7df;border-radius:8px;font:inherit;background:white}
-label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 
-.notice{background:#fff8e8;border-left:4px solid var(--gold);padding:13px;border-radius:8px;color:#6d531c;font-size:13px;line-height:1.5;margin:16px 0}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}header{align-items:flex-start}}
-.registration-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:24px;align-items:stretch;margin-top:22px}.registration-form{min-width:0}.registration-visual{position:relative;min-height:650px;border-radius:16px;overflow:hidden;background:var(--navy);box-shadow:0 8px 28px #12304a18}.registration-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.registration-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#071d2b10 20%,#071d2bd9 100%)}.visual-message{position:absolute;z-index:1;left:28px;right:28px;bottom:30px;color:white}.visual-message h2{color:white;font-size:clamp(25px,3vw,38px);line-height:1.12;margin:0 0 10px}.visual-message p{color:#f2f7fa;line-height:1.6;margin:0;font-size:15px}.visual-kicker{display:inline-block;color:var(--navy);background:var(--gold);padding:7px 10px;border-radius:5px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:13px}.registration-form .panel{height:100%}@media(max-width:850px){.registration-layout{grid-template-columns:1fr}.registration-visual{min-height:390px;order:2}}@media(max-width:520px){.registration-visual{min-height:320px}.visual-message{left:20px;right:20px;bottom:22px}}
+* {
+  box-sizing:border-box;
+}
 
-.site-header{background:var(--navy);color:#fff;padding:10px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:4px solid var(--gold)}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:21px;font-weight:800;letter-spacing:.1px;line-height:1.12}
-.brand img{width:58px;height:58px;object-fit:contain;border-radius:50%;background:#fff;padding:2px}
-.brand b{color:#4fd0c6}.brand small{display:block;margin-top:5px;color:#f6c65d;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
-nav{display:flex;align-items:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:9px 0}nav a:hover,nav a:focus{color:var(--gold)}
-.hero-logo{display:block;width:min(100%,820px);height:auto;margin:0 auto 18px;border-radius:12px;box-shadow:0 12px 35px #071d2b25}
+html {
+  scroll-behavior:smooth;
+}
 
-@media(max-width:620px){.site-header{justify-content:center}.brand{width:100%;justify-content:center;font-size:18px}.brand img{width:50px;height:50px}nav{justify-content:center;width:100%;gap:14px}nav a{font-size:13px}}
+body {
+  margin:0;
+  background:var(--cloud);
+  color:var(--ink);
+  font-family:'Open Sans',Arial,sans-serif;
+}
 
-/* COMMON NAVIGATION HEADER */
+button,input,select,textarea {
+  font:inherit;
+}
+
+a {
+  text-decoration:none;
+}
+
+/* HEADER */
 
 header {
-  background: var(--navy);
-  color: white;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  border-bottom: 4px solid var(--gold);
-  padding: 10px clamp(16px, 4vw, 56px);
-  width: 100%;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:var(--navy);
+  border-bottom:4px solid var(--gold);
+  padding:10px clamp(16px,4vw,56px);
 }
 
 .navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 18px;
-  position: relative;
+  max-width:1400px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  position:relative;
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: white;
-  text-decoration: none;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:white;
 }
 
 .logo img {
-  width: 58px;
-  height: 58px;
-  object-fit: contain;
-  border-radius: 50%;
-  background: white;
-  padding: 2px;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
+  width:58px;
+  height:58px;
+  object-fit:contain;
+  border-radius:50%;
+  background:white;
+  padding:2px;
 }
 
 .brand-name {
-  font-size: 21px;
-  font-weight: 800;
-  white-space: nowrap;
+  font-family:'Montserrat',sans-serif;
+  font-size:21px;
+  font-weight:800;
+  white-space:nowrap;
 }
 
 .brand-name .vanuatu {
-  color: var(--gold);
+  color:var(--gold);
 }
 
 .brand-name .hub {
-  color: #4fd0c6;
+  color:var(--teal);
 }
 
 .tagline {
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-  margin-top: 5px;
+  margin-top:5px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.3px;
 }
 
 nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 2vw, 22px);
-  flex-wrap: wrap;
+  display:flex;
+  align-items:center;
+  gap:clamp(8px,1.3vw,18px);
 }
 
 nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 9px 0;
+  color:white;
+  font-size:13px;
+  font-weight:700;
+  padding:10px 0;
+  white-space:nowrap;
 }
 
 nav a:hover,
-nav a:focus,
 nav a.active {
-  color: var(--gold);
+  color:var(--gold);
 }
 
 .menu-toggle {
-  display: none;
-  background: transparent;
-  border: 1px solid white;
-  color: white;
-  padding: 7px 12px;
-  border-radius: 5px;
-  font-size: 20px;
-  cursor: pointer;
+  display:none;
+  background:transparent;
+  border:1px solid #ffffff70;
+  color:white;
+  border-radius:7px;
+  padding:7px 12px;
+  font-size:21px;
+  cursor:pointer;
 }
 
-@media (max-width: 650px) {
-  header {
-    padding: 10px 16px;
-  }
+/* HERO */
 
-  .navbar {
-    flex-wrap: wrap;
-  }
+.hero {
+  background:
+    linear-gradient(110deg,rgba(11,32,51,.98),rgba(18,48,74,.88)),
+    url('assets/gettyimages-sb10068511b-001-612x612.jpg') center/cover;
 
-  .brand-name {
-    font-size: 18px;
-  }
-
-  .logo img {
-    width: 50px;
-    height: 50px;
-  }
-
-  .menu-toggle {
-    display: block;
-    margin-left: auto;
-    order: 2;
-  }
-
-  nav {
-    display: none;
-    order: 3;
-    width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px 0;
-  }
-
-  nav.open {
-    display: flex;
-  }
+  color:white;
+  padding:55px 20px 65px;
 }
 
-/* MOBILE REGISTRATION PAGE */
-
-@media (max-width: 650px) {
-
-  /* Main page spacing */
-  main {
-    margin: 22px auto;
-    padding: 0 14px;
-  }
-
-  main > h1 {
-    font-size: 27px;
-    line-height: 1.3;
-    margin-bottom: 10px;
-  }
-
-  main > p {
-    font-size: 15px;
-    line-height: 1.7;
-  }
-
-  /* Registration layout */
-  .registration-layout {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    margin-top: 18px;
-  }
-
-  .registration-form {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .registration-form .panel {
-    height: auto;
-    padding: 17px;
-  }
-
-  /* Stack all form fields */
-  .registration-form .grid {
-    grid-template-columns: 1fr !important;
-    gap: 8px;
-  }
-
-  .registration-form label {
-    font-size: 14px;
-    margin-top: 12px;
-  }
-
-  .registration-form input:not([type="checkbox"]),
-  .registration-form select,
-  .registration-form textarea {
-    width: 100%;
-    min-height: 46px;
-    font-size: 16px;
-    padding: 12px;
-  }
-
-  .registration-form textarea {
-    min-height: 120px;
-    resize: vertical;
-  }
-
-  /* Consent checkbox */
-  #consent {
-    flex-shrink: 0;
-    width: 20px !important;
-    height: 20px;
-    margin-right: 3px;
-  }
-
-  /* Submit and directory buttons */
-  .registration-form button[type="submit"],
-  .registration-form a.btn {
-    display: flex;
-    width: 100%;
-    min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    margin: 10px 0;
-    text-align: center;
-  }
-
-  /* Registration image */
-  .registration-visual {
-    order: 2;
-    width: 100%;
-    min-height: 330px;
-    border-radius: 14px;
-  }
-
-  .visual-message {
-    left: 18px;
-    right: 18px;
-    bottom: 20px;
-  }
-
-  .visual-message h2 {
-    font-size: 27px;
-    line-height: 1.2;
-  }
-
-  .visual-message p {
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .visual-kicker {
-    font-size: 10px;
-  }
-
-  /* Footer */
-  footer {
-    padding: 24px 15px;
-    font-size: 12px;
-    line-height: 1.8;
-  }
+.hero-inner {
+  max-width:1250px;
+  margin:auto;
+  text-align:center;
 }
 
-/* Very narrow phones */
-@media (max-width: 380px) {
-  main > h1 {
-    font-size: 24px;
-  }
-
-  .registration-form .panel {
-    padding: 13px;
-  }
-
-  .visual-message h2 {
-    font-size: 24px;
-  }
-}
-/* Registration success message */
-#formMessage.success {
-  display: block;
-  margin: 20px 0;
-  padding: 18px 20px;
-  background: #e8f7f1;
-  border: 1px solid #9bd8bd;
-  border-left: 5px solid #16a6a1;
-  border-radius: 10px;
-  color: #155c45;
-  font-size: 15px;
-  line-height: 1.6;
+.hero-label {
+  display:inline-block;
+  background:rgba(245,166,35,.15);
+  color:var(--gold);
+  border:1px solid rgba(245,166,35,.5);
+  padding:8px 15px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
 }
 
-#formMessage.success strong {
-  display: block;
-  font-size: 18px;
-  margin-bottom: 6px;
-}
-  
-/* STANDARD VBH HEADER AND NAVIGATION */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  background: var(--navy);
-  border-bottom: 4px solid var(--gold);
-  padding: 10px clamp(16px, 4vw, 56px);
+.hero h1 {
+  color:white;
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.2;
+  margin:20px 0 12px;
 }
 
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  gap: 20px;
-  position: relative;
+.hero h1 span {
+  color:var(--gold);
 }
 
-nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: clamp(8px, 1.3vw, 18px);
-  flex-wrap: nowrap;
+.hero p {
+  max-width:680px;
+  margin:0 auto;
+  color:#dce7ef;
+  line-height:1.8;
+  font-size:15px;
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 9px 0;
-  white-space: nowrap;
+/* BENEFITS */
+
+.benefits {
+  max-width:1050px;
+  margin:-27px auto 0;
+  padding:0 18px;
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
 }
 
-nav a:hover,
-nav a:focus,
-nav a.active {
-  color: var(--gold);
+.benefit {
+  background:white;
+  padding:19px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
 
-.menu-toggle {
-  display: none;
-  background: transparent;
-  border: 1px solid white;
-  color: white;
-  padding: 7px 12px;
-  border-radius: 5px;
-  font-size: 20px;
-  cursor: pointer;
+.benefit-icon {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  background:#e9f9f6;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  font-size:21px;
 }
 
-/* DESKTOP */
-
-@media (min-width: 761px) {
-  .navbar {
-    flex-wrap: nowrap;
-  }
-
-  .menu-toggle {
-    display: none !important;
-  }
-
-  nav {
-    display: flex !important;
-    position: static;
-    width: auto;
-    flex-direction: row;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-  }
+.benefit strong {
+  display:block;
+  font-size:13px;
+  color:var(--navy);
 }
 
-/* MOBILE */
-
-@media (max-width: 760px) {
-  header {
-    padding: 10px 16px;
-  }
-
-  .navbar {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .logo img {
-    width: 48px;
-    height: 48px;
-  }
-
-  .brand-name {
-    font-size: 18px;
-  }
-
-  .menu-toggle {
-    display: block !important;
-    margin-left: auto;
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    left: auto;
-    width: min(280px, 90vw);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 12px;
-    background: var(--navy);
-    border: 1px solid #ffffff25;
-    border-top: 3px solid var(--gold);
-    border-radius: 10px;
-    box-shadow: 0 12px 25px #0003;
-    z-index: 1100;
-  }
-
-  nav.open {
-    display: flex !important;
-  }
-
-  nav a {
-    display: block;
-    width: 100%;
-    padding: 13px 12px;
-    border-bottom: 1px solid #ffffff18;
-  }
-
-  nav a:last-child {
-    border-bottom: none;
-  }
+.benefit small {
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:11px;
 }
 
-/* BUTTON CONSISTENCY */
+/* MAIN CONTENT */
 
-button[type="submit"] {
-  background: var(--gold);
-  color: var(--navy);
-  font-weight: 800;
-  min-height: 46px;
+main {
+  max-width:1250px;
+  margin:55px auto;
+  padding:0 20px;
 }
 
-button[type="submit"]:hover {
-  background: var(--teal);
+.section-heading {
+  margin-bottom:25px;
+}
+
+.section-heading h2 {
+  font-family:'Montserrat',sans-serif;
+  color:var(--navy);
+  font-size:25px;
+  margin:0 0 9px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin:0;
+}
+
+.registration-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(280px,.75fr);
+  gap:25px;
+  align-items:start;
+}
+
+/* FORM */
+
+.registration-form {
+  min-width:0;
+}
+
+.form-panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:30px;
+  box-shadow:var(--shadow);
+}
+
+.form-section {
+  padding-bottom:25px;
+  margin-bottom:25px;
+  border-bottom:1px solid var(--line);
+}
+
+.form-section:last-of-type {
+  border-bottom:0;
+  margin-bottom:5px;
+}
+
+.form-section-heading {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.step-number {
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:var(--navy);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:14px;
+  flex-shrink:0;
+}
+
+.form-section-heading h3 {
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  font-size:16px;
+  color:var(--navy);
+}
+
+.form-section-heading p {
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.field {
+  min-width:0;
+}
+
+.field.full {
+  grid-column:1/-1;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:7px;
+}
+
+input:not([type="checkbox"]):not([type="file"]),
+select,
+textarea {
+  display:block;
+  width:100%;
+  min-height:46px;
+  border:1px solid #d4dfe7;
+  background:#fbfcfd;
+  color:var(--ink);
+  border-radius:8px;
+  padding:12px 13px;
+  font-size:14px;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(67,213,197,.15);
+  background:white;
+}
+
+textarea {
+  resize:vertical;
+  min-height:125px;
+  line-height:1.6;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color:#a0acb7;
+}
+
+/* IMAGE UPLOADS */
+
+.upload-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.upload-box {
+  border:1px dashed #b9cbd6;
+  background:#f8fbfd;
+  padding:18px;
+  border-radius:12px;
+  min-width:0;
+}
+
+.upload-icon {
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  background:#e8f7f5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+.upload-box h4 {
+  margin:0 0 5px;
+  color:var(--navy);
+  font-size:13px;
+}
+
+.upload-box p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin:0 0 12px;
+}
+
+.upload-box input[type="file"] {
+  width:100%;
+  max-width:100%;
+  font-size:11px;
+}
+
+.preview-box {
+  display:none;
+  margin-top:14px;
+  padding:10px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:9px;
+  text-align:center;
+}
+
+.preview-box img {
+  max-width:100%;
+  width:120px;
+  height:110px;
+  object-fit:contain;
+  border-radius:7px;
+}
+
+.preview-box.cover img {
+  width:100%;
+  height:125px;
+  object-fit:cover;
+}
+
+/* CONSENT AND BUTTONS */
+
+.consent-box {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  background:#f5f8fa;
+  padding:15px;
+  border-radius:9px;
+  margin:20px 0;
+}
+
+.consent-box input {
+  width:19px;
+  height:19px;
+  flex-shrink:0;
+  margin-top:2px;
+  accent-color:var(--navy);
+}
+
+.consent-box label {
+  margin:0;
+  font-weight:400;
+  color:#536273;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.form-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  min-height:48px;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  border:0;
+  border-radius:8px;
+  padding:12px 22px;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn-primary {
+  background:var(--gold);
+  color:var(--navy);
+  flex:1;
+}
+
+.btn-primary:hover {
+  background:var(--teal);
+  transform:translateY(-1px);
+}
+
+.btn-secondary {
+  background:#edf2f6;
+  color:var(--navy);
+}
+
+.btn-secondary:hover {
+  background:#dfe8ef;
 }
 
 button:disabled {
-  opacity: .65;
-  cursor: not-allowed;
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
 }
-/* STANDARD VBH FOOTER */
+
+/* MESSAGES */
+
+#formMessage {
+  display:none;
+  margin-top:20px;
+  padding:18px;
+  border-radius:10px;
+  line-height:1.7;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+#formMessage.success {
+  display:block;
+  background:#e8f7f1;
+  border:1px solid #9bd8bd;
+  border-left:5px solid var(--success);
+  color:#155c45;
+}
+
+#formMessage.error {
+  display:block;
+  background:#fff0ef;
+  border:1px solid #f0c5c1;
+  border-left:5px solid #c43b32;
+  color:#8d2722;
+}
+
+.tracking-code {
+  display:block;
+  background:white;
+  padding:14px;
+  border:1px dashed #79b99e;
+  border-radius:8px;
+  color:var(--navy);
+  font-size:16px;
+  font-weight:800;
+  margin:10px 0;
+  word-break:break-all;
+}
+
+.success-link {
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:11px 18px;
+  border-radius:7px;
+  font-weight:700;
+  margin-top:8px;
+}
+
+/* RIGHT SIDEBAR */
+
+.sidebar {
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.visual-card {
+  position:relative;
+  min-height:360px;
+  border-radius:15px;
+  overflow:hidden;
+  background:var(--navy);
+  box-shadow:var(--shadow);
+}
+
+.visual-card img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.visual-card:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 15%,rgba(7,29,43,.94) 100%);
+}
+
+.visual-content {
+  position:absolute;
+  z-index:1;
+  left:23px;
+  right:23px;
+  bottom:25px;
+  color:white;
+}
+
+.visual-label {
+  display:inline-block;
+  padding:7px 10px;
+  background:var(--gold);
+  color:var(--navy);
+  font-size:10px;
+  font-weight:800;
+  border-radius:4px;
+  letter-spacing:1px;
+}
+
+.visual-content h3 {
+  font-family:'Montserrat',sans-serif;
+  font-size:23px;
+  line-height:1.3;
+  margin:13px 0 8px;
+}
+
+.visual-content p {
+  font-size:12px;
+  color:#e2eaf0;
+  line-height:1.7;
+  margin:0;
+}
+
+/* SIDEBAR INFORMATION */
+
+.info-card {
+  background:white;
+  border:1px solid var(--line);
+  padding:22px;
+  border-radius:13px;
+  box-shadow:var(--shadow);
+}
+
+.info-card h3 {
+  font-family:'Montserrat',sans-serif;
+  font-size:15px;
+  color:var(--navy);
+  margin:0 0 17px;
+}
+
+.info-item {
+  display:flex;
+  gap:11px;
+  margin:15px 0;
+}
+
+.info-item:last-child {
+  margin-bottom:0;
+}
+
+.info-check {
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#e8f7f1;
+  color:var(--success);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-weight:800;
+  font-size:12px;
+}
+
+.info-item strong {
+  display:block;
+  font-size:12px;
+  color:var(--navy);
+}
+
+.info-item p {
+  font-size:11px;
+  line-height:1.6;
+  color:var(--muted);
+  margin:4px 0 0;
+}
+
+.notice {
+  background:#fff8e8;
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  padding:15px;
+  color:#70551c;
+  font-size:11px;
+  line-height:1.7;
+}
+
+/* FOOTER */
 
 footer {
-  background: #0B2033;
-  color: #D5DEE7;
-  border-top: 4px solid var(--gold);
-  text-align: center;
-  padding: 30px 20px;
-  font-size: 13px;
-  line-height: 1.8;
+  background:var(--navy-dark);
+  color:#d5dee7;
+  border-top:4px solid var(--gold);
+  text-align:center;
+  padding:32px 20px;
+  font-size:12px;
+  line-height:1.9;
 }
 
 footer strong {
-  color: white;
+  color:white;
+  font-family:'Montserrat',sans-serif;
+  font-size:16px;
 }
 
-footer .footer-tagline {
-  color: var(--gold);
-  font-weight: 700;
+.footer-tagline {
+  color:var(--gold);
+  font-weight:800;
+  letter-spacing:1.3px;
 }
-  footer a {
-  color: #D5DEE7;
-  text-decoration: none;
-  margin: 0 4px;
-  transition: color 0.3s ease;
+
+footer a {
+  color:#d5dee7;
+  margin:0 5px;
 }
 
 footer a:hover {
-  color: var(--gold);
-  text-decoration: underline;
+  color:var(--gold);
 }
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script></head><body>
+
+/* TABLET */
+
+@media(max-width:950px) {
+  .registration-layout {
+    grid-template-columns:1fr;
+  }
+
+  .sidebar {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:stretch;
+  }
+
+  .visual-card {
+    min-height:320px;
+  }
+
+  .notice {
+    grid-column:1/-1;
+  }
+}
+
+/* MOBILE NAVIGATION */
+
+@media(min-width:761px) {
+  nav {
+    display:flex!important;
+  }
+}
+
+@media(max-width:760px) {
+  header {
+    padding:10px 16px;
+  }
+
+  .navbar {
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .logo img {
+    width:48px;
+    height:48px;
+  }
+
+  .brand-name {
+    font-size:18px;
+  }
+
+  .menu-toggle {
+    display:block;
+    margin-left:auto;
+  }
+
+  nav {
+    display:none;
+    position:absolute;
+    top:calc(100% + 12px);
+    right:0;
+    width:min(280px,90vw);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:12px;
+    background:var(--navy);
+    border:1px solid #ffffff25;
+    border-top:3px solid var(--gold);
+    border-radius:10px;
+    box-shadow:0 12px 25px #0003;
+  }
+
+  nav.open {
+    display:flex!important;
+  }
+
+  nav a {
+    display:block;
+    padding:13px 12px;
+    border-bottom:1px solid #ffffff18;
+  }
+
+  nav a:last-child {
+    border-bottom:0;
+  }
+
+  .hero {
+    padding:43px 18px 55px;
+  }
+
+  .benefits {
+    grid-template-columns:1fr;
+    max-width:450px;
+    gap:9px;
+  }
+
+  .benefit {
+    padding:13px;
+  }
+
+  main {
+    margin:38px auto;
+    padding:0 15px;
+  }
+
+  .form-panel {
+    padding:20px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media(max-width:520px) {
+  .brand-name {
+    font-size:16px;
+  }
+
+  .tagline {
+    font-size:9px;
+  }
+
+  .hero h1 {
+    font-size:29px;
+  }
+
+  .hero p {
+    font-size:13px;
+  }
+
+  .section-heading h2 {
+    font-size:21px;
+  }
+
+  .form-grid,
+  .upload-grid,
+  .sidebar {
+    grid-template-columns:1fr;
+  }
+
+  .form-section-heading h3 {
+    font-size:14px;
+  }
+
+  .form-panel {
+    padding:16px;
+  }
+
+  .form-actions {
+    flex-direction:column;
+  }
+
+  .btn {
+    width:100%;
+  }
+
+  .visual-card {
+    min-height:320px;
+  }
+
+  .notice {
+    grid-column:auto;
+  }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
 
 <header>
   <div class="navbar">
 
     <a href="index.html" class="logo">
-      <img src="assets/Logo.webp" alt="Vanuatu Business Hub">
+      <img src="assets/Logo.webp" alt="Vanuatu Business Hub logo">
 
-      <div class="brand-text">
+      <div>
         <div class="brand-name">
           <span class="vanuatu">Vanuatu</span>
           <span class="hub">Business Hub</span>
@@ -532,14 +941,16 @@ footer a:hover {
       </div>
     </a>
 
-   <button class="menu-toggle"
-  id="menuToggle"
-  aria-label="Toggle navigation"
-  aria-controls="mainNav"
-  aria-expanded="false">
-  ☰
-</button>
-    
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Toggle navigation"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      type="button">
+      ☰
+    </button>
+
     <nav id="mainNav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
@@ -553,121 +964,450 @@ footer a:hover {
   </div>
 </header>
 
+<!-- HERO -->
 
-<main><h1>Register Your Business</h1><p class="muted">Create a free listing in the Vanuatu Business Hub directory. Your listing will be reviewed before it appears publicly.</p>
-<div class="registration-layout"><section class="registration-form" aria-label="Business registration form">
-<form class="panel" id="registrationForm">
-<div class="grid" style="grid-template-columns:1fr 1fr">
-<div><label for="businessName">Business name *</label><input id="businessName" required maxlength="100"></div>
-<div><label for="category">Business category *</label><select id="category" required><option value="">Choose a category</option><option>Building & Construction</option><option>Food & Agriculture</option><option>Retail & Shopping</option><option>Transport</option><option>Tourism & Accommodation</option><option>Arts & Handicrafts</option><option>Professional Services</option><option>Other Services</option></select></div>
-<div><label for="province">Province *</label><select id="province" required><option value="">Choose province</option><option>Torba</option><option>Sanma</option><option>Penama</option><option>Malampa</option><option>Shefa</option><option>Tafea</option></select></div>
-<div><label for="location">Town / island / area *</label><input id="location" required maxlength="100" placeholder="e.g. Luganville, Santo"></div>
-<div><label for="contactName">Contact person *</label><input id="contactName" required maxlength="100"></div>
-<div><label for="phone">Phone number *</label><input id="phone" required maxlength="40" placeholder="+678 ..."></div>
-<div><label for="email">Email (optional)</label><input id="email" type="email" maxlength="120"></div>
-<div><label for="website">Website or Facebook page (optional)</label><input id="website" type="url" maxlength="200" placeholder="https://..."></div>
+<section class="hero">
+  <div class="hero-inner">
 
-<div>
-  
-<div class="grid" style="grid-template-columns:1fr 1fr">
+    <span class="hero-label">Free Business Registration</span>
 
-  <div>
-    <label for="businessLogoFile">
-      Company logo (optional)
-    </label>
+    <h1>
+      Put Your Business<br>
+      <span>On The Map.</span>
+    </h1>
 
-    <input
-      id="businessLogoFile"
-      type="file"
-      accept="image/png,image/jpeg,image/webp"
-    >
-
-    <p class="muted" style="font-size:12px">
-      PNG, JPG or WebP. Maximum 2 MB.
+    <p>
+      Join Vanuatu Business Hub and make your business easier
+      to discover. Connect with customers, showcase your services
+      and grow your business across Vanuatu.
     </p>
 
-    <div id="logoPreviewBox" style="display:none;margin-top:10px">
-      <img
-        id="logoPreview"
-        alt="Company logo preview"
-        style="width:120px;height:120px;object-fit:contain;border:1px solid #dfe7ed;border-radius:10px;background:#fff;padding:6px"
-      >
+  </div>
+</section>
+
+<!-- BENEFITS -->
+
+<section class="benefits">
+
+  <div class="benefit">
+    <div class="benefit-icon">🌐</div>
+    <div>
+      <strong>Reach More Customers</strong>
+      <small>Get discovered online.</small>
     </div>
   </div>
 
-  <div>
-    <label for="coverPhotoFile">
-      Business cover photo (optional)
-    </label>
-
-    <input
-      id="coverPhotoFile"
-      type="file"
-      accept="image/png,image/jpeg,image/webp"
-    >
-
-    <p class="muted" style="font-size:12px">
-      Add a photo of your shop, office, products or services.
-      Maximum 2 MB.
-    </p>
-
-    <div id="coverPreviewBox" style="display:none;margin-top:10px">
-      <img
-        id="coverPreview"
-        alt="Business cover photo preview"
-        style="width:100%;max-width:220px;height:120px;object-fit:cover;border:1px solid #dfe7ed;border-radius:10px;background:#fff"
-      >
+  <div class="benefit">
+    <div class="benefit-icon">🏢</div>
+    <div>
+      <strong>Free Business Listing</strong>
+      <small>No registration fee.</small>
     </div>
   </div>
 
-</div>
-</div>
-</div>
+  <div class="benefit">
+    <div class="benefit-icon">🤝</div>
+    <div>
+      <strong>Grow Together</strong>
+      <small>Connect across Vanuatu.</small>
+    </div>
+  </div>
 
-<label for="description">Describe your products or services *</label>
-  <textarea
-    id="description"
-    required
-    rows="4"
-    minlength="5"
-    maxlength="500"
-    placeholder="Describe your business and the services you offer..."
-></textarea>
-<p style="font-size:13px;color:#687887"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="consent" required style="width:auto;margin-top:2px"> I confirm that I am authorised to submit these business details and agree that approved listing information may be displayed publicly.</label></p>
-<button type="submit">Submit free listing</button> <a class="btn secondary" href="directory.html">Back to directory</a>
-<div id="formMessage" role="status" style="margin-top:14px"></div></form>
-<div class="notice">Your submission is sent securely to the Hub database for administrator review. Only approved business information is displayed publicly.</div>
-</section><aside class="registration-visual" aria-label="Vanuatu destinations and culture"><img src="assets/gettyimages-sb10068511b-001-612x612.jpg" alt="gettyimages-sb10068511b-001-612x612"><div class="visual-message"><span class="visual-kicker">Made for Vanuatu</span><h2>Showcase Your Business.<br>Connect with Vanuatu.</h2><p>Grow together with customers and communities across all six provinces.</p></div></aside></div></main>
+</section>
+
+<!-- MAIN -->
+
+<main>
+
+  <div class="section-heading">
+    <h2>Register Your Business</h2>
+    <p>
+      Complete the form below to create your free business listing.
+      Your application will be reviewed before publication.
+    </p>
+  </div>
+
+  <div class="registration-layout">
+
+    <!-- REGISTRATION FORM -->
+
+    <section class="registration-form">
+
+      <form class="form-panel" id="registrationForm">
+
+        <!-- SECTION 1 -->
+
+        <div class="form-section">
+
+          <div class="form-section-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h3>Business Information</h3>
+              <p>Tell customers about your business.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="businessName">Business name *</label>
+              <input
+                id="businessName"
+                required
+                maxlength="100"
+                placeholder="Enter business name">
+            </div>
+
+            <div class="field">
+              <label for="category">Business category *</label>
+              <select id="category" required>
+                <option value="">Choose a category</option>
+                <option>Building & Construction</option>
+                <option>Food & Agriculture</option>
+                <option>Retail & Shopping</option>
+                <option>Transport</option>
+                <option>Tourism & Accommodation</option>
+                <option>Arts & Handicrafts</option>
+                <option>Professional Services</option>
+                <option>Other Services</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="province">Province *</label>
+              <select id="province" required>
+                <option value="">Choose province</option>
+                <option>Torba</option>
+                <option>Sanma</option>
+                <option>Penama</option>
+                <option>Malampa</option>
+                <option>Shefa</option>
+                <option>Tafea</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="location">Town / island / area *</label>
+              <input
+                id="location"
+                required
+                maxlength="100"
+                placeholder="e.g. Luganville, Santo">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SECTION 2 -->
+
+        <div class="form-section">
+
+          <div class="form-section-heading">
+            <span class="step-number">02</span>
+            <div>
+              <h3>Contact Information</h3>
+              <p>How can customers contact your business?</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="contactName">Contact person *</label>
+              <input
+                id="contactName"
+                required
+                maxlength="100"
+                placeholder="Full name">
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number *</label>
+              <input
+                id="phone"
+                required
+                maxlength="40"
+                placeholder="+678 ...">
+            </div>
+
+            <div class="field">
+              <label for="email">Email address (optional)</label>
+              <input
+                id="email"
+                type="email"
+                maxlength="120"
+                placeholder="business@example.com">
+            </div>
+
+            <div class="field">
+              <label for="website">Website / Facebook page (optional)</label>
+              <input
+                id="website"
+                type="url"
+                maxlength="200"
+                placeholder="https://...">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SECTION 3 -->
+
+        <div class="form-section">
+
+          <div class="form-section-heading">
+            <span class="step-number">03</span>
+            <div>
+              <h3>Business Images</h3>
+              <p>Add your logo and a photo of your business.</p>
+            </div>
+          </div>
+
+          <div class="upload-grid">
+
+            <div class="upload-box">
+
+              <div class="upload-icon">🏢</div>
+
+              <h4>Company Logo</h4>
+
+              <p>
+                Upload your company logo to help customers
+                recognise your business.
+              </p>
+
+              <input
+                id="businessLogoFile"
+                type="file"
+                accept="image/png,image/jpeg,image/webp">
+
+              <div id="logoPreviewBox" class="preview-box">
+                <img id="logoPreview" alt="Company logo preview">
+              </div>
+
+            </div>
+
+            <div class="upload-box">
+
+              <div class="upload-icon">📸</div>
+
+              <h4>Business Cover Photo</h4>
+
+              <p>
+                Show your shop, office, products or services
+                to potential customers.
+              </p>
+
+              <input
+                id="coverPhotoFile"
+                type="file"
+                accept="image/png,image/jpeg,image/webp">
+
+              <div id="coverPreviewBox" class="preview-box cover">
+                <img id="coverPreview" alt="Business cover photo preview">
+              </div>
+
+            </div>
+
+          </div>
+
+          <p style="font-size:11px;color:#667085;margin-top:13px">
+            Accepted formats: PNG, JPG and WebP. Maximum file size:
+            2 MB per image. Both images are optional.
+          </p>
+
+        </div>
+
+        <!-- SECTION 4 -->
+
+        <div class="form-section">
+
+          <div class="form-section-heading">
+            <span class="step-number">04</span>
+            <div>
+              <h3>Products & Services</h3>
+              <p>Describe what your business offers.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="description">
+              Business description *
+            </label>
+
+            <textarea
+              id="description"
+              required
+              rows="5"
+              minlength="5"
+              maxlength="500"
+              placeholder="Describe your business, products, services and what makes your business special..."></textarea>
+
+            <p style="font-size:11px;color:#667085;margin:7px 0 0">
+              Maximum 500 characters.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- CONSENT -->
+
+        <div class="consent-box">
+
+          <input
+            type="checkbox"
+            id="consent"
+            required>
+
+          <label for="consent">
+            I confirm that I am authorised to submit these business
+            details and agree that approved listing information
+            may be displayed publicly on Vanuatu Business Hub.
+          </label>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="btn btn-primary">
+            Submit Free Listing →
+          </button>
+
+          <a
+            class="btn btn-secondary"
+            href="directory.html">
+            Back to Directory
+          </a>
+
+        </div>
+
+        <div
+          id="formMessage"
+          role="status"
+          aria-live="polite">
+        </div>
+
+      </form>
+
+    </section>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="visual-card">
+
+        <img
+          src="assets/gettyimages-sb10068511b-001-612x612.jpg"
+          alt="Vanuatu business and community">
+
+        <div class="visual-content">
+
+          <span class="visual-label">
+            MADE FOR VANUATU
+          </span>
+
+          <h3>
+            Showcase Your Business.
+            Connect with Vanuatu.
+          </h3>
+
+          <p>
+            Bringing local businesses and customers closer together
+            across all six provinces.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="info-card">
+
+        <h3>How Registration Works</h3>
+
+        <div class="info-item">
+          <span class="info-check">✓</span>
+          <div>
+            <strong>1. Submit Your Details</strong>
+            <p>Complete the registration form and submit your business information.</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-check">✓</span>
+          <div>
+            <strong>2. Administrator Review</strong>
+            <p>Your application will be checked by our administrator.</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-check">✓</span>
+          <div>
+            <strong>3. Business Approval</strong>
+            <p>Once approved, your listing will appear in the public directory.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="notice">
+        <strong>Important Information</strong><br><br>
+        Your application will initially have Pending status.
+        Keep your tracking code safe so you can check your
+        application status later.
+      </div>
+
+    </aside>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+
 <footer>
-  <div class="container">
-    <p><strong>Vanuatu Business Hub</strong></p>
 
-    <p class="footer-tagline">
-      CONNECT · TRADE · GROW
-    </p>
+  <strong>Vanuatu Business Hub</strong>
 
-    <p>Connecting businesses across Vanuatu.</p>
+  <p class="footer-tagline">
+    CONNECT · TRADE · GROW
+  </p>
 
-    <p>
-      © <span id="year"></span> Vanuatu Business Hub.
-      All Rights Reserved.
-    </p>
+  <p>Connecting businesses across Vanuatu.</p>
 
-    <p>
-      <a href="index.html">Home</a> |
-      <a href="about.html">About</a> |
-      <a href="services.html">Services</a> |
-      <a href="directory.html">Directory</a>
-    </p>
-  </div>
+  <p>
+    © <span id="year"></span> Vanuatu Business Hub.
+    All Rights Reserved.
+  </p>
+
+  <p>
+    <a href="index.html">Home</a> |
+    <a href="about.html">About</a> |
+    <a href="services.html">Services</a> |
+    <a href="directory.html">Directory</a>
+  </p>
+
 </footer>
+
 <script>
+
+// ========================================
+// REGISTRATION FORM ELEMENTS
+// ========================================
 
 const form = document.getElementById('registrationForm');
 const msg = document.getElementById('formMessage');
 
-const logoFileInput = document.getElementById('businessLogoFile');
-const coverFileInput = document.getElementById('coverPhotoFile');
+const logoFileInput =
+  document.getElementById('businessLogoFile');
+
+const coverFileInput =
+  document.getElementById('coverPhotoFile');
 
 const allowedImageTypes = [
   'image/png',
@@ -675,10 +1415,26 @@ const allowedImageTypes = [
   'image/webp'
 ];
 
-const maxImageSize = 2 * 1024 * 1024; // 2 MB
+const maxImageSize = 2 * 1024 * 1024;
+
+
+// ========================================
+// IMAGE PREVIEWS
+// ========================================
+
+const previewUrls = new WeakMap();
 
 function previewImage(input, preview, box) {
+
   input.addEventListener('change', function() {
+
+    const oldUrl = previewUrls.get(input);
+
+    if (oldUrl) {
+      URL.revokeObjectURL(oldUrl);
+      previewUrls.delete(input);
+    }
+
     const file = input.files[0];
 
     if (!file) {
@@ -691,33 +1447,33 @@ function previewImage(input, preview, box) {
       !allowedImageTypes.includes(file.type) ||
       file.size > maxImageSize
     ) {
+
       alert('Please choose a PNG, JPG or WebP image under 2 MB.');
 
       input.value = '';
       box.style.display = 'none';
       preview.removeAttribute('src');
+
       return;
     }
 
     const localUrl = URL.createObjectURL(file);
 
-    preview.onload = function() {
-      URL.revokeObjectURL(localUrl);
-    };
+    previewUrls.set(input, localUrl);
 
     preview.src = localUrl;
     box.style.display = 'block';
+
   });
+
 }
 
-// Logo preview
 previewImage(
   logoFileInput,
   document.getElementById('logoPreview'),
   document.getElementById('logoPreviewBox')
 );
 
-// Cover photo preview
 previewImage(
   coverFileInput,
   document.getElementById('coverPreview'),
@@ -725,7 +1481,38 @@ previewImage(
 );
 
 
-// Upload an image to Supabase Storage
+// ========================================
+// CLEAR IMAGE PREVIEWS
+// ========================================
+
+function clearImagePreviews() {
+
+  [logoFileInput, coverFileInput].forEach(input => {
+
+    const oldUrl = previewUrls.get(input);
+
+    if (oldUrl) {
+      URL.revokeObjectURL(oldUrl);
+      previewUrls.delete(input);
+    }
+
+  });
+
+  document.getElementById('logoPreviewBox').style.display = 'none';
+
+  document.getElementById('coverPreviewBox').style.display = 'none';
+
+  document.getElementById('logoPreview').removeAttribute('src');
+
+  document.getElementById('coverPreview').removeAttribute('src');
+
+}
+
+
+// ========================================
+// SUPABASE IMAGE UPLOAD
+// ========================================
+
 async function uploadBusinessImage(client, file, folder) {
 
   if (!file) return null;
@@ -740,9 +1527,9 @@ async function uploadBusinessImage(client, file, folder) {
   }
 
   const extension = {
-    'image/png': 'png',
-    'image/jpeg': 'jpg',
-    'image/webp': 'webp'
+    'image/png':'png',
+    'image/jpeg':'jpg',
+    'image/webp':'webp'
   }[file.type];
 
   const filePath =
@@ -752,9 +1539,9 @@ async function uploadBusinessImage(client, file, folder) {
     .storage
     .from('business-images')
     .upload(filePath, file, {
-      contentType: file.type,
-      cacheControl: '3600',
-      upsert: false
+      contentType:file.type,
+      cacheControl:'3600',
+      upsert:false
     });
 
   if (error) {
@@ -767,43 +1554,64 @@ async function uploadBusinessImage(client, file, folder) {
     .getPublicUrl(filePath);
 
   return data.publicUrl;
+
 }
 
 
-// Submit business registration
+// ========================================
+// FORM SUBMISSION
+// ========================================
+
 form.addEventListener('submit', async function(e) {
 
   e.preventDefault();
 
   if (!window.vbhSupabaseReady()) {
+
+    msg.className = 'error';
+
     msg.textContent =
       'Database setup is not finished yet. Please check supabase-config.js.';
+
     return;
+
   }
 
   const logoFile = logoFileInput.files[0] || null;
+
   const coverFile = coverFileInput.files[0] || null;
 
   const files = [logoFile, coverFile].filter(Boolean);
 
   for (const file of files) {
+
     if (
       !allowedImageTypes.includes(file.type) ||
       file.size > maxImageSize
     ) {
+
+      msg.className = 'error';
+
       msg.textContent =
         'Please select PNG, JPG or WebP images under 2 MB each.';
+
       return;
+
     }
+
   }
 
   const button = form.querySelector('button[type="submit"]');
 
   button.disabled = true;
+
   button.textContent = 'Uploading and submitting...';
 
   msg.className = '';
-  msg.textContent = 'Uploading your business images...';
+
+  msg.style.display = 'block';
+
+  msg.textContent = 'Preparing your registration...';
 
   try {
 
@@ -815,147 +1623,201 @@ form.addEventListener('submit', async function(e) {
     const get = id =>
       document.getElementById(id).value.trim();
 
- // Upload the company logo
-console.log('Starting logo upload...');
 
-const logoUrl = await uploadBusinessImage(
-  client,
-  logoFile,
-  'incoming'
-);
+    // Upload company logo
 
-console.log('Logo upload completed:', logoUrl);
+    msg.textContent = 'Uploading your company logo...';
 
-// Upload the optional cover photo
-console.log('Starting cover photo upload...');
+    const logoUrl = await uploadBusinessImage(
+      client,
+      logoFile,
+      'incoming'
+    );
 
-const coverUrl = await uploadBusinessImage(
-  client,
-  coverFile,
-  'incoming'
-);
 
-console.log('Cover photo upload completed:', coverUrl);   msg.textContent = 'Saving your business registration...';
+    // Upload cover photo
+
+    msg.textContent = 'Uploading your business cover photo...';
+
+    const coverUrl = await uploadBusinessImage(
+      client,
+      coverFile,
+      'incoming'
+    );
+
+
+    // Create application tracking code
 
     const trackingCode = crypto.randomUUID();
 
+
+    // Registration record
+
     const record = {
-      business_name: get('businessName'),
-      category: get('category'),
-      province: get('province'),
-      location: get('location'),
-      contact_name: get('contactName'),
-      phone: get('phone'),
-      email: get('email') || null,
-      website: get('website') || null,
 
-      // Save the logo URL in both fields
-      // for compatibility with the directory
-      image_url: logoUrl,
-      business_logo_url: logoUrl,
+      business_name:get('businessName'),
 
-      // Save the cover photo URL
-      cover_image_url: coverUrl,
+      category:get('category'),
 
-      description: get('description'),
+      province:get('province'),
 
-      status: 'Pending',
-      tracking_code: trackingCode
+      location:get('location'),
+
+      contact_name:get('contactName'),
+
+      phone:get('phone'),
+
+      email:get('email') || null,
+
+      website:get('website') || null,
+
+      // Company logo
+
+      image_url:logoUrl,
+
+      business_logo_url:logoUrl,
+
+      // Business cover image
+
+      cover_image_url:coverUrl,
+
+      description:get('description'),
+
+      status:'Pending',
+
+      tracking_code:trackingCode
+
     };
-console.log('Registration status:', record.status);
-console.log('Registration record:', record);
+
+
+    // Save to Supabase
+
+    msg.textContent = 'Saving your business registration...';
+
     const { error } = await client
       .from('businesses')
       .insert(record);
 
-   if (error) {
-  console.error('Business registration insert failed:', error);
-  throw error;
-}
-    
+    if (error) {
+      console.error('Registration insert failed:', error);
+      throw error;
+    }
+
+
+    // SUCCESS MESSAGE
 
     msg.className = 'success';
 
     msg.innerHTML =
       '<strong>Thank you for registering your business!</strong>' +
-      '<p>Your listing has been received and is now waiting for administrator approval.</p>' +
+      '<p>Your business application has been successfully submitted.</p>' +
+      '<p>Your application is now waiting for administrator approval.</p>' +
       '<p><strong>Your application tracking code:</strong></p>' +
-      '<p style="font-size:17px;font-weight:800;word-break:break-all;color:#12304A">' +
+      '<span class="tracking-code">' +
       trackingCode +
-      '</p>' +
-      '<p>Please save this code. You can use it to check your application status.</p>' +
-      '<a class="btn" href="status.html">Check application status</a>';
+      '</span>' +
+      '<p>Please save this code. You will need it to check your application status.</p>' +
+      '<a class="success-link" href="status.html">Check Application Status →</a>';
+
+
+    // Reset form
 
     form.reset();
 
-    document.getElementById('logoPreviewBox').style.display = 'none';
-    document.getElementById('coverPreviewBox').style.display = 'none';
+    clearImagePreviews();
 
-    document.getElementById('logoPreview').removeAttribute('src');
-    document.getElementById('coverPreview').removeAttribute('src');
+    msg.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
 
-  } catch (error) {
+  }
+
+  catch(error) {
 
     console.error('Registration error:', error);
+
+    msg.className = 'error';
 
     msg.textContent =
       'Submission could not be completed: ' +
       (error.message || 'Please try again.');
 
-  } finally {
+  }
+
+  finally {
 
     button.disabled = false;
-    button.textContent = 'Submit free listing';
+
+    button.textContent = 'Submit Free Listing →';
 
   }
 
 });
 
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
+
+// ========================================
+// MOBILE NAVIGATION
+// ========================================
+
+const menuToggle = document.getElementById('menuToggle');
+
+const mainNav = document.getElementById('mainNav');
 
 function closeMenu() {
-  if (!menuToggle || !mainNav) return;
 
-  mainNav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.textContent = "☰";
-}
+  mainNav.classList.remove('open');
 
-if (menuToggle && mainNav) {
+  menuToggle.setAttribute('aria-expanded','false');
 
-  menuToggle.addEventListener("click", function() {
-    const isOpen = mainNav.classList.toggle("open");
-
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-  });
-
-  mainNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
-  });
-
-  window.addEventListener("resize", function() {
-    if (window.innerWidth > 760) {
-      closeMenu();
-    }
-  });
+  menuToggle.textContent = '☰';
 
 }
 
-// Update footer year independently
-const yearElement = document.getElementById("year");
+menuToggle.addEventListener('click',function() {
 
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
+  const isOpen = mainNav.classList.toggle('open');
+
+  menuToggle.setAttribute(
+    'aria-expanded',
+    String(isOpen)
+  );
+
+  menuToggle.textContent = isOpen ? '✕' : '☰';
+
+});
+
+mainNav.querySelectorAll('a').forEach(link => {
+
+  link.addEventListener('click',closeMenu);
+
+});
+
+document.addEventListener('keydown',function(event) {
+
+  if (event.key === 'Escape') {
+    closeMenu();
+  }
+
+});
+
+window.addEventListener('resize',function() {
+
+  if (window.innerWidth > 760) {
+    closeMenu();
+  }
+
+});
+
+
+// ========================================
+// FOOTER YEAR
+// ========================================
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
 
 </script>
+
 </body>
 </html>
