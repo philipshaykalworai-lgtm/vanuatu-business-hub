@@ -4,64 +4,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <meta name="description" content="Check your Vanuatu Business Hub business registration application status.">
+
 <title>Application Status | Vanuatu Business Hub</title>
+
 <link rel="icon" type="image/webp" href="assets/Logo.webp">
 
 <style>
-:root{
+:root {
   --navy:#12304A;
-  --teal:#16A6A1;
-  --gold:#F2B544;
-  --cloud:#F5F8FA;
+  --navy-dark:#0B2033;
+  --teal:#43D5C5;
+  --gold:#F5A623;
+  --cloud:#F4F7FA;
+  --white:#FFFFFF;
   --ink:#203040;
-  --muted:#687887;
-  --line:#dfe7ed;
+  --muted:#667085;
+  --line:#E3EAF0;
+  --success:#16845D;
+  --shadow:0 12px 35px rgba(18,48,74,.08);
 }
 
-*{box-sizing:border-box}
+* {
+  box-sizing:border-box;
+}
 
+html {
+  scroll-behavior:smooth;
+}
 
-body{
+body {
   margin:0;
-  background-color:var(--cloud);
-
-  background-image:
-    linear-gradient(
-       rgba(245,248,250,0.82),
-      rgba(245,248,250,0.88)
-    ),
-    url("assets/status_background.JPG");
-
-  background-position:center;
-  background-size:cover;
-  background-attachment:fixed;
-
-  font-family:Arial,Helvetica,sans-serif;
+  background:var(--cloud);
   color:var(--ink);
+  font-family:'Open Sans',Arial,sans-serif;
 }
 
-header{
-  background:var(--navy);
-  color:white;
+button,input {
+  font:inherit;
+}
+
+/* HEADER */
+
+header {
   position:sticky;
   top:0;
   z-index:1000;
+  background:var(--navy);
   border-bottom:4px solid var(--gold);
   padding:10px clamp(16px,4vw,56px);
-  width:100%;
 }
 
-.navbar{
+.navbar {
+  max-width:1400px;
+  margin:auto;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  width:100%;
-  gap:18px;
+  gap:20px;
   position:relative;
 }
 
-.logo{
+.logo {
   display:flex;
   align-items:center;
   gap:12px;
@@ -69,7 +74,7 @@ header{
   text-decoration:none;
 }
 
-.logo img{
+.logo img {
   width:58px;
   height:58px;
   object-fit:contain;
@@ -78,265 +83,684 @@ header{
   padding:2px;
 }
 
-.brand-text{
+.brand-text {
   display:flex;
   flex-direction:column;
   line-height:1.2;
 }
 
-.brand-name{
+.brand-name {
+  font-family:'Montserrat',sans-serif;
   font-size:21px;
   font-weight:800;
   white-space:nowrap;
 }
 
-.vanuatu{color:var(--gold)}
-.hub{color:#4fd0c6}
+.vanuatu {
+  color:var(--gold);
+}
 
-.tagline{
+.hub {
+  color:var(--teal);
+}
+
+.tagline {
+  margin-top:5px;
   color:var(--gold);
   font-size:10px;
   font-weight:700;
   letter-spacing:1.3px;
-  margin-top:5px;
 }
 
-nav{
+nav {
   display:flex;
   align-items:center;
-  gap:clamp(10px,2vw,22px);
-  flex-wrap:wrap;
+  gap:clamp(8px,1.3vw,18px);
 }
 
-nav a{
+nav a {
   color:white;
   text-decoration:none;
-  font-size:14px;
+  font-size:13px;
   font-weight:700;
-  padding:9px 0;
+  padding:10px 0;
+  white-space:nowrap;
 }
 
 nav a:hover,
-nav a:focus,
-nav a.active{
+nav a.active {
   color:var(--gold);
 }
 
-.menu-toggle{
+.menu-toggle {
   display:none;
   background:transparent;
-  border:1px solid white;
+  border:1px solid #ffffff70;
   color:white;
+  border-radius:7px;
   padding:7px 12px;
-  border-radius:5px;
-  font-size:20px;
+  font-size:21px;
   cursor:pointer;
 }
 
-main{
-  max-width:900px;
-  margin:40px auto;
-  padding:0 20px;
-}
+/* HERO */
 
-h1,h2{color:var(--navy)}
+.hero {
+  background:
+    linear-gradient(rgba(18,48,74,.65),rgba(18,48,74,.78)),
+    url("assets/status_background.JPG") center center / cover no-repeat;
 
-.intro{
-  color:var(--muted);
-  line-height:1.7;
-}
-
-.panel{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:25px;
-  box-shadow:0 5px 20px #12304a0a;
-  margin-top:24px;
-}
-
-label{
-  display:block;
-  font-weight:700;
-  font-size:14px;
-  margin:16px 0 7px;
-}
-
-input{
-  width:100%;
-  padding:14px;
-  border:1px solid #cbd7df;
-  border-radius:8px;
-  font:inherit;
-  font-size:16px;
-}
-
-button,.btn{
-  display:inline-block;
-  border:0;
-  border-radius:8px;
-  padding:13px 18px;
-  background:var(--teal);
   color:white;
-  text-decoration:none;
-  font-weight:700;
-  cursor:pointer;
+  padding:65px 20px 85px;
+  min-height:300px;
+  display:flex;
+  align-items:center;
+  text-align:center;
+}
+
+.hero-inner {
+  width:100%;
+  max-width:1050px;
+  margin:auto;
+}
+
+.hero-label {
+  display:inline-block;
+  background:rgba(245,166,35,.15);
+  color:var(--gold);
+  border:1px solid rgba(245,166,35,.5);
+  padding:8px 15px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  color:white;
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.2;
+  margin:20px 0 12px;
+}
+
+.hero h1 span {
+  color:var(--gold);
+}
+
+.hero p {
+  max-width:680px;
+  margin:0 auto;
+  color:#dce7ef;
+  line-height:1.8;
   font-size:15px;
 }
 
-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
+/* MAIN */
+
+main {
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 20px 65px;
 }
 
-.btn.secondary{
-  background:#eaf0f5;
+/* TRACKING PANEL */
+
+.tracking-panel {
+  max-width:820px;
+  margin:-35px auto 0;
+  position:relative;
+  z-index:2;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:32px;
+  box-shadow:var(--shadow);
+}
+
+.panel-heading {
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.panel-icon {
+  width:58px;
+  height:58px;
+  margin:0 auto 15px;
+  border-radius:15px;
+  background:#e9f9f6;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
+}
+
+.panel-heading h2 {
+  font-family:'Montserrat',sans-serif;
+  color:var(--navy);
+  font-size:23px;
+  margin:0 0 10px;
+}
+
+.panel-heading p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin:0;
+}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+
+.input-wrap {
+  position:relative;
+}
+
+input {
+  display:block;
+  width:100%;
+  min-height:52px;
+  border:1px solid #d4dfe7;
+  background:#fbfcfd;
+  color:var(--ink);
+  border-radius:8px;
+  padding:14px 15px;
+  font-size:14px;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus {
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(67,213,197,.15);
+  background:white;
+}
+
+input::placeholder {
+  color:#a0acb7;
+}
+
+.form-hint {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:8px;
+  line-height:1.6;
+}
+
+/* BUTTONS */
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.btn {
+  min-height:48px;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  border:0;
+  border-radius:8px;
+  padding:12px 22px;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.btn-primary {
+  background:var(--gold);
+  color:var(--navy);
+  flex:1;
+}
+
+.btn-primary:hover {
+  background:var(--teal);
+  transform:translateY(-1px);
+}
+
+.btn-secondary {
+  background:#edf2f6;
   color:var(--navy);
 }
 
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:18px;
+.btn-secondary:hover {
+  background:#dfe8ef;
 }
 
-.message{
-  margin-top:18px;
-  padding:14px;
-  border-radius:9px;
-  line-height:1.6;
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* MESSAGES */
+
+.message {
   display:none;
+  margin-top:20px;
+  padding:16px;
+  border-radius:9px;
+  line-height:1.7;
+  font-size:13px;
+  overflow-wrap:anywhere;
 }
 
-.message.error{
+.message.error {
   display:block;
   background:#fff0ef;
   border:1px solid #efc1bc;
+  border-left:5px solid #c43b32;
   color:#8b3028;
 }
 
-.result{
+/* RESULT */
+
+.result {
   display:none;
-  margin-top:22px;
-  padding:20px;
+  margin-top:25px;
+  padding:24px;
   border:1px solid var(--line);
   border-radius:12px;
   background:#f8fafc;
 }
 
-.result h2{
-  margin-top:0;
-  font-size:21px;
+.result-heading {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
 }
 
-.status{
+.result-icon {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  border-radius:11px;
+  background:#e9f9f6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+}
+
+.result h2 {
+  color:var(--navy);
+  font-family:'Montserrat',sans-serif;
+  font-size:18px;
+  margin:0;
+}
+
+.result-label {
+  color:var(--muted);
+  font-size:12px;
+  margin:0 0 7px;
+}
+
+.status {
   display:inline-block;
-  padding:7px 12px;
-  border-radius:20px;
+  padding:8px 15px;
+  border-radius:30px;
   font-size:13px;
   font-weight:800;
-  margin:8px 0;
+  margin:0 0 14px;
 }
 
-.status.pending{
+.status.pending {
   background:#fff1cf;
   color:#795600;
 }
 
-.status.approved{
+.status.approved {
   background:#e0f5e9;
   color:#17643e;
 }
 
-.status.rejected{
+.status.rejected {
   background:#fde7e7;
   color:#962f2f;
 }
 
-.status.unknown{
+.status.unknown {
   background:#eaf0f5;
   color:#405568;
 }
 
-.result p{
-  line-height:1.6;
-}
-
-.notice{
-  background:#fff8e8;
-  border-left:4px solid var(--gold);
-  padding:14px;
-  border-radius:8px;
-  color:#6d531c;
+.result-description {
+  color:#536273;
   font-size:13px;
-  line-height:1.6;
-  margin-top:20px;
+  line-height:1.8;
+  margin:0;
 }
 
-footer{
-  border-top:1px solid var(--line);
-  background:white;
+/* INFORMATION */
+
+.information {
+  margin-top:65px;
+}
+
+.section-heading {
   text-align:center;
+  margin-bottom:28px;
+}
+
+.section-heading h2 {
+  font-family:'Montserrat',sans-serif;
+  color:var(--navy);
+  font-size:25px;
+  margin:0 0 10px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin:0 auto;
+  max-width:650px;
+}
+
+.steps-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.step-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:23px;
+  box-shadow:var(--shadow);
+}
+
+.step-number {
+  width:39px;
+  height:39px;
+  border-radius:10px;
+  background:var(--navy);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:14px;
+  margin-bottom:16px;
+}
+
+.step-card h3 {
+  color:var(--navy);
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;
+  margin:0 0 9px;
+}
+
+.step-card p {
   color:var(--muted);
   font-size:12px;
-  padding:26px 16px;
-  line-height:1.7;
+  line-height:1.8;
+  margin:0;
 }
 
-@media(max-width:650px){
-  header{padding:10px 16px}
+/* STATUS GUIDE */
 
-  .navbar{flex-wrap:wrap}
+.status-guide {
+  margin-top:35px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:25px;
+  box-shadow:var(--shadow);
+}
 
-  .brand-name{font-size:18px}
+.status-guide h3 {
+  color:var(--navy);
+  font-family:'Montserrat',sans-serif;
+  font-size:17px;
+  margin:0 0 20px;
+}
 
-  .logo img{
-    width:50px;
-    height:50px;
+.guide-item {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  margin:17px 0;
+}
+
+.guide-item:last-child {
+  margin-bottom:0;
+}
+
+.guide-dot {
+  width:12px;
+  height:12px;
+  flex-shrink:0;
+  border-radius:50%;
+  margin-top:4px;
+}
+
+.guide-dot.pending {
+  background:#e8ad30;
+}
+
+.guide-dot.approved {
+  background:#16845D;
+}
+
+.guide-dot.rejected {
+  background:#c43b32;
+}
+
+.guide-item strong {
+  display:block;
+  color:var(--navy);
+  font-size:12px;
+  margin-bottom:4px;
+}
+
+.guide-item p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin:0;
+}
+
+/* NOTICE */
+
+.notice {
+  background:#fff8e8;
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  padding:16px;
+  color:#70551c;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:25px;
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--navy-dark);
+  color:#d5dee7;
+  border-top:4px solid var(--gold);
+  text-align:center;
+  padding:32px 20px;
+  font-size:12px;
+  line-height:1.9;
+}
+
+footer strong {
+  color:white;
+  font-family:'Montserrat',sans-serif;
+  font-size:16px;
+}
+
+.footer-tagline {
+  color:var(--gold);
+  font-weight:800;
+  letter-spacing:1.3px;
+}
+
+/* TABLET */
+
+@media(max-width:950px) {
+  nav {
+    gap:10px;
   }
 
-  .menu-toggle{
+  nav a {
+    font-size:12px;
+  }
+}
+
+/* MOBILE NAVIGATION */
+
+@media(min-width:761px) {
+  nav {
+    display:flex!important;
+  }
+}
+
+@media(max-width:760px) {
+  header {
+    padding:10px 16px;
+  }
+
+  .navbar {
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .logo img {
+    width:48px;
+    height:48px;
+  }
+
+  .brand-name {
+    font-size:18px;
+  }
+
+  .menu-toggle {
     display:block;
     margin-left:auto;
-    order:2;
   }
 
-  nav{
+  nav {
     display:none;
-    order:3;
-    width:100%;
+    position:absolute;
+    top:calc(100% + 12px);
+    right:0;
+    width:min(280px,90vw);
     flex-direction:column;
-    align-items:flex-start;
-    padding:10px 0;
+    align-items:stretch;
+    gap:0;
+    padding:12px;
+    background:var(--navy);
+    border:1px solid #ffffff25;
+    border-top:3px solid var(--gold);
+    border-radius:10px;
+    box-shadow:0 12px 25px #0003;
   }
 
-  nav.open{display:flex}
-
-  main{
-    margin:25px auto;
-    padding:0 14px;
+  nav.open {
+    display:flex!important;
   }
 
-  .panel{padding:18px}
+  nav a {
+    display:block;
+    padding:13px 12px;
+    border-bottom:1px solid #ffffff18;
+  }
 
-  .actions{
+  nav a:last-child {
+    border-bottom:0;
+  }
+
+  .hero {
+    padding:48px 18px 65px;
+    min-height:270px;
+  }
+
+  main {
+    padding:0 15px 45px;
+  }
+
+  .tracking-panel {
+    padding:23px;
+  }
+
+  .steps-grid {
+    grid-template-columns:1fr;
+  }
+
+  .information {
+    margin-top:48px;
+  }
+}
+
+/* SMALL PHONES */
+
+@media(max-width:520px) {
+  .brand-name {
+    font-size:16px;
+  }
+
+  .tagline {
+    font-size:9px;
+  }
+
+  .hero h1 {
+    font-size:30px;
+  }
+
+  .hero p {
+    font-size:13px;
+  }
+
+  .panel-heading h2 {
+    font-size:20px;
+  }
+
+  .tracking-panel {
+    padding:19px;
+  }
+
+  .actions {
     flex-direction:column;
   }
 
-  .actions button,
-  .actions a{
+  .actions .btn {
     width:100%;
-    text-align:center;
+  }
+
+  .section-heading h2 {
+    font-size:21px;
+  }
+
+  .status-guide {
+    padding:19px;
   }
 }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
   <div class="navbar">
@@ -374,16 +798,49 @@ footer{
   </div>
 </header>
 
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <span class="hero-label">Application Tracking</span>
+
+    <h1>
+      Track Your Application<br>
+      <span>Every Step Of The Way.</span>
+    </h1>
+
+    <p>
+      Check the progress of your Vanuatu Business Hub registration.
+      Enter your tracking code to see the latest status of your
+      business listing application.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- MAIN CONTENT -->
+
 <main>
 
-  <h1>Check Your Application Status</h1>
+  <!-- TRACKING PANEL -->
 
-  <p class="intro">
-    Enter the application tracking code you received when registering
-    your business to check the progress of your listing.
-  </p>
+  <section class="tracking-panel">
 
-  <section class="panel">
+    <div class="panel-heading">
+
+      <div class="panel-icon">🔎</div>
+
+      <h2>Check Your Application</h2>
+
+      <p>
+        Enter the tracking code you received after submitting
+        your business registration.
+      </p>
+
+    </div>
 
     <form id="statusForm">
 
@@ -391,23 +848,36 @@ footer{
         Application tracking code
       </label>
 
-      <input
-        id="trackingCode"
-        type="text"
-        placeholder="Paste your tracking code here"
-        required
-        maxlength="36"
-        autocomplete="off"
-        spellcheck="false">
+      <div class="input-wrap">
+
+        <input
+          id="trackingCode"
+          type="text"
+          placeholder="Paste your tracking code here"
+          required
+          maxlength="36"
+          autocomplete="off"
+          spellcheck="false">
+
+      </div>
+
+      <p class="form-hint">
+        Your tracking code is used to securely find your application.
+      </p>
 
       <div class="actions">
-        <button type="submit" id="checkButton">
+
+        <button type="submit"
+          class="btn btn-primary"
+          id="checkButton">
           Check application
         </button>
 
-        <a href="register.html" class="btn secondary">
+        <a href="register.html"
+          class="btn btn-secondary">
           Register a business
         </a>
+
       </div>
 
     </form>
@@ -415,38 +885,185 @@ footer{
     <div id="statusMessage"
       class="message"
       role="status"
-      aria-live="polite"></div>
+      aria-live="polite">
+    </div>
 
-    <div id="statusResult" class="result" aria-live="polite">
 
-      <h2 id="resultBusiness"></h2>
+    <!-- APPLICATION RESULT -->
 
-      <p>Your application status:</p>
+    <div id="statusResult"
+      class="result"
+      aria-live="polite">
+
+      <div class="result-heading">
+
+        <div class="result-icon">📋</div>
+
+        <h2 id="resultBusiness"></h2>
+
+      </div>
+
+      <p class="result-label">
+        Your application status:
+      </p>
 
       <span id="resultStatus" class="status"></span>
 
-      <p id="resultDescription"></p>
+      <p id="resultDescription"
+        class="result-description">
+      </p>
 
     </div>
 
+
     <div class="notice">
+      <strong>Important:</strong>
       Keep your tracking code private. If you lose your code,
-      please contact the Vanuatu Business Hub administrator for assistance.
+      please contact the Vanuatu Business Hub administrator
+      for assistance.
+    </div>
+
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+
+  <section class="information">
+
+    <div class="section-heading">
+
+      <h2>How Application Tracking Works</h2>
+
+      <p>
+        Follow these simple steps to check the progress
+        of your business registration.
+      </p>
+
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step-card">
+
+        <div class="step-number">01</div>
+
+        <h3>Find Your Tracking Code</h3>
+
+        <p>
+          Use the unique tracking code provided after
+          successfully submitting your business registration.
+        </p>
+
+      </div>
+
+      <div class="step-card">
+
+        <div class="step-number">02</div>
+
+        <h3>Enter Your Code</h3>
+
+        <p>
+          Paste your tracking code into the application
+          tracking field above and select Check Application.
+        </p>
+
+      </div>
+
+      <div class="step-card">
+
+        <div class="step-number">03</div>
+
+        <h3>View Your Status</h3>
+
+        <p>
+          Your current application status will appear
+          on the page once your application is found.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- STATUS GUIDE -->
+
+    <div class="status-guide">
+
+      <h3>Understanding Application Status</h3>
+
+      <div class="guide-item">
+
+        <span class="guide-dot pending"></span>
+
+        <div>
+          <strong>Pending</strong>
+          <p>
+            Your registration has been received and is waiting
+            for administrator review.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="guide-item">
+
+        <span class="guide-dot approved"></span>
+
+        <div>
+          <strong>Approved</strong>
+          <p>
+            Your business registration has been approved
+            and your listing should appear in the public directory.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="guide-item">
+
+        <span class="guide-dot rejected"></span>
+
+        <div>
+          <strong>Rejected</strong>
+          <p>
+            Your application was not approved. Contact the
+            Hub administrator for further information.
+          </p>
+        </div>
+
+      </div>
+
     </div>
 
   </section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
-  <strong>Vanuatu Business Hub</strong><br>
-  Connect · Trade · Grow<br>
-  Connecting businesses across all six provinces.<br>
+
+  <strong>Vanuatu Business Hub</strong>
+
+  <div class="footer-tagline">
+    CONNECT · TRADE · GROW
+  </div>
+
+  Connecting businesses across all six provinces.
+
+  <br>
+
   © <span id="year"></span> Vanuatu Business Hub.
   All rights reserved.
+
 </footer>
 
+
+<!-- ORIGINAL APPLICATION TRACKING FUNCTIONALITY -->
+
 <script>
+
 const statusForm = document.getElementById("statusForm");
 const trackingInput = document.getElementById("trackingCode");
 const statusMessage = document.getElementById("statusMessage");
@@ -559,7 +1176,8 @@ statusForm.addEventListener("submit", async function(event) {
 });
 
 
-// Mobile navigation
+// MOBILE NAVIGATION
+
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
@@ -572,11 +1190,14 @@ function closeMenu() {
 }
 
 if (menuToggle && mainNav) {
+
   menuToggle.addEventListener("click", function() {
+
     const isOpen = mainNav.classList.toggle("open");
 
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.textContent = isOpen ? "✕" : "☰";
+
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
@@ -590,16 +1211,19 @@ if (menuToggle && mainNav) {
   });
 
   window.addEventListener("resize", function() {
-    if (window.innerWidth > 650) {
+    if (window.innerWidth > 760) {
       closeMenu();
     }
   });
+
 }
 
 
-// Footer year
+// FOOTER YEAR
+
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
 </script>
 
 </body>
