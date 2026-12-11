@@ -145,25 +145,26 @@ nav a.active {
 
 /* HERO */
 
-.hero {
-  background-image:
-    linear-gradient(rgba(18,48,74,.55), rgba(18,48,74,.65)),
-    url("./assets/luganville_shops.jpg");
+/* HERO */
 
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+.hero {
+  position: relative;
+  background:
+    linear-gradient(rgba(18,48,74,.55), rgba(18,48,74,.65)),
+    url("assets/luganville_shops.jpg") center center / cover no-repeat;
 
   color: white;
   padding: 55px 20px 65px;
   min-height: 280px;
 }
-.hero-inner {
-  max-width:1250px;
-  margin:auto;
-  text-align:center;
-}
 
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1250px;
+  margin: auto;
+  text-align: center;
+}
 .hero-label {
   display:inline-block;
   background:rgba(245,166,35,.15);
