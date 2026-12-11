@@ -655,6 +655,8 @@ button:focus-visible {
 
 /* STANDARD WEBSITE FOOTER */
 
+/* FOOTER */
+
 footer {
   background: #0B2033;
   color: #D5DEE7;
@@ -668,21 +670,21 @@ footer p {
 }
 
 footer strong {
-  color: white;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
 }
 
 footer a {
-  color: var(--orange);
+  color: #F5A623;
   text-decoration: none;
+  font-weight: 600;
+  margin: 0 4px;
+  transition: color .2s ease;
 }
 
 footer a:hover {
   color: white;
-}
-
-.footer-tagline {
-  color: var(--orange);
-  font-weight: 700;
 }
 
 /* TABLET NAVIGATION */
@@ -1164,17 +1166,20 @@ footer a:hover {
 
 <!-- FOOTER -->
 
+<!-- FOOTER -->
 <footer>
   <div class="container">
+
+    <p><strong>Vanuatu Business Hub</strong></p>
+
+    <p>CONNECT · TRADE · GROW</p>
+
+    <p>Connecting businesses across Vanuatu.</p>
 
     <p>
       © <span id="year"></span> Vanuatu Business Hub.
       All Rights Reserved.
     </p>
-
-    <p>Connecting Vanuatu. Supporting Local Businesses.</p>
-
-    <p class="footer-tagline">CONNECT · TRADE · GROW</p>
 
     <p>
       <a href="index.html">Home</a> |
@@ -1185,7 +1190,6 @@ footer a:hover {
 
   </div>
 </footer>
-
 
 <script>
 (() => {
