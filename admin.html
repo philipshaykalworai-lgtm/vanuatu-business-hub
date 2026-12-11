@@ -747,6 +747,7 @@ footer a:hover {
   }
 
   .site-header nav.open {
+
     display: flex;
   }
 
@@ -802,6 +803,40 @@ footer a:hover {
 @media(max-width: 380px) {
   .brand-name {
     font-size: 15px;
+  }
+}
+  /* MOBILE HAMBURGER POSITION FIX */
+
+@media (max-width: 850px) {
+
+  .site-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    order: 1;
+    max-width: calc(100% - 65px);
+  }
+
+  .menu-toggle {
+    display: block;
+    order: 2;
+    margin-left: auto;
+  }
+
+  .site-header nav {
+    order: 3;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .site-header nav.open {
+    display: flex;
   }
 }
 </style>
