@@ -1419,7 +1419,8 @@ const allowedImageTypes = [
   'image/webp'
 ];
 
-const maxImageSize = 5 * 1024 * 1024;
+// Maximum image upload size: 15 MB per image
+const maxImageSize = 15 * 1024 * 1024;
 
 
 // ========================================
@@ -1452,7 +1453,7 @@ function previewImage(input, preview, box) {
       file.size > maxImageSize
     ) {
 
-      alert('Please choose a PNG, JPG or WebP image under 5 MB.');
+      alert('Please choose a PNG, JPG or WebP image under 15 MB.');
 
       input.value = '';
       box.style.display = 'none';
@@ -1526,7 +1527,7 @@ async function uploadBusinessImage(client, file, folder) {
   file.size > maxImageSize
 ) {
   throw new Error(
-    'Please use PNG, JPG or WebP images under 5 MB.'
+    'Please use PNG, JPG or WebP images under 15 MB.'
   );
 }
   const extension = {
@@ -1596,7 +1597,7 @@ form.addEventListener('submit', async function(e) {
       msg.className = 'error';
 
       msg.textContent =
-      'Please select PNG, JPG or WebP images under 5 MB each.';
+      'Please select PNG, JPG or WebP images under 15 MB each.';
 
       return;
 
