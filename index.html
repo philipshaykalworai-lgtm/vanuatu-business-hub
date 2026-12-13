@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -168,62 +167,35 @@ nav a.active {
   cursor: pointer;
 }
 
-/* HERO */
-
-.hero-content {
-  max-width: 1000px;
-  margin: 0 auto;
-}
+/* HOMEPAGE BANNER */
 
 .home-hero {
-  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  background:
-    linear-gradient(
-      rgba(18, 48, 74, 0.78),
-      rgba(18, 48, 74, 0.88)
-    ),
-    url("assets/port_vila_market.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: var(--white);
-  padding: 100px 20px;
-  text-align: center;
+  background: var(--navy);
 }
 
-.hero-label {
-  display: inline-block;
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+.hero-banner-link {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  text-decoration: none;
 }
 
-.home-hero h1 {
-  color: white;
-  font-size: clamp(32px, 5vw, 52px);
-  max-width: 900px;
-  margin: 0 auto 18px;
-  letter-spacing: -.7px;
+.hero-banner-link:focus-visible {
+  outline: 4px solid var(--orange);
+  outline-offset: -4px;
 }
 
-.home-hero p {
-  max-width: 720px;
-  margin: 0 auto 28px;
-  color: #e3edf3;
-  font-size: 17px;
-  line-height: 1.8;
-}
-
-.hero-buttons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+.hero-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  object-position: center;
 }
 
 /* BUTTONS */
@@ -558,29 +530,8 @@ footer a:hover {
   nav a:last-child {
     border-bottom: none;
   }
+  .home-hero { padding: 0; }
 
-  .home-hero {
-    padding: 55px 16px 45px;
-  }
-
-  .home-hero h1 {
-    font-size: 31px;
-    line-height: 1.3;
-  }
-
-  .home-hero p {
-    font-size: 15px;
-    line-height: 1.7;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-  }
-
-  .hero-buttons .btn {
-    width: 100%;
-    max-width: 360px;
-  }
 
   .intro-section {
     padding: 52px 0 25px;
@@ -691,33 +642,21 @@ footer a:hover {
   </div>
 </header>
 
-<!-- HERO SECTION -->
+<!-- HOMEPAGE BANNER -->
 
-<section class="home-hero">
-  <div class="hero-content">
-
-    <div class="hero-label">Vanuatu's Business Marketplace</div>
-
-    <h1>Discover Local Businesses Across Vanuatu</h1>
-
-    <p>
-      Find products, services and local businesses from Torba, Sanma,
-      Penama, Malampa, Shefa and Tafea. Connect with local businesses
-      and help communities grow.
-    </p>
-
-    <div class="hero-buttons">
-
-      <a class="btn primary-gold" href="directory.html">
-        Explore the Directory
-      </a>
-
-      <a class="btn secondary" href="register.html">
-        Register for Free
-      </a>
-
-    </div>
-  </div>
+<section class="home-hero" aria-label="Vanuatu Business Hub welcome banner">
+  <a
+    class="hero-banner-link"
+    href="directory.html"
+    aria-label="Explore the Vanuatu Business Directory"
+  >
+    <img
+      class="hero-banner"
+      src="assets/homepage-banner.webp"
+      alt="Connect, Trade, Grow — connecting businesses across all six provinces of Vanuatu. Explore the Business Directory."
+      fetchpriority="high"
+    >
+  </a>
 </section>
 
 <!-- MAIN INTRODUCTION -->
