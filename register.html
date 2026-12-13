@@ -1522,14 +1522,13 @@ async function uploadBusinessImage(client, file, folder) {
   if (!file) return null;
 
   if (
-    !allowedImageTypes.includes(file.type) ||
-    file.size > maxImageSize
-  ) {
-    throw new Error(
-      'Please use PNG, JPG or WebP images under 5 MB.'
-    );
-  }
-
+  !allowedImageTypes.includes(file.type) ||
+  file.size > maxImageSize
+) {
+  throw new Error(
+    'Please use PNG, JPG or WebP images under 5 MB.'
+  );
+}
   const extension = {
     'image/png':'png',
     'image/jpeg':'jpg',
