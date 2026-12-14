@@ -934,108 +934,6 @@ footer a:hover {
   }
 }
 
-/* COMPACT LISTING TYPE OPTIONS */
-
-.listing-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.listing-option {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 13px 14px;
-  border: 1px solid #dce3ea;
-  border-radius: 10px;
-  background: #fff;
-  cursor: pointer;
-  transition: .2s ease;
-  min-width: 0;
-}
-
-.listing-option:hover {
-  border-color: #F5A623;
-  background: #fffaf1;
-}
-
-.listing-option input[type="radio"] {
-  width: 16px;
-  height: 16px;
-  min-height: 16px;
-  padding: 0;
-  margin: 3px 0 0;
-  border: 0;
-  background: transparent;
-  accent-color: #F5A623;
-  flex-shrink: 0;
-}
-
-.listing-option input[type="radio"]:focus {
-  box-shadow: none;
-}
-
-.listing-option h4 {
-  margin: 0 0 5px;
-  color: #12304A;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.listing-option p {
-  margin: 4px 0;
-  color: #667085;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.listing-option p strong {
-  color: #12304A;
-}
-
-.featured-option {
-  border-color: #F5A623;
-  background: #fffdf8;
-}
-
-/* REDUCE LISTING SECTION SPACING */
-
-.form-section:has(.listing-options) {
-  padding-bottom: 15px;
-  margin-bottom: 15px;
-}
-
-.form-section:has(.listing-options) .form-section-heading {
-  margin-bottom: 10px;
-}
-
-.form-section:has(.listing-options) .step-number {
-  width: 30px;
-  height: 30px;
-  font-size: 12px;
-}
-
-@media(max-width:520px) {
-  .form-section:has(.listing-options) {
-    padding-bottom: 12px;
-    margin-bottom: 12px;
-  }
-}
-
-/* MOBILE LISTING OPTIONS */
-
-@media(max-width:520px) {
-  .listing-options {
-    grid-template-columns: 1fr;
-    gap: 9px;
-  }
-
-  .listing-option {
-    padding: 12px;
-  }
-}
 
 </style>
 
@@ -1374,70 +1272,6 @@ footer a:hover {
 
         </div>
 
-<!-- SECTION 5: LISTING TYPE -->
-
-<div class="form-section">
-
-  <div class="form-section-heading">
-    <span class="step-number">05</span>
-    <div>
-      <h3>Choose Your Business Listing</h3>
-      <p>Select how you would like your business displayed on VBH.</p>
-    </div>
-  </div>
-
-  <div class="listing-options">
-
-    <label class="listing-option">
-      <input
-        type="radio"
-        name="listingType"
-        value="basic"
-        checked
-        required>
-
-      <div>
-        <h4>Basic Business Listing – FREE</h4>
-        <p>
-          Register your business for free and appear
-          in the Directory after administrator approval.
-        </p>
-      </div>
-    </label>
-
-    <label class="listing-option featured-option">
-      <input
-        type="radio"
-        name="listingType"
-        value="featured">
-
-      <div>
-        <h4>Featured Business Listing – VT 1,000</h4>
-        <p>
-          Get priority placement and a Featured badge
-          in the Directory for 30 days.
-        </p>
-       <p>
-  <strong>Payment method: Cash only.</strong>
-  Payment must be verified before activation.
-</p>
-
-<p>
-  For more information or to arrange payment,
-  please contact Vanuatu Business Hub.
-</p>
-
-<p>
-  <strong>Phone:</strong><br>
-  <a href="tel:+6785928152">+678 5928152</a><br>
-  <a href="tel:+6787770272">+678 7770272</a>
-</p>
-      </div>
-    </label>
-
-  </div>
-
-</div>
 
         <!-- CONSENT -->
 
@@ -1791,10 +1625,6 @@ form.addEventListener('submit', async function(e) {
   }
 
 const button = form.querySelector('button[type="submit"]');
-
-const listingType =
-  form.querySelector('input[name="listingType"]:checked')?.value || 'basic';
-
 button.disabled = true;
 
 button.textContent = 'Uploading and submitting...';
@@ -1844,17 +1674,16 @@ button.textContent = 'Uploading and submitting...';
 
 
     // Registration record
-    const record = {
-listing_type: listingType,
-payment_status: listingType === 'featured' ? 'pending' : 'not_required',
-payment_method: listingType === 'featured' ? 'cash' : null,
-payment_reference: null,
-receipt_number: null,
-featured_started_at: null,
-featured_expires_at: null,
-      
-      business_name:get('businessName'),
+const record = {
+  listing_type: 'basic',
+  payment_status: 'not_required',
+  payment_method: null,
+  payment_reference: null,
+  receipt_number: null,
+  featured_started_at: null,
+  featured_expires_at: null,
 
+  business_name:get('businessName'),
       category:get('category'),
 
       province:get('province'),
@@ -1913,13 +1742,6 @@ featured_expires_at: null,
 
   '<p>Your application is now waiting for administrator approval.</p>' +
 
-  (listingType === 'featured' ?
-    '<p><strong>Featured Listing Payment:</strong></p>' +
-    '<p>Your Featured Listing costs VT1,000 for 30 days. ' +
-    'Please arrange cash payment with an authorised Vanuatu Business Hub representative. ' +
-    'You will receive an official receipt. Your Featured Listing will only be activated after payment has been manually verified.</p>'
-    : '') +
-
   '<p><strong>Your application tracking code:</strong></p>' +
 
   '<span class="tracking-code">' +
@@ -1956,16 +1778,13 @@ featured_expires_at: null,
 
   }
 
-  finally {
+finally {
 
-    button.disabled = false;
+  button.disabled = false;
 
-  button.textContent =
-  listingType === 'featured'
-    ? 'Submit Featured Listing →'
-    : 'Submit Free Listing →';
+  button.textContent = 'Submit Free Listing →';
 
-  }
+}
 
 });
 
