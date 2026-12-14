@@ -933,6 +933,53 @@ footer a:hover {
     grid-column:auto;
   }
 }
+  /* LISTING TYPE OPTIONS */
+
+.listing-options {
+  display: grid;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.listing-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #dce3ea;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.listing-option:hover {
+  border-color: #F5A623;
+  background: #fffaf1;
+}
+
+.listing-option input {
+  margin-top: 5px;
+  accent-color: #F5A623;
+  flex-shrink: 0;
+}
+
+.listing-option h4 {
+  margin: 0 0 8px;
+  color: #12304A;
+  font-size: 16px;
+}
+
+.listing-option p {
+  margin: 5px 0;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.featured-option {
+  border-color: #F5A623;
+}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1269,6 +1316,60 @@ footer a:hover {
           </div>
 
         </div>
+
+<!-- SECTION 5: LISTING TYPE -->
+
+<div class="form-section">
+
+  <div class="form-section-heading">
+    <span class="step-number">05</span>
+    <div>
+      <h3>Choose Your Business Listing</h3>
+      <p>Select how you would like your business displayed on VBH.</p>
+    </div>
+  </div>
+
+  <div class="listing-options">
+
+    <label class="listing-option">
+      <input
+        type="radio"
+        name="listingType"
+        value="basic"
+        checked
+        required>
+
+      <div>
+        <h4>Basic Business Listing – FREE</h4>
+        <p>
+          Register your business for free and appear
+          in the Directory after administrator approval.
+        </p>
+      </div>
+    </label>
+
+    <label class="listing-option featured-option">
+      <input
+        type="radio"
+        name="listingType"
+        value="featured">
+
+      <div>
+        <h4>Featured Business Listing – VT 1,000</h4>
+        <p>
+          Get priority placement and a Featured badge
+          in the Directory for 30 days.
+        </p>
+        <p>
+          <strong>Payment method: Cash only.</strong>
+          Payment must be verified before activation.
+        </p>
+      </div>
+    </label>
+
+  </div>
+
+</div>
 
         <!-- CONSENT -->
 
@@ -1672,9 +1773,17 @@ form.addEventListener('submit', async function(e) {
 
 
     // Registration record
-
+const listingType =
+  form.querySelector('input[name="listingType"]:checked')?.value || 'basic';
     const record = {
-
+listing_type: listingType,
+payment_status: listingType === 'featured' ? 'pending' : 'not_required',
+payment_method: listingType === 'featured' ? 'cash' : null,
+payment_reference: null,
+receipt_number: null,
+featured_started_at: null,
+featured_expires_at: null,
+      
       business_name:get('businessName'),
 
       category:get('category'),
