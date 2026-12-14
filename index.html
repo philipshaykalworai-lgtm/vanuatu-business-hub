@@ -167,35 +167,66 @@ nav a.active {
   cursor: pointer;
 }
 
-/* HOMEPAGE BANNER */
+/* HOMEPAGE HERO — shared brand colours, real text and clickable CTA */
 
 .home-hero {
-  width: 100%;
-  margin: 0;
-  padding: 0;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: clamp(350px, 39vw, 560px);
   overflow: hidden;
-  background: var(--navy);
+  padding: 46px 20px 34px;
+  text-align: center;
+  color: var(--white);
+  background: var(--navy) url("assets/homepage-banner.webp") center 38% / cover no-repeat;
 }
 
-.hero-banner-link {
-  display: block;
-  width: 100%;
-  line-height: 0;
-  text-decoration: none;
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7,28,45,.02) 25%, rgba(7,28,45,.28) 52%, rgba(7,28,45,.96) 100%);
 }
 
-.hero-banner-link:focus-visible {
-  outline: 4px solid var(--orange);
-  outline-offset: -4px;
+.hero-content {
+  width: min(100%, 1000px);
+  margin: 0 auto;
 }
 
-.hero-banner {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 520px;
-  object-fit: contain;
-  object-position: center;
+.home-hero h1 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(34px, 5.2vw, 66px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: .01em;
+  text-shadow: 0 3px 12px rgba(0,0,0,.35);
+}
+
+.home-hero h1 span { color: var(--orange); }
+
+.home-hero p {
+  margin: 0 auto 22px;
+  color: #fff;
+  font-size: clamp(15px, 1.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.45;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-buttons .btn {
+  min-width: 245px;
 }
 
 /* BUTTONS */
@@ -530,7 +561,16 @@ footer a:hover {
   nav a:last-child {
     border-bottom: none;
   }
-  .home-hero { padding: 0; }
+  .home-hero {
+    min-height: 390px;
+    padding: 36px 16px 28px;
+    background-position: center 35%;
+  }
+
+  .home-hero h1 { font-size: clamp(30px, 8vw, 42px); }
+  .home-hero p { font-size: 15px; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .hero-buttons .btn { width: 100%; max-width: 340px; }
 
 
   .intro-section {
@@ -642,21 +682,17 @@ footer a:hover {
   </div>
 </header>
 
-<!-- HOMEPAGE BANNER -->
+<!-- HOMEPAGE HERO -->
 
-<section class="home-hero" aria-label="Vanuatu Business Hub welcome banner">
-  <a
-    class="hero-banner-link"
-    href="directory.html"
-    aria-label="Explore the Vanuatu Business Directory"
-  >
-    <img
-      class="hero-banner"
-      src="assets/homepage-banner.webp"
-      alt="Connect, Trade, Grow — connecting businesses across all six provinces of Vanuatu. Explore the Business Directory."
-      fetchpriority="high"
-    >
-  </a>
+<section class="home-hero" aria-labelledby="homeHeroTitle">
+  <div class="hero-content">
+    <h1 id="homeHeroTitle">CONNECT · <span>TRADE</span> · GROW</h1>
+    <p>Connecting businesses across all six provinces of Vanuatu.</p>
+    <div class="hero-buttons">
+      <a class="btn primary-gold" href="directory.html">Explore Business Directory →</a>
+      <a class="btn secondary" href="register.html">Register Your Business</a>
+    </div>
+  </div>
 </section>
 
 <!-- MAIN INTRODUCTION -->
