@@ -1722,11 +1722,11 @@ form.addEventListener('submit', async function(e) {
 
   }
 
-  const button = form.querySelector('button[type="submit"]');
+ const button = form.querySelector('button[type="submit"]');
 
-  button.disabled = true;
+button.disabled = true;
 
-  button.textContent = 'Uploading and submitting...';
+button.textContent = 'Uploading and submitting...';
 
   msg.className = '';
 
@@ -1837,16 +1837,29 @@ featured_expires_at: null,
 
     msg.className = 'success';
 
-    msg.innerHTML =
-      '<strong>Thank you for registering your business!</strong>' +
-      '<p>Your business application has been successfully submitted.</p>' +
-      '<p>Your application is now waiting for administrator approval.</p>' +
-      '<p><strong>Your application tracking code:</strong></p>' +
-      '<span class="tracking-code">' +
-      trackingCode +
-      '</span>' +
-      '<p>Please save this code. You will need it to check your application status.</p>' +
-      '<a class="success-link" href="status.html">Check Application Status →</a>';
+   msg.innerHTML =
+  '<strong>Thank you for registering your business!</strong>' +
+
+  '<p>Your business application has been successfully submitted.</p>' +
+
+  '<p>Your application is now waiting for administrator approval.</p>' +
+
+  (listingType === 'featured' ?
+    '<p><strong>Featured Listing Payment:</strong></p>' +
+    '<p>Your Featured Listing costs VT1,000 for 30 days. ' +
+    'Please arrange cash payment with an authorised Vanuatu Business Hub representative. ' +
+    'You will receive an official receipt. Your Featured Listing will only be activated after payment has been manually verified.</p>'
+    : '') +
+
+  '<p><strong>Your application tracking code:</strong></p>' +
+
+  '<span class="tracking-code">' +
+  trackingCode +
+  '</span>' +
+
+  '<p>Please save this code. You will need it to check your application status.</p>' +
+
+  '<a class="success-link" href="status.html">Check Application Status →</a>';
 
 
     // Reset form
@@ -1878,7 +1891,10 @@ featured_expires_at: null,
 
     button.disabled = false;
 
-    button.textContent = 'Submit Free Listing →';
+  button.textContent =
+  listingType === 'featured'
+    ? 'Submit Featured Listing →'
+    : 'Submit Free Listing →';
 
   }
 
