@@ -933,24 +933,27 @@ footer a:hover {
     grid-column:auto;
   }
 }
-  /* LISTING TYPE OPTIONS */
+
+/* COMPACT LISTING TYPE OPTIONS */
 
 .listing-options {
   display: grid;
-  gap: 15px;
-  margin-top: 18px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .listing-option {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 20px;
+  gap: 9px;
+  padding: 13px 14px;
   border: 1px solid #dce3ea;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #fff;
   cursor: pointer;
   transition: .2s ease;
+  min-width: 0;
 }
 
 .listing-option:hover {
@@ -959,27 +962,47 @@ footer a:hover {
 }
 
 .listing-option input {
-  margin-top: 5px;
+  margin: 3px 0 0;
   accent-color: #F5A623;
   flex-shrink: 0;
 }
 
 .listing-option h4 {
-  margin: 0 0 8px;
+  margin: 0 0 5px;
   color: #12304A;
-  font-size: 16px;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .listing-option p {
-  margin: 5px 0;
+  margin: 4px 0;
   color: #667085;
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.listing-option p strong {
+  color: #12304A;
 }
 
 .featured-option {
   border-color: #F5A623;
+  background: #fffdf8;
 }
+
+/* MOBILE LISTING OPTIONS */
+
+@media(max-width:520px) {
+  .listing-options {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .listing-option {
+    padding: 12px;
+  }
+}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
