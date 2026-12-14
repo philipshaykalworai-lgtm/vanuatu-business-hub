@@ -171,51 +171,69 @@ nav a.active {
 
 .hero-content {
   max-width: 1000px;
+  width: 100%;
   margin: 0 auto;
 }
-
 
 .home-hero {
   position: relative;
   overflow: hidden;
+
   background:
     linear-gradient(
       rgba(18, 48, 74, 0.25),
       rgba(18, 48, 74, 0.40)
     ),
     url("assets/port_vila_market.jpg");
+
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
   color: var(--white);
-  padding: 100px 20px;
+  padding: 85px 20px;
+  min-height: 380px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
 .hero-label {
   display: inline-block;
-  color: var(--gold);
+  color: #F5A623;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 14px;
+  text-shadow: 0 2px 5px rgba(0,0,0,.8);
 }
 
 .home-hero h1 {
-  color: white;
+  color: #F5A623;
   font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.2;
   max-width: 900px;
   margin: 0 auto 18px;
   letter-spacing: -.7px;
+  text-shadow: 0 3px 8px rgba(0,0,0,.8);
+}
+
+.home-hero h1 span {
+  color: #FFFFFF;
 }
 
 .home-hero p {
   max-width: 720px;
   margin: 0 auto 28px;
-  color: #e3edf3;
+  color: #FFFFFF;
   font-size: 17px;
+  font-weight: 700;
   line-height: 1.8;
+  text-shadow: 0 2px 6px rgba(0,0,0,.85);
 }
 
 .hero-buttons {
@@ -226,6 +244,12 @@ nav a.active {
   gap: 12px;
 }
 
+@media(max-width:620px) {
+  .home-hero {
+    padding: 60px 18px;
+    min-height: 320px;
+  }
+}
 /* BUTTONS */
 
 .btn {
