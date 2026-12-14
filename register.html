@@ -1779,7 +1779,10 @@ form.addEventListener('submit', async function(e) {
 
   }
 
- const button = form.querySelector('button[type="submit"]');
+const button = form.querySelector('button[type="submit"]');
+
+const listingType =
+  form.querySelector('input[name="listingType"]:checked')?.value || 'basic';
 
 button.disabled = true;
 
