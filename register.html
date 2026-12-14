@@ -1833,8 +1833,6 @@ button.textContent = 'Uploading and submitting...';
 
 
     // Registration record
-const listingType =
-  form.querySelector('input[name="listingType"]:checked')?.value || 'basic';
     const record = {
 listing_type: listingType,
 payment_status: listingType === 'featured' ? 'pending' : 'not_required',
