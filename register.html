@@ -961,10 +961,20 @@ footer a:hover {
   background: #fffaf1;
 }
 
-.listing-option input {
+.listing-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  padding: 0;
   margin: 3px 0 0;
+  border: 0;
+  background: transparent;
   accent-color: #F5A623;
   flex-shrink: 0;
+}
+
+.listing-option input[type="radio"]:focus {
+  box-shadow: none;
 }
 
 .listing-option h4 {
