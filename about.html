@@ -162,13 +162,12 @@ nav a.active {
 
 /* HERO WITH BACKGROUND IMAGE */
 
-
 .hero {
   background-image:
     linear-gradient(
       120deg,
-      rgba(18,48,74,.25),
-      rgba(18,48,74,.40)
+      rgba(18,48,74,.35),
+      rgba(18,48,74,.50)
     ),
     url("assets/about_panner3.JPG");
 
@@ -177,30 +176,50 @@ nav a.active {
   background-repeat: no-repeat;
 
   color: white;
-  padding: 110px 20px;
+  padding: 65px 20px 85px;
+  min-height: 300px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
   text-align: center;
   position: relative;
 }
 
-
 .hero h1 {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(32px, 5vw, 48px);
-  margin-bottom: 15px;
-  color: white;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 15px;
+  color: #F5A623;
+  text-shadow: 0 3px 8px rgba(0,0,0,.75);
+  text-align: center;
 }
 
 .hero h1 span {
-  color: var(--orange);
+  color: #FFFFFF;
 }
 
 .hero p {
   max-width: 750px;
-  margin: auto;
-  color: #E5EAF0;
+  margin: 12px auto;
+  color: #FFFFFF;
   font-size: 17px;
+  font-weight: 700;
+  line-height: 1.8;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0,0,0,.85);
 }
 
+@media(max-width:620px) {
+  .hero {
+    padding: 48px 18px 60px;
+    min-height: 270px;
+  }
+}
 /* GENERAL SECTIONS */
 
 .section {
@@ -768,10 +787,10 @@ footer a:hover {
 <section class="hero">
   <div class="container">
 
-    <h1>Connecting Businesses.
+   <h1>
+  Connecting Businesses.
   <span>Growing Vanuatu.</span>
 </h1>
-
     <p>
   Discover the story, mission and vision behind Vanuatu Business Hub.
   We are building connections and opportunities for businesses
