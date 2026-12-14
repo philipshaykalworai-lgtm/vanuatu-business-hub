@@ -144,58 +144,73 @@ nav a.active {
 }
 
 
+/* HERO */
 
 .hero {
   background:
-    linear-gradient(rgba(18,48,74,.55), rgba(18,48,74,.65)),
+    linear-gradient(
+      rgba(18,48,74,.35),
+      rgba(18,48,74,.50)
+    ),
     url("./assets/Luganville_shops.jpg") center center / cover no-repeat;
 
   color: white;
-  padding: 55px 20px 65px;
-  min-height: 280px;
+  padding: 65px 20px 85px;
+  min-height: 300px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
-  
 
 .hero-inner {
   position: relative;
   z-index: 1;
-  max-width: 1250px;
-  margin: auto;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
   text-align: center;
 }
+
 .hero-label {
-  display:inline-block;
-  background:rgba(245,166,35,.15);
-  color:var(--gold);
-  border:1px solid rgba(245,166,35,.5);
-  padding:8px 15px;
-  border-radius:30px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+  display: inline-block;
+  background: rgba(245,166,35,.15);
+  color: var(--gold);
+  border: 1px solid rgba(245,166,35,.5);
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .hero h1 {
-  color:white;
-  font-family:'Montserrat',sans-serif;
-  font-size:clamp(30px,5vw,46px);
-  line-height:1.2;
-  margin:20px 0 12px;
+  color: #F5A623;
+  font-family: 'Montserrat',sans-serif;
+  font-size: clamp(32px,4vw,46px);
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 20px 0 15px;
+  text-align: center;
+  text-shadow: 0 3px 8px rgba(0,0,0,.75);
 }
 
 .hero h1 span {
-  color:var(--gold);
+  color: #FFFFFF;
 }
 
 .hero p {
-  max-width:680px;
-  margin:0 auto;
-  color:#dce7ef;
-  line-height:1.8;
-  font-size:15px;
+  max-width: 750px;
+  margin: 12px auto;
+  color: #FFFFFF;
+  line-height: 1.8;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0,0,0,.85);
 }
-
 /* BENEFITS */
 
 .benefits {
