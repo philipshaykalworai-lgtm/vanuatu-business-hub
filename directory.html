@@ -33,40 +33,57 @@ label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
 
   background-image:
     linear-gradient(
-      90deg,
-      rgba(8,35,62,.25),
-      rgba(8,35,62,.40)
+      rgba(18,48,74,.35),
+      rgba(18,48,74,.50)
     ),
     url('assets/VANUATU-blogs-vanuatu-festivals-and-cultural-events-banner-MY-VANUATU-768x480-1.jpg');
 
   background-size: cover;
   background-position: center 48%;
+  background-repeat: no-repeat;
+
   color: #fff;
-  padding: 76px 20px;
-  text-align: center;
+  padding: 65px 20px 85px;
   min-height: 300px;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 .directory-hero h1 {
-  color: #fff;
-  margin: 0 0 12px;
-  text-shadow: 0 2px 12px #071d2b66;
+  color: #F5A623;
+  margin: 0 0 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: 0 3px 8px rgba(0,0,0,.75);
+  text-align: center;
+}
+
+.directory-hero h1 span {
+  color: #FFFFFF;
 }
 
 .directory-hero p {
-  max-width: 680px;
-  margin: 0 auto;
-  color: #fff;
-  line-height: 1.7;
-  font-size: 16px;
-  text-shadow: 0 1px 8px #071d2b66;
+  max-width: 750px;
+  margin: 12px auto;
+  color: #FFFFFF;
+  line-height: 1.8;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0,0,0,.85);
 }
 
-@media(max-width:620px){.directory-hero{padding:58px 18px;min-height:260px;background-position:35% center}}
+@media(max-width:620px) {
+  .directory-hero {
+    padding: 48px 18px 60px;
+    min-height: 270px;
+    background-position: 35% center;
+  }
+}
 
 /* Vanuatu Business Hub Directory Upgrade */
 .filter-panel {
