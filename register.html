@@ -990,6 +990,30 @@ footer a:hover {
   background: #fffdf8;
 }
 
+/* REDUCE LISTING SECTION SPACING */
+
+.form-section:has(.listing-options) {
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.form-section:has(.listing-options) .form-section-heading {
+  margin-bottom: 10px;
+}
+
+.form-section:has(.listing-options) .step-number {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+}
+
+@media(max-width:520px) {
+  .form-section:has(.listing-options) {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+}
+
 /* MOBILE LISTING OPTIONS */
 
 @media(max-width:520px) {
