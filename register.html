@@ -1673,50 +1673,41 @@ button.textContent = 'Uploading and submitting...';
 
     const trackingCode = crypto.randomUUID();
 
-
-    // Registration record
+// Registration record
 const record = {
-  listing_type: 'basic',
-  payment_status: 'not_required',
-  payment_method: null,
-  payment_reference: null,
-  receipt_number: null,
-  featured_started_at: null,
-  featured_expires_at: null,
 
-  business_name:get('businessName'),
-      category:get('category'),
+  business_name: get('businessName'),
 
-      province:get('province'),
+  category: get('category'),
 
-      location:get('location'),
+  province: get('province'),
 
-      contact_name:get('contactName'),
+  location: get('location'),
 
-      phone:get('phone'),
+  contact_name: get('contactName'),
 
-      email:get('email') || null,
+  phone: get('phone'),
 
-      website:get('website') || null,
+  email: get('email') || null,
 
-      // Company logo
+  website: get('website') || null,
 
-      image_url:logoUrl,
+  // Company logo
+  image_url: logoUrl,
+  business_logo_url: logoUrl,
 
-      business_logo_url:logoUrl,
+  // Business cover image
+  cover_image_url: coverUrl,
 
-      // Business cover image
+  description: get('description'),
 
-      cover_image_url:coverUrl,
+  // All new applications start as Pending
+  status: 'Pending',
 
-      description:get('description'),
+  // Application tracking code
+  tracking_code: trackingCode
 
-      status:'Pending',
-
-      tracking_code:trackingCode
-
-    };
-
+};
 
     // Save to Supabase
 
