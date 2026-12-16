@@ -936,6 +936,329 @@ footer a:hover {
 }
 
 
+/* ========================================
+   VBH PROFESSIONAL REGISTRATION ENHANCEMENT
+======================================== */
+
+/* Smooth page presentation */
+body {
+  line-height: 1.6;
+}
+
+/* Improved hero */
+.hero {
+  min-height: 350px;
+  padding: 75px 20px 90px;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(11,32,51,.82),
+      rgba(18,48,74,.48)
+    ),
+    url("./assets/Luganville_shops.jpg") center / cover no-repeat;
+}
+
+.hero-label {
+  background: rgba(245,166,35,.18);
+  border-color: var(--gold);
+  padding: 9px 18px;
+  letter-spacing: 1.7px;
+}
+
+.hero h1 {
+  font-size: clamp(34px,5vw,52px);
+  line-height: 1.2;
+  margin: 22px 0 16px;
+}
+
+.hero p {
+  max-width: 720px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Benefits cards */
+.benefits {
+  margin-top: -35px;
+}
+
+.benefit {
+  min-height: 85px;
+  border-radius: 14px;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.benefit:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(18,48,74,.13);
+}
+
+.benefit-icon {
+  background: #e5f8f5;
+  color: var(--navy);
+}
+
+/* Main content */
+main {
+  max-width: 1320px;
+  margin: 65px auto;
+}
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: clamp(23px,3vw,29px);
+  letter-spacing: -.5px;
+}
+
+.section-heading p {
+  max-width: 720px;
+}
+
+/* Registration form */
+.form-panel {
+  border-radius: 18px;
+  padding: clamp(20px,3vw,36px);
+  box-shadow: 0 14px 40px rgba(18,48,74,.07);
+}
+
+.form-section {
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+}
+
+.form-section-heading {
+  margin-bottom: 24px;
+}
+
+.step-number {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--navy);
+  box-shadow: 0 5px 12px rgba(18,48,74,.16);
+}
+
+.form-section-heading h3 {
+  font-size: 17px;
+}
+
+.form-section-heading p {
+  font-size: 12px;
+}
+
+/* Input fields */
+input:not([type="checkbox"]):not([type="file"]),
+select,
+textarea {
+  border-radius: 10px;
+  min-height: 49px;
+  background: #fbfcfe;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(67,213,197,.13);
+}
+
+textarea {
+  min-height: 135px;
+}
+
+/* Image upload cards */
+.upload-box {
+  border: 1.5px dashed #b9cbd6;
+  border-radius: 14px;
+  padding: 21px;
+  transition: border-color .2s, background .2s;
+}
+
+.upload-box:hover {
+  border-color: var(--teal);
+  background: #f3fbfa;
+}
+
+.upload-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e5f8f5;
+}
+
+.upload-box h4 {
+  font-size: 14px;
+}
+
+.preview-box {
+  border-radius: 11px;
+}
+
+/* Consent */
+.consent-box {
+  border: 1px solid #e6edf2;
+  border-radius: 11px;
+  padding: 17px;
+}
+
+/* Buttons */
+.btn {
+  min-height: 51px;
+  border-radius: 10px;
+  font-size: 13px;
+  transition: .2s ease;
+}
+
+.btn-primary {
+  background: var(--gold);
+  box-shadow: 0 5px 13px rgba(245,166,35,.18);
+}
+
+.btn-primary:hover {
+  background: #e99a12;
+  color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border: 1px solid #dce5eb;
+}
+
+/* Sidebar cards */
+.visual-card {
+  min-height: 390px;
+  border-radius: 17px;
+}
+
+.visual-content h3 {
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.info-card {
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.info-card h3 {
+  font-size: 16px;
+}
+
+.info-item {
+  gap: 13px;
+  margin: 19px 0;
+}
+
+.info-check {
+  width: 27px;
+  height: 27px;
+}
+
+.notice {
+  border-radius: 11px;
+  padding: 18px;
+  font-size: 12px;
+}
+
+/* Submission messages */
+#formMessage {
+  border-radius: 12px;
+  padding: 20px;
+  scroll-margin-top: 110px;
+}
+
+.tracking-code {
+  font-family: monospace;
+  letter-spacing: .4px;
+}
+
+/* Footer */
+footer {
+  border-top: 4px solid var(--gold);
+  padding: 38px 18px;
+  line-height: 1.8;
+}
+
+footer strong {
+  font-size: 18px;
+}
+
+/* Tablet */
+@media(max-width:950px) {
+  main {
+    margin: 48px auto;
+  }
+
+  .registration-layout {
+    gap: 22px;
+  }
+}
+
+/* Mobile */
+@media(max-width:760px) {
+  .hero {
+    min-height: 290px;
+    padding: 55px 18px 75px;
+  }
+
+  .benefits {
+    margin-top: -25px;
+  }
+
+  main {
+    margin: 42px auto;
+  }
+
+  .form-panel {
+    border-radius: 15px;
+  }
+
+  .sidebar {
+    gap: 14px;
+  }
+}
+
+/* Small phones */
+@media(max-width:520px) {
+  .hero {
+    min-height: 260px;
+    padding: 45px 16px 60px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .benefit {
+    min-height: 75px;
+  }
+
+  .form-panel {
+    padding: 17px;
+  }
+
+  .form-section {
+    padding-bottom: 23px;
+    margin-bottom: 23px;
+  }
+
+  .upload-box {
+    padding: 17px;
+  }
+
+  .visual-card {
+    min-height: 310px;
+  }
+}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
