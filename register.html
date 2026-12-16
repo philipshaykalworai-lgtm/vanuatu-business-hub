@@ -1259,6 +1259,362 @@ footer strong {
   }
 }
 
+/* =========================================
+   VBH REGISTRATION PAGE – FINAL POLISH
+   Visual enhancements only
+========================================= */
+
+/* HEADER */
+header {
+  box-shadow: 0 4px 18px rgba(0,0,0,.12);
+}
+
+.logo img {
+  box-shadow: 0 3px 12px rgba(0,0,0,.18);
+  transition: transform .25s ease;
+}
+
+.logo:hover img {
+  transform: scale(1.05);
+}
+
+nav a {
+  position: relative;
+  transition: color .25s ease;
+}
+
+nav a.active {
+  color: var(--gold);
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width .25s ease;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  background:
+    linear-gradient(
+      110deg,
+      rgba(11,32,51,.78),
+      rgba(18,48,74,.48)
+    ),
+    url("./assets/Luganville_shops.jpg") center / cover no-repeat;
+}
+
+.hero-inner {
+  max-width: 850px;
+}
+
+.hero-label {
+  box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+
+.hero h1 {
+  letter-spacing: -.7px;
+  text-shadow: 0 4px 15px rgba(0,0,0,.45);
+}
+
+.hero p {
+  text-shadow: 0 3px 10px rgba(0,0,0,.5);
+}
+
+/* BENEFITS */
+.benefits {
+  position: relative;
+  z-index: 3;
+}
+
+.benefit {
+  border: 1px solid #E5EAF0;
+  box-shadow: 0 8px 24px rgba(18,48,74,.07);
+}
+
+.benefit:hover {
+  border-color: var(--gold);
+}
+
+.benefit-icon {
+  transition: transform .25s ease;
+}
+
+.benefit:hover .benefit-icon {
+  transform: translateY(-3px);
+}
+
+/* MAIN HEADING */
+.section-heading {
+  position: relative;
+}
+
+.section-heading h2 {
+  letter-spacing: -.6px;
+}
+
+.section-heading h2::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 4px;
+  margin-top: 13px;
+  background: var(--gold);
+  border-radius: 5px;
+}
+
+/* REGISTRATION FORM */
+.form-panel {
+  border: 1px solid #E3EAF0;
+  box-shadow: 0 12px 35px rgba(18,48,74,.075);
+}
+
+.form-section-heading {
+  align-items: flex-start;
+}
+
+.step-number {
+  background: linear-gradient(135deg, #12304A, #1D4969);
+  color: var(--gold);
+}
+
+.form-section-heading h3 {
+  letter-spacing: -.2px;
+}
+
+/* FORM INPUTS */
+input:not([type="checkbox"]):not([type="file"]),
+select,
+textarea {
+  border-color: #DCE5EC;
+}
+
+input:hover:not([type="checkbox"]):not([type="file"]),
+select:hover,
+textarea:hover {
+  border-color: #AABCCB;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(67,213,197,.14);
+}
+
+/* IMAGE UPLOADS */
+.upload-box {
+  position: relative;
+}
+
+.upload-box:hover .upload-icon {
+  transform: scale(1.05);
+}
+
+.upload-icon {
+  transition: transform .25s ease;
+}
+
+.preview-box {
+  box-shadow: 0 4px 12px rgba(18,48,74,.05);
+}
+
+.preview-box img {
+  max-height: 140px;
+}
+
+/* CONSENT */
+.consent-box {
+  background: #F5F8FA;
+  border-color: #E3EAF0;
+}
+
+.consent-box label {
+  cursor: pointer;
+}
+
+/* BUTTONS */
+.btn {
+  box-shadow: 0 4px 12px rgba(18,48,74,.07);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 20px rgba(245,166,35,.2);
+}
+
+.btn-secondary {
+  transition: background .2s ease,
+              transform .2s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+/* SUCCESS AND ERROR MESSAGES */
+#formMessage.success,
+#formMessage.error {
+  animation: registrationMessageIn .35s ease;
+}
+
+@keyframes registrationMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-link {
+  transition: background .2s ease,
+              transform .2s ease;
+}
+
+.success-link:hover {
+  background: var(--gold);
+  color: var(--navy);
+  transform: translateY(-2px);
+}
+
+/* SIDEBAR IMAGE */
+.visual-card {
+  box-shadow: 0 12px 30px rgba(18,48,74,.12);
+}
+
+.visual-card img {
+  transition: transform .5s ease;
+}
+
+.visual-card:hover img {
+  transform: scale(1.04);
+}
+
+.visual-content h3 {
+  letter-spacing: -.4px;
+}
+
+/* SIDEBAR INFORMATION */
+.info-card {
+  box-shadow: 0 8px 25px rgba(18,48,74,.055);
+}
+
+.info-check {
+  flex-shrink: 0;
+}
+
+.notice {
+  border: 1px solid rgba(245,166,35,.2);
+  border-left: 4px solid var(--gold);
+}
+
+/* FOOTER */
+footer {
+  border-top: 4px solid var(--gold);
+  background: #091B2B;
+  padding: 38px 18px;
+  line-height: 1.8;
+}
+
+footer strong {
+  letter-spacing: .3px;
+}
+
+footer a {
+  display: inline-block;
+  transition: color .2s ease;
+}
+
+footer a:hover {
+  color: var(--teal);
+}
+
+/* TABLET AND MOBILE */
+@media(max-width:950px) {
+  .registration-layout {
+    gap: 22px;
+  }
+
+  .visual-card {
+    min-height: 340px;
+  }
+}
+
+@media(max-width:760px) {
+  .hero {
+    background-position: center center;
+  }
+
+  .benefits {
+    margin-top: -25px;
+  }
+
+  .form-panel {
+    padding: 22px;
+  }
+
+  .section-heading h2 {
+    line-height: 1.35;
+  }
+
+  .visual-card {
+    min-height: 320px;
+  }
+}
+
+@media(max-width:520px) {
+  .hero {
+    background-position: center center;
+  }
+
+  .benefits {
+    padding: 0 15px;
+  }
+
+  .form-panel {
+    padding: 17px;
+  }
+
+  .form-section-heading {
+    gap: 10px;
+  }
+
+  .step-number {
+    width: 37px;
+    height: 37px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion:reduce) {
+  .benefit,
+  .benefit-icon,
+  .logo img,
+  .visual-card img,
+  .btn,
+  .success-link {
+    transition: none !important;
+  }
+
+  #formMessage.success,
+  #formMessage.error {
+    animation: none !important;
+  }
+}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
