@@ -515,6 +515,283 @@ footer a {
 footer a:hover {
   color: #FFFFFF;
 }
+  
+/* ========================================
+   VBH PROFESSIONAL ADMIN LOGIN ENHANCEMENT
+======================================== */
+
+/* General presentation */
+body {
+  line-height: 1.6;
+}
+
+.site-header {
+  box-shadow: 0 4px 18px rgba(0,0,0,.12);
+}
+
+.brand img {
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+nav a {
+  transition: color .2s ease, transform .2s ease;
+}
+
+nav a:hover {
+  transform: translateY(-1px);
+}
+
+/* Main background */
+main {
+  padding: 65px 20px;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(11,32,51,.68),
+      rgba(18,48,74,.58)
+    ),
+    url("assets/dancers-with-masks.jpg")
+    center center / cover no-repeat;
+}
+
+/* Login layout */
+.login-layout {
+  max-width: 1080px;
+  min-height: 590px;
+  border-radius: 20px;
+  box-shadow: 0 25px 70px rgba(0,0,0,.32);
+  animation: loginAppear .6s ease both;
+}
+
+/* Welcome panel — restores the missing panel styling */
+.welcome-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(30px, 5vw, 60px);
+  color: white;
+  background: linear-gradient(
+    145deg,
+    rgba(28,70,99,.97),
+    rgba(11,32,51,.98)
+  );
+}
+
+.welcome-panel::after {
+  z-index: -1;
+  pointer-events: none;
+}
+
+.welcome-logo {
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+.welcome-panel h1 {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.welcome-panel > p {
+  max-width: 400px;
+}
+
+.feature {
+  transition: transform .2s ease;
+}
+
+.feature:hover {
+  transform: translateX(4px);
+}
+
+/* Login panel */
+.login-panel {
+  padding: clamp(28px, 4vw, 55px);
+}
+
+.login-heading {
+  margin-bottom: 32px;
+}
+
+.login-heading h2 {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+/* Input fields */
+input {
+  min-height: 51px;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(67,213,197,.13);
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+label {
+  font-size: 12px;
+  letter-spacing: .2px;
+}
+
+/* Login button */
+.login-btn {
+  min-height: 53px;
+  border-radius: 10px;
+  background: var(--navy);
+  box-shadow: 0 6px 16px rgba(18,48,74,.16);
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.login-btn:hover {
+  background: #1B496A;
+  box-shadow: 0 9px 20px rgba(18,48,74,.2);
+  transform: translateY(-2px);
+}
+
+/* Security notice */
+.security-note {
+  border: 1px solid #f2e2bd;
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* Login messages */
+#loginMessage {
+  border-radius: 10px;
+  padding: 15px;
+}
+
+/* Footer */
+footer {
+  border-top: 4px solid var(--gold);
+  padding: 38px 18px;
+  line-height: 1.8;
+}
+
+footer strong {
+  font-size: 18px;
+}
+
+/* Animation */
+@keyframes loginAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet and mobile */
+@media(max-width:850px) {
+  main {
+    padding: 45px 18px;
+  }
+
+  .login-layout {
+    max-width: 650px;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .welcome-panel {
+    padding: 38px;
+  }
+
+  .welcome-logo {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 20px;
+  }
+
+  .welcome-panel h1 {
+    font-size: 34px;
+  }
+
+  .welcome-panel > p {
+    margin-bottom: 20px;
+  }
+
+  .welcome-features {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .login-panel {
+    padding: 38px;
+  }
+}
+
+/* Small phones */
+@media(max-width:520px) {
+  main {
+    padding: 28px 13px;
+  }
+
+  .login-layout {
+    border-radius: 14px;
+  }
+
+  .welcome-panel {
+    padding: 28px 23px;
+  }
+
+  .welcome-panel h1 {
+    font-size: 30px;
+  }
+
+  .welcome-panel > p {
+    font-size: 13px;
+  }
+
+  .welcome-features {
+    grid-template-columns: 1fr;
+  }
+
+  .feature {
+    font-size: 12px;
+  }
+
+  .login-panel {
+    padding: 28px 22px;
+  }
+
+  .login-heading h2 {
+    font-size: 25px;
+  }
+
+  .security-note {
+    font-size: 11px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media(prefers-reduced-motion:reduce) {
+  .login-layout {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
