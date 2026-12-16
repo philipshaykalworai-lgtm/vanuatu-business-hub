@@ -736,6 +736,287 @@ footer a:hover {
 
 }
 
+/* =========================================
+   VBH PROFESSIONAL ABOUT PAGE ENHANCEMENT
+   ========================================= */
+
+:root {
+  --about-shadow: 0 14px 38px rgba(18,48,74,.09);
+  --about-shadow-hover: 0 20px 42px rgba(18,48,74,.14);
+}
+
+header {
+  box-shadow: 0 5px 20px rgba(0,0,0,.12);
+}
+
+.logo img {
+  box-shadow: 0 3px 12px rgba(0,0,0,.15);
+}
+
+nav a {
+  transition: color .2s ease;
+}
+
+.hero {
+  min-height: 370px;
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(11,32,51,.85),
+      rgba(18,48,74,.60)
+    ),
+    url("assets/about_panner3.JPG");
+}
+
+.hero h1 {
+  letter-spacing: -1px;
+  text-shadow: 0 4px 12px rgba(0,0,0,.55);
+}
+
+.hero p {
+  font-weight: 600;
+}
+
+.section-heading h2,
+.intro-content h2,
+.provinces-box h2,
+.cta h2 {
+  letter-spacing: -.6px;
+}
+
+.section-heading p {
+  line-height: 1.9;
+}
+
+.intro-image img {
+  box-shadow: var(--about-shadow);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.intro-image img:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--about-shadow-hover);
+}
+
+.intro-label {
+  letter-spacing: 1.2px;
+}
+
+.intro-content p {
+  line-height: 1.95;
+}
+
+.intro-button {
+  border-radius: 8px;
+  padding: 14px 26px;
+  box-shadow: 0 5px 15px rgba(18,48,74,.15);
+}
+
+.intro-button:hover {
+  box-shadow: 0 9px 20px rgba(18,48,74,.18);
+}
+
+.intro-highlight {
+  border-radius: 14px;
+  box-shadow: var(--about-shadow);
+  padding: 32px;
+}
+
+.values-section,
+.provinces-section {
+  background: #F3F7FA;
+}
+
+.value-card,
+.pillar-card {
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--about-shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.value-card {
+  border-top: 4px solid var(--orange);
+}
+
+.value-card:hover,
+.pillar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--about-shadow-hover);
+}
+
+.value-icon,
+.pillar-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#FFF3DA,#FFE7B5);
+}
+
+.value-card h3,
+.pillar-card h3 {
+  margin-bottom: 14px;
+}
+
+.value-card p,
+.pillar-card p {
+  line-height: 1.85;
+}
+
+.pillar-card {
+  border-bottom: 4px solid var(--teal);
+}
+
+.provinces-box {
+  border-radius: 18px;
+  padding: 45px;
+  box-shadow: var(--about-shadow);
+}
+
+.province-grid {
+  gap: 17px;
+}
+
+.province {
+  border-radius: 10px;
+  padding: 19px;
+  box-shadow: 0 5px 15px rgba(18,48,74,.12);
+  transition: transform .2s ease, background .2s ease;
+}
+
+.province:hover {
+  background: #1B4668;
+  transform: translateY(-3px);
+}
+
+.cta {
+  background:
+    linear-gradient(
+      115deg,
+      #0B2033,
+      #12304A
+    );
+  border-top: 4px solid var(--orange);
+}
+
+.cta p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  line-height: 1.9;
+}
+
+.btn {
+  min-width: 175px;
+  border-radius: 9px;
+  padding: 14px 25px;
+  box-shadow: 0 5px 14px rgba(0,0,0,.12);
+  transition: transform .2s ease, background .2s ease;
+}
+
+.btn:hover {
+  background: var(--teal);
+  color: var(--navy);
+}
+
+footer {
+  border-top: 4px solid var(--orange);
+}
+
+footer .container {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+footer a {
+  font-weight: 600;
+  transition: color .2s ease;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* TABLET AND MOBILE */
+
+@media(max-width:850px) {
+  .intro-grid {
+    gap: 35px;
+  }
+
+  .values-grid {
+    gap: 20px;
+  }
+
+  .provinces-box {
+    padding: 30px;
+  }
+}
+
+@media(max-width:760px) {
+  .hero {
+    min-height: 310px;
+    padding: 65px 20px;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .value-card,
+  .pillar-card {
+    padding: 27px;
+  }
+
+  .provinces-box {
+    padding: 27px 18px;
+  }
+
+  .cta {
+    padding: 55px 18px;
+  }
+}
+
+@media(max-width:480px) {
+  .hero {
+    min-height: 280px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+
+  .intro-content h2 {
+    font-size: 25px;
+  }
+
+  .intro-highlight {
+    padding: 23px;
+  }
+
+  .value-card,
+  .pillar-card {
+    padding: 23px;
+  }
+
+  .provinces-box h2 {
+    font-size: 23px;
+  }
+
+  .btn {
+    display: block;
+    margin: 12px auto;
+    max-width: 260px;
+  }
+}
+
 </style>
 </head>
 
