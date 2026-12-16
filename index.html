@@ -3,15 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <meta name="description" content="Discover local businesses, products and services across all six provinces of Vanuatu with Vanuatu Business Hub.">
-
+<meta name="theme-color" content="#12304A">
 <title>Vanuatu Business Hub | Connect · Trade · Grow</title>
-
 <link rel="icon" type="image/webp" href="assets/Logo.webp">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
   --navy: #12304A;
@@ -20,26 +18,17 @@
   --orange: #F5A623;
   --orange-light: #FFF3DA;
   --teal: #43D5C5;
-  --teal-light: #43D5C5;
   --light: #F4F7FA;
-  --cloud: #F4F7FA;
   --white: #FFFFFF;
   --text: #344054;
-  --ink: #344054;
   --muted: #667085;
   --border: #E5EAF0;
-  --line: #E5EAF0;
-  --gold: #F5A623;
   --shadow: 0 12px 35px rgba(18, 48, 74, 0.08);
+  --shadow-hover: 0 20px 42px rgba(18, 48, 74, 0.14);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   margin: 0;
   padding: 0;
@@ -47,35 +36,40 @@ body {
   color: var(--text);
   background: var(--white);
   line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
+img { max-width: 100%; }
+a { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; color: var(--navy); }
+p { margin-top: 0; }
+.container { width: min(1160px, 92%); margin: 0 auto; }
 
-h2,
-h3,
-h4 {
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
   color: var(--navy);
+  background: var(--white);
+  border-radius: 7px;
+  font-weight: 700;
 }
-p {
-  margin-top: 0;
-}
-
-.container {
-  width: min(1160px, 92%);
-  margin: 0 auto;
-}
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 
 /* HEADER */
-
 header {
-  background: var(--navy);
-  color: var(--white);
   position: sticky;
   top: 0;
   z-index: 1000;
-  border-bottom: 4px solid var(--orange);
-  padding: 10px clamp(16px, 4vw, 56px);
   width: 100%;
+  padding: 10px clamp(16px, 4vw, 56px);
+  color: var(--white);
+  background: var(--navy);
+  border-bottom: 4px solid var(--orange);
+  box-shadow: 0 5px 18px rgba(11, 32, 51, .12);
 }
-
 .navbar {
   display: flex;
   align-items: center;
@@ -85,52 +79,39 @@ header {
   margin: 0 auto;
   position: relative;
 }
-
 .logo {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: white;
-  text-decoration: none;
   min-width: 0;
+  color: var(--white);
+  text-decoration: none;
 }
-
 .logo img {
   width: 58px;
   height: 58px;
   object-fit: contain;
   border-radius: 50%;
-  background: white;
+  background: var(--white);
   padding: 2px;
   flex-shrink: 0;
 }
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-name {
+  font-family: 'Montserrat', sans-serif;
   font-size: 21px;
   font-weight: 800;
   white-space: nowrap;
+  letter-spacing: -.4px;
 }
-
-.brand-name .vanuatu {
-  color: var(--gold);
-}
-
-.brand-name .hub {
-  color: var(--teal-light);
-}
-
+.brand-name .vanuatu { color: var(--orange); }
+.brand-name .hub { color: var(--teal); }
 .tagline {
-  color: var(--gold);
+  color: var(--orange);
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-  margin-top: 5px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-top: 6px;
 }
 nav {
   display: flex;
@@ -139,565 +120,423 @@ nav {
   gap: clamp(8px, 1.3vw, 18px);
   flex-wrap: nowrap;
 }
-
 nav a {
-  color: white;
+  position: relative;
+  color: var(--white);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  padding: 9px 0;
+  padding: 10px 0;
   white-space: nowrap;
   transition: color .2s ease;
 }
-nav a:hover,
-nav a:focus,
-nav a.active {
-  color: var(--gold);
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
 }
-
+nav a:hover, nav a:focus, nav a.active { color: var(--orange); }
+nav a:hover::after, nav a:focus::after, nav a.active::after { transform: scaleX(1); }
 .menu-toggle {
   display: none;
-  background: transparent;
-  border: 1px solid rgba(255,255,255,.65);
-  color: white;
-  border-radius: 7px;
   min-width: 44px;
   min-height: 44px;
+  padding: 0 10px;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 8px;
   font-size: 22px;
   cursor: pointer;
 }
 
 /* HERO */
-
-.hero-content {
-  max-width: 1000px;
-  width: 100%;
-  margin: 0 auto;
-}
-
 .home-hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-
-  background:
-    linear-gradient(
-      rgba(18, 48, 74, 0.25),
-      rgba(18, 48, 74, 0.40)
-    ),
-    url("assets/port_vila_market.jpg");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  color: var(--white);
-  padding: 85px 20px;
-  min-height: 380px;
-
+  min-height: 440px;
+  padding: 94px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+  color: var(--white);
+  background: var(--navy) url("assets/port_vila_market.jpg") center / cover no-repeat;
 }
-
+.home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, rgba(7,25,41,.82), rgba(18,48,74,.60) 58%, rgba(11,32,51,.72));
+}
+.home-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  right: -170px;
+  bottom: -270px;
+  border: 1px solid rgba(67,213,197,.35);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgba(67,213,197,.06), 0 0 0 75px rgba(67,213,197,.04);
+}
+.hero-content { max-width: 940px; width: 100%; margin: 0 auto; }
 .hero-label {
-  display: inline-block;
-  color: #F5A623;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  color: var(--white);
+  background: rgba(245,166,35,.15);
+  border: 1px solid rgba(245,166,35,.65);
+  border-radius: 30px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
-  margin-bottom: 14px;
-  text-shadow: 0 2px 5px rgba(0,0,0,.8);
 }
-
+.hero-label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(67,213,197,.16);
+}
 .home-hero h1 {
-  color: #F5A623;
-  font-size: clamp(32px, 5vw, 52px);
-  font-weight: 800;
-  line-height: 1.2;
   max-width: 900px;
   margin: 0 auto 18px;
-  letter-spacing: -.7px;
-  text-shadow: 0 3px 8px rgba(0,0,0,.8);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(34px, 5.2vw, 58px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.3px;
+  text-shadow: 0 3px 16px rgba(0,0,0,.28);
 }
-
-.home-hero h1 span {
-  color: #FFFFFF;
-}
-
+.home-hero h1 span { color: var(--orange); }
 .home-hero p {
   max-width: 720px;
-  margin: 0 auto 28px;
-  color: #FFFFFF;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.8;
-  text-shadow: 0 2px 6px rgba(0,0,0,.85);
+  margin: 0 auto 30px;
+  color: rgba(255,255,255,.94);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.85;
 }
-
 .hero-buttons {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 13px;
 }
 
-@media(max-width:620px) {
-  .home-hero {
-    padding: 60px 18px;
-    min-height: 320px;
-  }
-}
 /* BUTTONS */
-
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 13px 22px;
-  border-radius: 8px;
-  background: var(--teal);
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 800;
+  min-height: 49px;
+  padding: 13px 23px;
   border: 2px solid var(--teal);
-  transition: transform .2s ease, background .2s ease;
+  border-radius: 9px;
+  background: var(--teal);
+  color: var(--navy-dark);
+  text-decoration: none;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .15px;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
 }
-
 .btn:hover {
-  background: #118b87;
-  border-color: #118b87;
+  background: #32c5b5;
+  border-color: #32c5b5;
   transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(0,0,0,.16);
 }
-
-.btn.primary-gold {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--navy);
-}
-
-.btn.primary-gold:hover {
-  background: #e5a52c;
-  border-color: #e5a52c;
-}
-
-.btn.secondary {
-  background: transparent;
-  border-color: rgba(255,255,255,.65);
-  color: white;
-}
-
-.btn.secondary:hover {
-  background: rgba(255,255,255,.1);
-}
+.btn.primary-gold { background: var(--orange); border-color: var(--orange); color: var(--navy-dark); }
+.btn.primary-gold:hover { background: #ffc04e; border-color: #ffc04e; }
+.btn.secondary { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.72); color: var(--white); }
+.btn.secondary:hover { background: rgba(255,255,255,.18); border-color: var(--white); }
 
 /* INTRODUCTION */
-
-.intro-section {
-  padding: 76px 0 42px;
-}
-
-.section-heading {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto 38px;
-}
-
+.intro-section { padding: 82px 0 48px; }
+.section-heading { max-width: 760px; margin: 0 auto 42px; text-align: center; }
 .section-heading .eyebrow {
-  color: #F5A623;
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #B87508;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 .section-heading h2 {
-  font-size: clamp(27px, 3.5vw, 38px);
   margin: 0 0 15px;
+  font-size: clamp(27px, 3.5vw, 39px);
+  line-height: 1.25;
+  letter-spacing: -.7px;
 }
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.8;
-  margin: 0;
-}
+.section-heading p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.9; }
 
 /* FEATURE CARDS */
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .feature-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 280px;
+  padding: 30px 28px 27px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   box-shadow: var(--shadow);
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
-
-.feature-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 38px rgba(18,48,74,.12);
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--teal));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .22s ease;
 }
-
+.feature-card:hover { transform: translateY(-5px); border-color: #d4e1e9; box-shadow: var(--shadow-hover); }
+.feature-card:hover::before { transform: scaleX(1); }
 .feature-icon {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 21px;
+  color: var(--navy);
   background: var(--orange-light);
-  color: var(--navy);
-  border-radius: 12px;
-  font-size: 25px;
-  margin-bottom: 20px;
+  border: 1px solid #f7e4bd;
+  border-radius: 14px;
+  font-size: 27px;
+  line-height: 1;
 }
-
-.feature-card h3 {
-  font-size: 20px;
-  margin: 0 0 12px;
-}
-
-.feature-card p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-  margin-bottom: 18px;
-}
-
+.feature-card:nth-child(2) .feature-icon { background: #e8faf7; border-color: #c8f1eb; }
+.feature-card:nth-child(3) .feature-icon { background: #edf3f8; border-color: #dce7ef; }
+.feature-card h3 { margin: 0 0 11px; font-size: 19px; line-height: 1.35; }
+.feature-card p { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.85; }
 .card-link {
-  color: #B87508;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  color: #9b6208;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
 }
-
-.card-link:hover {
-  color: var(--navy);
-}
+.card-link:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
 
 /* PROVINCES */
-
-.provinces-section {
-  padding: 55px 0 78px;
-}
-
+.provinces-section { padding: 48px 0 78px; }
 .provinces-panel {
-  background: var(--navy);
-  color: white;
-  border-radius: 18px;
-  padding: 48px 35px;
-  text-align: center;
   position: relative;
   overflow: hidden;
+  padding: 54px 35px;
+  color: var(--white);
+  background: linear-gradient(125deg, var(--navy-dark), var(--navy) 62%, #18516A);
+  border: 1px solid rgba(18,48,74,.08);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(18,48,74,.13);
 }
-
-.provinces-panel h2 {
-  color: white;
-  font-size: clamp(26px, 3.5vw, 36px);
-  margin: 0 0 14px;
+.provinces-panel::before, .provinces-panel::after {
+  content: '';
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(67,213,197,.16);
+  border-radius: 50%;
+  pointer-events: none;
 }
-
-.provinces-panel p {
-  max-width: 700px;
-  margin: 0 auto 28px;
-  color: #dce8ef;
-  line-height: 1.8;
-}
-
-.province-list {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 30px;
-}
-
+.provinces-panel::before { top: -175px; left: -100px; box-shadow: 0 0 0 28px rgba(67,213,197,.035), 0 0 0 58px rgba(67,213,197,.025); }
+.provinces-panel::after { right: -145px; bottom: -190px; box-shadow: 0 0 0 28px rgba(245,166,35,.04), 0 0 0 58px rgba(245,166,35,.025); }
+.provinces-panel h2 { position: relative; margin: 0 0 14px; color: var(--white); font-size: clamp(25px, 3.5vw, 36px); line-height: 1.25; }
+.provinces-panel p { position: relative; max-width: 700px; margin: 0 auto 28px; color: #dce8ef; font-size: 14px; line-height: 1.9; }
+.province-list { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 31px; }
 .province-list span {
   display: inline-block;
-  padding: 9px 16px;
-  border: 1px solid rgba(255,255,255,.22);
+  padding: 9px 17px;
+  color: var(--white);
   background: rgba(255,255,255,.07);
-  color: white;
+  border: 1px solid rgba(255,255,255,.24);
   border-radius: 30px;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 800;
+  transition: background .2s ease, border-color .2s ease;
 }
+.province-list span:hover { background: rgba(67,213,197,.13); border-color: var(--teal); }
+.provinces-panel .btn { position: relative; }
 
 /* LISTING NOTICE */
-
 .notice {
   display: flex;
   align-items: flex-start;
   gap: 15px;
-  background: #fff8e8;
-  border: 1px solid #f3dfad;
-  border-left: 5px solid var(--gold);
-  border-radius: 10px;
-  padding: 20px 22px;
-  margin: 0 0 65px;
+  margin: 0 0 68px;
+  padding: 21px 23px;
   color: #6d531c;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.notice strong {
-  color: #59420f;
-}
-
-
-/* FOOTER - STANDARD WEBSITE DESIGN */
-
-footer {
-  background: #0B2033;
-  color: #D5DEE7;
-  padding: 30px 0;
-  text-align: center;
+  background: #fff9ed;
+  border: 1px solid #f3dfad;
+  border-left: 5px solid var(--orange);
+  border-radius: 11px;
   font-size: 13px;
+  line-height: 1.85;
 }
+.notice-icon {
+  display: flex;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  background: #ffedc9;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 800;
+}
+.notice strong { display: block; margin-bottom: 3px; color: #59420f; }
 
-footer p {
-  margin: 5px 0;
+/* FOOTER */
+footer {
+  padding: 34px 0 24px;
+  color: #D5DEE7;
+  background: var(--navy-dark);
+  border-top: 4px solid var(--orange);
+  text-align: center;
+  font-size: 12px;
 }
-
-footer strong {
-  color: white;
-}
-
-footer a {
-  color: var(--orange);
-  text-decoration: none;
-}
-
-footer a:hover {
-  color: white;
-}
+footer p { margin: 5px 0; }
+footer strong { color: var(--white); font-family: 'Montserrat', sans-serif; font-size: 16px; }
+.footer-tagline { color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
+footer a { color: var(--teal); text-decoration: none; transition: color .2s ease; }
+footer a:hover { color: var(--orange); text-decoration: underline; text-underline-offset: 3px; }
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px 18px; margin: 17px 0; }
+.footer-divider { width: min(520px, 85%); height: 1px; margin: 18px auto; background: rgba(255,255,255,.14); }
+.footer-copy { color: #9eafbd; font-size: 11px; }
 
 /* TABLET */
-
-@media (max-width: 950px) {
-  nav {
-    gap: 13px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-
-  .brand-name {
-    font-size: 19px;
-  }
-
-  .logo img {
-    width: 52px;
-    height: 52px;
-  }
-
-  .feature-grid {
-    gap: 16px;
-  }
-
-  .feature-card {
-    padding: 23px;
-  }
+@media (max-width: 1050px) {
+  nav { gap: 12px; }
+  nav a { font-size: 12px; }
+  .brand-name { font-size: 19px; }
+  .logo img { width: 52px; height: 52px; }
+  .feature-grid { gap: 16px; }
+  .feature-card { padding: 25px 22px; }
 }
 
 /* MOBILE NAVIGATION */
-
 @media (max-width: 760px) {
-
-  header {
-    padding: 10px 16px;
-  }
-
-  .navbar {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .logo {
-    max-width: calc(100% - 60px);
-    gap: 9px;
-  }
-
-  .logo img {
-    width: 48px;
-    height: 48px;
-  }
-
-  .brand-name {
-    font-size: 17px;
-    white-space: normal;
-  }
-
-  .tagline {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .menu-toggle {
-    display: block;
-    margin-left: auto;
-  }
-
-  /* RIGHT-ALIGNED DROPDOWN */
-
+  html { scroll-padding-top: 85px; }
+  header { padding: 9px 16px; }
+  .navbar { flex-wrap: wrap; gap: 10px; }
+  .logo { max-width: calc(100% - 60px); gap: 9px; }
+  .logo img { width: 48px; height: 48px; }
+  .brand-name { font-size: 17px; white-space: normal; }
+  .tagline { font-size: 9px; letter-spacing: 1.1px; }
+  .menu-toggle { display: block; margin-left: auto; }
   nav {
     display: none;
     position: absolute;
     top: calc(100% + 14px);
     right: 0;
     left: auto;
-    width: min(280px, 90vw);
+    width: min(300px, 90vw);
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     padding: 8px 12px;
     background: var(--navy);
     border: 1px solid rgba(255,255,255,.15);
-    border-top: 3px solid var(--gold);
-    border-radius: 0 0 10px 10px;
-    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    border-top: 3px solid var(--orange);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.24);
     z-index: 1100;
   }
-
-  nav.open {
-    display: flex;
-  }
-
-  nav a {
-    width: 100%;
-    padding: 13px 10px;
-    border-bottom: 1px solid rgba(255,255,255,.12);
-    font-size: 14px;
-  }
-
-  nav a:last-child {
-    border-bottom: none;
-  }
-
-  .home-hero {
-    padding: 55px 16px 45px;
-  }
-
-  .home-hero h1 {
-    font-size: 31px;
-    line-height: 1.3;
-  }
-
-  .home-hero p {
-    font-size: 15px;
-    line-height: 1.7;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-  }
-
-  .hero-buttons .btn {
-    width: 100%;
-    max-width: 360px;
-  }
-
-  .intro-section {
-    padding: 52px 0 25px;
-  }
-
-  .section-heading {
-    margin-bottom: 28px;
-  }
-
-  .section-heading p {
-    font-size: 15px;
-  }
-
-  .feature-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .feature-card {
-    padding: 22px;
-  }
-
-  .provinces-section {
-    padding: 35px 0 50px;
-  }
-
-  .provinces-panel {
-    padding: 35px 20px;
-  }
-
-  .notice {
-    margin-bottom: 45px;
-    padding: 17px;
-  }
+  nav.open { display: flex; }
+  nav a { width: 100%; padding: 13px 10px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14px; }
+  nav a::after { display: none; }
+  nav a:last-child { border-bottom: none; }
+  .home-hero { min-height: 390px; padding: 65px 18px 58px; background-position: center; }
+  .home-hero h1 { font-size: clamp(31px, 8vw, 42px); line-height: 1.2; letter-spacing: -.8px; }
+  .home-hero p { max-width: 580px; font-size: 14px; line-height: 1.8; }
+  .hero-label { font-size: 10px; letter-spacing: 1.4px; }
+  .hero-buttons { flex-direction: column; gap: 10px; }
+  .hero-buttons .btn { width: 100%; max-width: 360px; }
+  .intro-section { padding: 58px 0 30px; }
+  .section-heading { margin-bottom: 30px; }
+  .section-heading p { font-size: 14px; }
+  .feature-grid { grid-template-columns: 1fr; gap: 15px; }
+  .feature-card { min-height: auto; padding: 24px; }
+  .feature-card p { font-size: 13px; }
+  .provinces-section { padding: 34px 0 52px; }
+  .provinces-panel { padding: 40px 20px; }
+  .provinces-panel p { font-size: 13px; }
+  .province-list { gap: 8px; }
+  .province-list span { padding: 8px 13px; font-size: 11px; }
+  .notice { margin-bottom: 48px; padding: 17px; gap: 11px; }
 }
 
 /* SMALL PHONES */
-
 @media (max-width: 380px) {
-
-  .brand-name {
-    font-size: 15px;
-  }
-
-  .home-hero h1 {
-    font-size: 27px;
-  }
-
-  .feature-card {
-    padding: 19px;
-  }
+  .brand-name { font-size: 15px; }
+  .home-hero { min-height: 350px; }
+  .home-hero h1 { font-size: 28px; }
+  .feature-card { padding: 20px; }
+  .notice-icon { flex-basis: 30px; width: 30px; height: 30px; }
 }
 
 /* REDUCED MOTION */
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 </style>
 </head>
-
 <body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
 
 <!-- HEADER -->
-
 <header>
   <div class="navbar">
-
-    <a href="index.html" class="logo">
+    <a href="index.html" class="logo" aria-label="Vanuatu Business Hub home">
       <img src="assets/Logo.webp" alt="Vanuatu Business Hub logo">
-
       <div class="brand-text">
-        <div class="brand-name">
-          <span class="vanuatu">Vanuatu</span>
-          <span class="hub">Business Hub</span>
-        </div>
-
+        <div class="brand-name"><span class="vanuatu">Vanuatu</span> <span class="hub">Business Hub</span></div>
         <div class="tagline">CONNECT · TRADE · GROW</div>
       </div>
     </a>
 
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Toggle navigation"
-      aria-expanded="false"
-      aria-controls="mainNav">
-      ☰
-    </button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">☰</button>
 
     <nav id="mainNav" aria-label="Main navigation">
       <a href="index.html" class="active" aria-current="page">Home</a>
@@ -708,53 +547,32 @@ footer a:hover {
       <a href="status.html">Application Status</a>
       <a href="admin-login.html">Admin</a>
     </nav>
-
   </div>
 </header>
 
 <!-- HERO SECTION -->
-
-<section class="home-hero">
+<section class="home-hero" aria-labelledby="heroTitle">
   <div class="hero-content">
-
     <div class="hero-label">Vanuatu's Business Marketplace</div>
-
-   <h1>
-  Building Connections.
-  <span>Growing Vanuatu.</span>
-</h1>
-    
+    <h1 id="heroTitle">Building Connections.<br><span>Growing Vanuatu.</span></h1>
     <p>
       Find products, services and local businesses from Torba, Sanma,
       Penama, Malampa, Shefa and Tafea. Connect with local businesses
       and help communities grow.
     </p>
-
     <div class="hero-buttons">
-
-      <a class="btn primary-gold" href="directory.html">
-        Explore the Directory
-      </a>
-
-      <a class="btn secondary" href="register.html">
-        Register for Free
-      </a>
-
+      <a class="btn primary-gold" href="directory.html">Explore the Directory</a>
+      <a class="btn secondary" href="register.html">Register for Free</a>
     </div>
   </div>
 </section>
 
 <!-- MAIN INTRODUCTION -->
-
-<main class="container">
-
-  <section class="intro-section">
-
+<main class="container" id="mainContent">
+  <section class="intro-section" aria-labelledby="introTitle">
     <div class="section-heading">
       <div class="eyebrow">Connect · Trade · Grow</div>
-
-      <h2>One Marketplace. Six Provinces.</h2>
-
+      <h2 id="introTitle">One Marketplace. Six Provinces.</h2>
       <p>
         Vanuatu Business Hub helps people discover local businesses
         and gives business owners a simple place to introduce what
@@ -763,78 +581,50 @@ footer a:hover {
     </div>
 
     <div class="feature-grid">
-
       <article class="feature-card">
-
         <div class="feature-icon" aria-hidden="true">⌕</div>
-
         <h3>Find Local Businesses</h3>
-
         <p>
           Search for businesses by name, service, category or province.
           Discover local products and services in one convenient place.
         </p>
-
-        <a class="card-link" href="directory.html">
-          Browse the Directory →
-        </a>
-
+        <a class="card-link" href="directory.html">Browse the Directory <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="feature-card">
-
         <div class="feature-icon" aria-hidden="true">＋</div>
-
         <h3>Free Business Listing</h3>
-
         <p>
           Introduce your business to more people. Submit your details
           for review and create your place in the Vanuatu business
           community.
         </p>
-
-        <a class="card-link" href="register.html">
-          Register Your Business →
-        </a>
-
+        <a class="card-link" href="register.html">Register Your Business <span aria-hidden="true">→</span></a>
       </article>
 
       <article class="feature-card">
-
         <div class="feature-icon" aria-hidden="true">⌂</div>
-
         <h3>Support Local Growth</h3>
-
         <p>
           Connect customers with businesses from local communities
           and help make it easier to discover services throughout
           the islands.
         </p>
-
-        <a class="card-link" href="about.html">
-          Learn About the Hub →
-        </a>
-
+        <a class="card-link" href="about.html">Learn About the Hub <span aria-hidden="true">→</span></a>
       </article>
-
     </div>
   </section>
 
   <!-- SIX PROVINCES -->
-
-  <section class="provinces-section">
-
+  <section class="provinces-section" aria-labelledby="provincesTitle">
     <div class="provinces-panel">
-
-      <h2>Connecting Businesses Across Vanuatu</h2>
-
+      <h2 id="provincesTitle">Connecting Businesses Across Vanuatu</h2>
       <p>
         Our marketplace is designed to support businesses throughout
         all six provinces, making it easier for customers to discover
         local services wherever they are.
       </p>
-
-      <div class="province-list">
+      <div class="province-list" aria-label="Vanuatu's six provinces">
         <span>Torba</span>
         <span>Sanma</span>
         <span>Penama</span>
@@ -842,60 +632,41 @@ footer a:hover {
         <span>Shefa</span>
         <span>Tafea</span>
       </div>
-
-      <a class="btn primary-gold" href="directory.html">
-        Explore Businesses
-      </a>
-
+      <a class="btn primary-gold" href="directory.html">Explore Businesses</a>
     </div>
   </section>
 
   <!-- LISTING NOTICE -->
-
-  <div class="notice">
-
+  <aside class="notice" aria-label="Business listing information">
+    <div class="notice-icon" aria-hidden="true">i</div>
     <div>
-      <strong>How business listings work:</strong>
-
+      <strong>How business listings work</strong>
       Business owners can submit a free listing. Each submission
       is reviewed by the Vanuatu Business Hub administrator before
       it appears in the public directory.
     </div>
-
-  </div>
-
+  </aside>
 </main>
 
-
 <!-- FOOTER -->
-
 <footer>
   <div class="container">
-
     <p><strong>Vanuatu Business Hub</strong></p>
-
-    <p>CONNECT · TRADE · GROW</p>
-
+    <p class="footer-tagline">CONNECT · TRADE · GROW</p>
     <p>Connecting businesses across Vanuatu.</p>
-
-    <p>
-      © <span id="year"></span> Vanuatu Business Hub.
-      All Rights Reserved.
-    </p>
-
-    <p>
-      <a href="index.html">Home</a> |
-      <a href="about.html">About</a> |
-      <a href="services.html">Services</a> |
+    <div class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
       <a href="directory.html">Directory</a>
-    </p>
-
+      <a href="register.html">Register</a>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">© <span id="year"></span> Vanuatu Business Hub. All Rights Reserved.</p>
   </div>
 </footer>
 
 <!-- MOBILE NAVIGATION SCRIPT -->
-
-
 <script>
 (() => {
   const menuToggle = document.getElementById("menuToggle");
@@ -904,7 +675,6 @@ footer a:hover {
 
   function closeMenu() {
     if (!menuToggle || !mainNav) return;
-
     mainNav.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
@@ -912,17 +682,11 @@ footer a:hover {
   }
 
   if (menuToggle && mainNav) {
-
     menuToggle.addEventListener("click", (event) => {
       event.stopPropagation();
-
       const isOpen = mainNav.classList.toggle("open");
-
       menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
       menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
@@ -931,30 +695,21 @@ footer a:hover {
     });
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
+      if (event.key === "Escape") closeMenu();
     });
 
     document.addEventListener("click", event => {
-      if (
-        !mainNav.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
+      if (!mainNav.contains(event.target) && !menuToggle.contains(event.target)) {
         closeMenu();
       }
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) {
-        closeMenu();
-      }
+      if (window.innerWidth > 760) closeMenu();
     });
   }
 
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+  if (year) year.textContent = new Date().getFullYear();
 })();
 </script>
 </body>
