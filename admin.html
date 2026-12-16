@@ -751,6 +751,547 @@ footer a:hover {
   }
 }
 
+/* =========================================
+   VANUATU BUSINESS HUB
+   ADMIN DASHBOARD – VISUAL ENHANCEMENT
+========================================= */
+
+/* MAIN LAYOUT */
+
+main {
+  width: 90%;
+  max-width: 1180px;
+  margin: 42px auto 55px;
+}
+
+body {
+  line-height: 1.7;
+}
+
+/* HEADER ENHANCEMENT */
+
+.site-header {
+  box-shadow: 0 4px 18px rgba(0,0,0,.12);
+}
+
+.brand img {
+  box-shadow: 0 3px 10px rgba(0,0,0,.15);
+}
+
+.site-header nav a {
+  transition: color .2s, opacity .2s;
+}
+
+.site-header nav a:hover {
+  opacity: .85;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+  position: relative;
+  overflow: hidden;
+  padding: 34px;
+  background:
+    radial-gradient(circle at 95% 10%, rgba(67,213,197,.12), transparent 30%),
+    linear-gradient(120deg, #ffffff, #edf5f8);
+  box-shadow: 0 10px 30px rgba(18,48,74,.07);
+}
+
+.page-heading h1 {
+  letter-spacing: -.7px;
+}
+
+.page-heading p {
+  max-width: 720px;
+}
+
+#adminNotice {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #E7F7F4;
+  color: #176B61;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* LOGOUT BUTTON */
+
+.logout-btn {
+  padding: 11px 20px;
+  box-shadow: 0 3px 10px rgba(180,35,24,.07);
+}
+
+.logout-btn:hover {
+  box-shadow: 0 6px 15px rgba(180,35,24,.16);
+  transform: translateY(-2px);
+}
+
+/* STATISTICS CARDS */
+
+.stat-card {
+  min-height: 145px;
+  padding: 24px;
+  border-top-width: 4px;
+}
+
+.total-card {
+  border-top-color: var(--navy);
+}
+
+.pending-card {
+  border-top-color: #E6A23C;
+}
+
+.approved-card {
+  border-top-color: #20A36B;
+}
+
+.rejected-card {
+  border-top-color: #D9534F;
+}
+
+.stat-info small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 5px;
+}
+
+.stat-info h2 {
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+
+.stat-info span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #EDF3F8;
+  color: var(--navy);
+  font-size: 23px;
+}
+
+.pending-card .stat-icon {
+  background: #FFF3DA;
+}
+
+.approved-card .stat-icon {
+  background: #E2F6EA;
+  color: #167342;
+}
+
+.rejected-card .stat-icon {
+  background: #FDE8E7;
+  color: #B42318;
+}
+
+/* DASHBOARD PANELS */
+
+.panel {
+  padding: 27px;
+  margin-bottom: 25px;
+  box-shadow: 0 7px 25px rgba(18,48,74,.055);
+  transition: box-shadow .2s;
+}
+
+.panel h2 {
+  letter-spacing: -.3px;
+}
+
+.panel > p.muted,
+.filter-heading p,
+.table-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* FILTER SECTION */
+
+.filter-heading {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-heading h2 {
+  font-size: 20px;
+}
+
+.admin-filters {
+  margin-top: 12px;
+}
+
+.admin-filters label {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.admin-filters input,
+.admin-filters select {
+  min-height: 46px;
+}
+
+.clear-btn {
+  padding: 11px 18px;
+  transition: .2s;
+}
+
+.clear-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* BUSINESS TABLE */
+
+.table-heading {
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-heading h2 {
+  margin-bottom: 5px;
+}
+
+.table-heading .btn {
+  padding: 11px 17px;
+}
+
+.table-wrapper {
+  margin-top: 5px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(18,48,74,.025);
+}
+
+table th {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+table td {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+table tbody tr {
+  transition: background .2s;
+}
+
+table tbody tr:hover {
+  background: #F2F8FC;
+}
+
+table td strong {
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+}
+
+table td small {
+  font-size: 11px;
+}
+
+/* STATUS BADGES */
+
+.status-badge {
+  padding: 6px 12px;
+  letter-spacing: .2px;
+  border: 1px solid transparent;
+}
+
+.status-pending {
+  border-color: #F5D98A;
+}
+
+.status-approved {
+  border-color: #B7E5C5;
+}
+
+.status-rejected {
+  border-color: #F1BFC3;
+}
+
+/* ACTION BUTTONS */
+
+.action-btn {
+  padding: 8px 11px;
+  border: 1px solid transparent;
+}
+
+.edit-btn {
+  border-color: #C8DBF5;
+}
+
+.delete-btn {
+  border-color: #F5CACA;
+}
+
+.approve-btn {
+  border-color: #BCE7CD;
+}
+
+.reject-btn {
+  border-color: #F5D6B8;
+}
+
+.pending-btn {
+  border-color: #D5DCE5;
+}
+
+/* EDIT BUSINESS PANEL */
+
+#editPanel {
+  border-top: 4px solid var(--teal);
+  scroll-margin-top: 110px;
+}
+
+#editForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 3px;
+}
+
+#editForm label {
+  margin-top: 13px;
+}
+
+#editForm input,
+#editForm select,
+#editForm textarea {
+  min-height: 45px;
+}
+
+#editDescription {
+  grid-column: 1 / -1;
+  min-height: 115px;
+}
+
+#editForm button {
+  width: fit-content;
+  min-width: 130px;
+}
+
+#editForm button[type="submit"],
+#cancelEdit {
+  transition: .2s;
+}
+
+#editForm button[type="submit"]:hover,
+#cancelEdit:hover {
+  transform: translateY(-2px);
+}
+
+#editMessage {
+  font-size: 13px;
+}
+
+/* EMPTY RESULTS */
+
+#empty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 28px 12px;
+}
+
+/* SECURITY NOTICE */
+
+.notice {
+  padding: 19px 22px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(18,48,74,.035);
+}
+
+.notice strong {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* FOOTER */
+
+footer {
+  box-shadow: 0 -5px 20px rgba(0,0,0,.04);
+}
+
+footer strong {
+  letter-spacing: -.3px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(67,213,197,.55);
+  outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media(max-width: 1000px) {
+  main {
+    width: 92%;
+    margin-top: 32px;
+  }
+
+  .page-heading {
+    padding: 27px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .stat-card {
+    min-height: 130px;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  main {
+    width: 92%;
+    margin: 26px auto 40px;
+  }
+
+  .page-heading {
+    padding: 23px 20px;
+    margin-bottom: 22px;
+  }
+
+  .page-heading h1 {
+    font-size: 26px;
+  }
+
+  .logout-area {
+    margin-bottom: 15px;
+  }
+
+  .panel {
+    padding: 19px;
+    margin-bottom: 18px;
+  }
+
+  .table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .table-heading .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .filter-actions {
+    justify-content: stretch;
+  }
+
+  .clear-btn {
+    width: 100%;
+  }
+
+  .notice {
+    padding: 16px;
+  }
+}
+
+@media(max-width: 520px) {
+  main {
+    width: 94%;
+  }
+
+  .page-heading {
+    padding: 20px 17px;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+
+  .stats-grid {
+    gap: 11px;
+    margin: 17px 0 22px;
+  }
+
+  .stat-card {
+    min-height: 112px;
+    padding: 17px;
+  }
+
+  .stat-info h2 {
+    font-size: 29px;
+  }
+
+  .stat-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+
+  .panel {
+    padding: 16px;
+    border-radius: 11px;
+  }
+
+  #editForm {
+    grid-template-columns: 1fr;
+  }
+
+  #editDescription {
+    grid-column: auto;
+  }
+
+  #editForm button {
+    width: 100%;
+  }
+
+  .action-buttons {
+    min-width: 200px;
+  }
+
+  footer {
+    padding: 28px 15px;
+  }
+
+  footer a {
+    display: inline-block;
+    margin: 4px 5px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
