@@ -1,0 +1,1331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Santo Hardware in Luganville, Vanuatu. Explore hardware, building materials, tools, plumbing, electrical supplies and home improvement products.">
+
+<title>Santo Hardware | Building Supplies & Hardware in Vanuatu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #142b3b;
+    --dark: #0b1c29;
+    --orange: #ed8b23;
+    --orange-dark: #d87512;
+    --light: #f4f6f8;
+    --white: #ffffff;
+    --text: #344454;
+    --muted: #718096;
+    --border: #e5e9ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    background: var(--white);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.25;
+    color: var(--navy);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1160px, 92%);
+    margin: auto;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: var(--dark);
+}
+
+.btn-primary:hover {
+    background: var(--orange-dark);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--navy);
+}
+
+/* TOP BAR */
+
+.topbar {
+    background: var(--dark);
+    color: white;
+    font-size: 13px;
+    padding: 9px 0;
+}
+
+.topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.topbar a:hover {
+    color: var(--orange);
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,.07);
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--orange);
+    color: var(--dark);
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    font-weight: 800;
+    border-radius: 7px;
+}
+
+.logo-text strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -.5px;
+}
+
+.logo-text small {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--orange-dark);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+nav a {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--orange-dark);
+}
+
+.nav-contact {
+    background: var(--navy);
+    color: white !important;
+    padding: 11px 18px;
+    border-radius: 4px;
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 13px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background:
+        linear-gradient(105deg, rgba(8,25,38,.96), rgba(15,47,66,.86)),
+        repeating-linear-gradient(
+            135deg,
+            #233f50 0px,
+            #233f50 2px,
+            #142b3b 2px,
+            #142b3b 18px
+        );
+    color: white;
+    padding: 110px 0 105px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    right: -100px;
+    bottom: -210px;
+    border: 45px solid rgba(237,139,35,.17);
+    border-radius: 50%;
+}
+
+.hero-content {
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: clamp(36px, 5.5vw, 64px);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    letter-spacing: -1.8px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    color: #dce5ec;
+    font-size: 17px;
+    max-width: 620px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.hero-note {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #dce5ec;
+    font-size: 13px;
+}
+
+.hero-note span {
+    color: var(--orange);
+    font-size: 20px;
+}
+
+/* QUICK INFORMATION */
+
+.quick-info {
+    background: var(--orange);
+    padding: 24px 0;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.quick-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--dark);
+}
+
+.quick-icon {
+    font-size: 27px;
+}
+
+.quick-item strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+}
+
+.quick-item small {
+    font-size: 12px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 45px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-visual {
+    min-height: 370px;
+    background: linear-gradient(145deg, #142b3b, #284b61);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-visual::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 35px solid rgba(237,139,35,.2);
+    border-radius: 50%;
+}
+
+.about-visual-content {
+    position: relative;
+    text-align: center;
+    color: white;
+}
+
+.about-visual-content .big-icon {
+    font-size: 90px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.about-visual-content h3 {
+    color: white;
+    font-size: 23px;
+}
+
+.about-visual-content p {
+    color: #d9e4eb;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.about-content .eyebrow {
+    margin-bottom: 12px;
+}
+
+.about-content h2 {
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.about-points {
+    margin: 22px 0 28px;
+    display: grid;
+    gap: 12px;
+}
+
+.about-point {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.check {
+    color: var(--orange-dark);
+    font-size: 19px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    background: var(--light);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 22px;
+    text-align: center;
+    transition: .25s;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--orange);
+    box-shadow: 0 12px 25px rgba(0,0,0,.07);
+}
+
+.category-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    background: #fff3e4;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    font-size: 30px;
+}
+
+.category-card h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* PRODUCTS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.product-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.product-placeholder {
+    min-height: 145px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #e9eef2, #dce4e9);
+    font-size: 54px;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.product-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* BRANDS */
+
+.brands {
+    background: var(--navy);
+    color: white;
+}
+
+.brands .section-heading h2 {
+    color: white;
+}
+
+.brands .section-heading p {
+    color: #c7d3dc;
+}
+
+.brand-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.brand {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    color: white;
+    padding: 15px 23px;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+/* CTA */
+
+.cta {
+    background: var(--orange);
+    padding: 60px 0;
+}
+
+.cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.cta h2 {
+    font-size: 29px;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.cta p {
+    color: #56370f;
+    font-size: 14px;
+}
+
+.cta .btn {
+    background: var(--navy);
+    color: white;
+    white-space: nowrap;
+}
+
+.cta .btn:hover {
+    background: var(--dark);
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contact-details h2 {
+    font-size: 33px;
+    margin-bottom: 18px;
+}
+
+.contact-details > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+.contact-item .icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #fff3e4;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    font-size: 19px;
+}
+
+.contact-item strong {
+    display: block;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.contact-item p,
+.contact-item a {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.contact-item a:hover {
+    color: var(--orange-dark);
+}
+
+.contact-panel {
+    background: var(--light);
+    border-radius: 9px;
+    padding: 35px;
+}
+
+.contact-panel h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.contact-panel p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: #d1dbe2;
+    padding: 55px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-brand .logo-text strong {
+    color: white;
+}
+
+.footer-brand p {
+    color: #aebcc7;
+    font-size: 13px;
+    max-width: 330px;
+    margin-top: 18px;
+}
+
+.footer-column h3 {
+    color: white;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.footer-column a {
+    display: block;
+    color: #aebcc7;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.footer-column a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #9eacb8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .category-grid,
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid,
+    .contact-grid {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 700px) {
+    .topbar-inner {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        box-shadow: 0 10px 15px rgba(0,0,0,.1);
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+    }
+
+    nav .nav-contact {
+        margin-top: 12px;
+        padding: 12px;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 80px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .quick-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-visual {
+        min-height: 280px;
+    }
+
+    .about-content h2,
+    .contact-details h2 {
+        font-size: 28px;
+    }
+
+    .cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 420px) {
+    .category-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .logo-text strong {
+        font-size: 16px;
+    }
+
+    .logo-icon {
+        width: 42px;
+        height: 42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="container topbar-inner">
+        <span>📍 Luganville, Espiritu Santo, Vanuatu</span>
+        <span>
+            Call us:
+            <a href="tel:+67836227">+678 36227</a>
+        </span>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            <div class="logo-icon">SH</div>
+            <div class="logo-text">
+                <strong>SANTO HARDWARE</strong>
+                <small>HARDWARE & BUILDING SUPPLIES</small>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">☰</button>
+
+        <nav id="mainNav">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#categories">Products</a>
+            <a href="#brands">Brands</a>
+            <a href="#contact" class="nav-contact">Contact Us</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<main>
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+
+            <span class="eyebrow">Your Hardware Partner in Santo</span>
+
+            <h1>
+                Building Better.
+                <span>Building Together.</span>
+            </h1>
+
+            <p>
+                Discover hardware, building materials, tools and
+                home improvement supplies at Santo Hardware in
+                Luganville, Espiritu Santo.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#categories" class="btn btn-primary">
+                    Explore Our Products
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Contact Our Team
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>◆</span>
+                Supporting building and improvement projects in Vanuatu.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- QUICK INFORMATION -->
+<div class="quick-info">
+    <div class="container quick-grid">
+
+        <div class="quick-item">
+            <span class="quick-icon">📍</span>
+            <div>
+                <strong>Convenient Location</strong>
+                <small>Luganville, Espiritu Santo</small>
+            </div>
+        </div>
+
+        <div class="quick-item">
+            <span class="quick-icon">🔨</span>
+            <div>
+                <strong>Hardware & Building Supplies</strong>
+                <small>Products for home and construction</small>
+            </div>
+        </div>
+
+        <div class="quick-item">
+            <span class="quick-icon">📞</span>
+            <div>
+                <strong>Talk to Our Team</strong>
+                <small>+678 36227</small>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container about-grid">
+
+        <div class="about-visual">
+            <div class="about-visual-content">
+                <span class="big-icon">🏗️</span>
+                <h3>Building Vanuatu Together</h3>
+                <p>Hardware, tools and supplies for your next project.</p>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <span class="eyebrow">About Santo Hardware</span>
+
+            <h2>Your Local Hardware & Building Supplies Store</h2>
+
+            <p>
+                Santo Hardware is a hardware and building-supplies
+                business located in Luganville, Espiritu Santo, Vanuatu.
+            </p>
+
+            <p>
+                The business offers a range of products for construction,
+                maintenance, home improvement, workshops and outdoor use.
+            </p>
+
+            <p>
+                Whether you are working on a building project, maintaining
+                your home or looking for tools and equipment, contact
+                Santo Hardware to enquire about available products.
+            </p>
+
+            <div class="about-points">
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Building and construction supplies
+                </div>
+
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Tools and hardware products
+                </div>
+
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Home improvement supplies
+                </div>
+            </div>
+
+            <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">Explore Our Range</span>
+            <h2>Product Categories</h2>
+            <p>
+                Explore some of the product categories advertised by
+                Santo Hardware. Contact the store to confirm product
+                availability and prices.
+            </p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <div class="category-icon">🧱</div>
+                <h3>Building Materials</h3>
+                <p>Construction materials, timber, cement and related supplies.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🔧</div>
+                <h3>Tools & Hardware</h3>
+                <p>Hand tools, power tools, fasteners and workshop equipment.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🚿</div>
+                <h3>Plumbing & Pumps</h3>
+                <p>Plumbing supplies, water pumps and related equipment.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💡</div>
+                <h3>Electrical Supplies</h3>
+                <p>Electrical accessories and installation products.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🎨</div>
+                <h3>Paint & Decorating</h3>
+                <p>Paint, coatings and home improvement products.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">⚙️</div>
+                <h3>Engines & Equipment</h3>
+                <p>Generators, engines and outdoor equipment.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🦺</div>
+                <h3>Safety Equipment</h3>
+                <p>Safety footwear and selected protective equipment.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🎣</div>
+                <h3>Outdoor & Fishing</h3>
+                <p>Fishing tackle and selected outdoor products.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCT HIGHLIGHTS -->
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">Products & Equipment</span>
+            <h2>Supporting Your Next Project</h2>
+            <p>
+                From construction and maintenance to home improvement,
+                explore some of the product types associated with
+                Santo Hardware's advertised range.
+            </p>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <div class="product-placeholder">🪚</div>
+                <div class="product-info">
+                    <h3>Power Tools</h3>
+                    <p>Tools for construction and workshop projects.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-placeholder">🪵</div>
+                <div class="product-info">
+                    <h3>Building Supplies</h3>
+                    <p>Materials for building and renovation work.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-placeholder">⚡</div>
+                <div class="product-info">
+                    <h3>Generators & Engines</h3>
+                    <p>Equipment for selected power and outdoor needs.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-placeholder">🎨</div>
+                <div class="product-info">
+                    <h3>Paint & Finishes</h3>
+                    <p>Products for protecting and improving surfaces.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands" id="brands">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">Advertised Brands</span>
+            <h2>Brands Associated With Our Product Range</h2>
+            <p>
+                Examples of brands listed on Santo Hardware's published
+                website. Product availability may vary.
+            </p>
+        </div>
+
+        <div class="brand-list">
+            <div class="brand">STIHL</div>
+            <div class="brand">RYOBI</div>
+            <div class="brand">AEG</div>
+            <div class="brand">CLIPSAL</div>
+            <div class="brand">DAB</div>
+            <div class="brand">WATTYL</div>
+            <div class="brand">LONCIN</div>
+            <div class="brand">TACTIX</div>
+            <div class="brand">WELDCLASS</div>
+            <div class="brand">GUOCERA</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+    <div class="container cta-inner">
+
+        <div>
+            <h2>Planning Your Next Project?</h2>
+            <p>
+                Contact Santo Hardware to enquire about products,
+                availability and pricing.
+            </p>
+        </div>
+
+        <a href="tel:+67836227" class="btn">
+            Call Santo Hardware
+        </a>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container contact-grid">
+
+        <div class="contact-details">
+            <span class="eyebrow">Contact Information</span>
+            <h2>Visit or Contact Santo Hardware</h2>
+
+            <p>
+                Have a question about hardware, tools or building
+                supplies? Contact Santo Hardware directly.
+            </p>
+
+            <div class="contact-item">
+                <div class="icon">📍</div>
+                <div>
+                    <strong>Location</strong>
+                    <p>Luganville Main Street, Espiritu Santo, Vanuatu</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon">📞</div>
+                <div>
+                    <strong>Telephone</strong>
+                    <a href="tel:+67836227">+678 36227</a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon">✉️</div>
+                <div>
+                    <strong>Email</strong>
+                    <a href="mailto:mail@santohardware.com">
+                        mail@santohardware.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon">🌐</div>
+                <div>
+                    <strong>Existing Website</strong>
+                    <a href="https://www.santohardware.com/"
+                       target="_blank" rel="noopener">
+                        www.santohardware.com
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-panel">
+            <h3>Need Product Information?</h3>
+
+            <p>
+                For current stock, product specifications and prices,
+                please contact the Santo Hardware team directly.
+            </p>
+
+            <a href="tel:+67836227" class="btn btn-primary">
+                📞 Call +678 36227
+            </a>
+
+            <br><br>
+
+            <a href="mailto:mail@santohardware.com" class="btn btn-outline"
+               style="border-color:var(--navy);color:var(--navy)">
+                ✉️ Send an Email
+            </a>
+
+            <br><br>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Santo+Hardware+Luganville+Vanuatu"
+               target="_blank" rel="noopener"
+               class="btn btn-outline"
+               style="border-color:var(--navy);color:var(--navy)">
+                📍 Find Santo Hardware
+            </a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <div class="logo-icon">SH</div>
+                    <div class="logo-text">
+                        <strong>SANTO HARDWARE</strong>
+                        <small>HARDWARE & BUILDING SUPPLIES</small>
+                    </div>
+                </a>
+
+                <p>
+                    Hardware and building supplies in Luganville,
+                    Espiritu Santo, Vanuatu.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#categories">Products</a>
+                <a href="#brands">Brands</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Details</h3>
+                <a href="tel:+67836227">+678 36227</a>
+                <a href="mailto:mail@santohardware.com">
+                    mail@santohardware.com
+                </a>
+                <a href="https://www.santohardware.com/"
+                   target="_blank" rel="noopener">
+                    Existing Website
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © <span id="year"></span> Santo Hardware.
+            Website design concept. All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function () {
+    const isOpen = mainNav.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll("#mainNav a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
